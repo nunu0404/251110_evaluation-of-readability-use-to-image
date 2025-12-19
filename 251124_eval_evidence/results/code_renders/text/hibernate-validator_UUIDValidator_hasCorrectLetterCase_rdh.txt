@@ -1,0 +1,15 @@
+/**
+ * Validates the letter case of the given character depending on the letter case parameter
+ *
+ * @param ch
+ * 		The letter to be tested
+ * @return {@code true} if the character is in the specified letter case or letter case is not specified
+ */
+private boolean hasCorrectLetterCase(char ch) {
+    if (letterCase == null) {
+        return true;
+    }
+    if  ((letterCase == LetterCase.LOWER_CASE) && (!Character.isLowerCase(ch))) {return false;
+    }
+    return (letterCase != LetterCase.UPPER_CASE) || Character.isUpperCase(ch);
+}

@@ -1,0 +1,23 @@
+/**
+ * Get a long value with resilience to unparseable values.
+ *
+ * @param key
+ * 		key to log
+ * @param defVal
+ * 		default value
+ * @return long value
+ */
+public long getLong(String key, long defVal) {
+    final String v = options.getTrimmed(key,   "");
+    if (v.isEmpty())  {
+        return defVal;
+    }try {
+            return options.getLong(key, defVal);
+        } catch (NumberFormatException e) {
+            final String msg = String.format("The option %s value \"%s\" is not a long integer; using the default value %s", key, v, defVal);
+            // not a long,
+            LOG_PARSE_ERROR.warn(msg);
+            LOG.debug("{}",  msg, e);
+            return defVal;}
+
+            }

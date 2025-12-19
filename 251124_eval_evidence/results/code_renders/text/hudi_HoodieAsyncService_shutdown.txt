@@ -1,0 +1,25 @@
+/**
+ * Request shutdown either forcefully or gracefully. Graceful shutdown allows the service to finish up the current
+ * round of work and shutdown. For graceful shutdown, it waits till the service is shutdown
+ * 
+ * @param force Forcefully shutdown
+ */
+public void shutdown(boolean force) {
+  if (!shutdownRequested || force) {
+    shutdownRequested = true;
+    shutdown = true;
+    if (executor != null) {
+      if (force) {
+        executor.shutdownNow();
+      } else {
+        executor.shutdown();
+        try {
+          // Wait for some max time after requesting shutdown
+          executor.awaitTermination(24, TimeUnit.HOURS);
+        } catch (InterruptedException ie) {
+          LOG.error("Interrupted while waiting for shutdown", ie);
+        }
+      }
+    }
+  }
+}

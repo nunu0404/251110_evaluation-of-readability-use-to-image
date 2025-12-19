@@ -1,0 +1,9 @@
+/**
+ * Return the statistics dump of the wrapped statistics.
+ *
+ * @return the statistics for logging.
+ */
+@Override
+public  String toString() {
+    return ioStatisticsToString(wrapped);
+}

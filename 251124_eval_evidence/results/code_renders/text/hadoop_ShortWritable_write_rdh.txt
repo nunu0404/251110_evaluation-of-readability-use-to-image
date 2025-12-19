@@ -1,0 +1,7 @@
+/**
+ * write short value
+ */
+@Override
+public void write(DataOutput out) throws IOException {
+    out.writeShort(value);
+}

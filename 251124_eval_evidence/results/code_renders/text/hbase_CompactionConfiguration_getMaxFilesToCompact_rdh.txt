@@ -1,0 +1,6 @@
+/**
+ * Returns upper bound on number of files to be included in minor compactions
+ */
+public int getMaxFilesToCompact() {
+    return maxFilesToCompact;
+}

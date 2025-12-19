@@ -1,0 +1,7 @@
+/**
+ * get connector class
+ */
+@Override
+public String getConnectorClass() {
+    return DEFAULT_CONNECTOR;
+}

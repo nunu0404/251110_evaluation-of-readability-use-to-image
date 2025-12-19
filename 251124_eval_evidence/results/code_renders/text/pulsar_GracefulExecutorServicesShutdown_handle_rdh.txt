@@ -1,0 +1,15 @@
+    /**
+     * Starts the handler for polling frequently for the completed termination of enlisted executors.
+     *
+     * If the termination times out or the future is cancelled, all active executors will be forcefully
+     * terminated by calling {@link ExecutorService#shutdownNow()}.
+     *
+     * @return a future which completes when all executors have terminated
+     */
+    public CompletableFuture<Void> handle() {
+        // if termination timeout isn't provided, calculate a termination timeout based on the shutdown timeout
+        if   (terminationTimeout == null) {
+        terminationTimeout = Duration.ofNanos(((long) (timeout.toNanos() * DEFAULT_TERMINATION_TIMEOUT_RATIO)));
+    }
+    return new GracefulExecutorServicesTerminationHandler(timeout, terminationTimeout, executorServices).getFuture();
+}

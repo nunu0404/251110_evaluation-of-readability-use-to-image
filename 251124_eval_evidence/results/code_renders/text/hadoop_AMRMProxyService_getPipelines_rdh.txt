@@ -1,0 +1,9 @@
+/**
+ * Gets the Request interceptor chains for all the applications.
+ *
+ * @return the request interceptor chains.
+ */
+protected Map<ApplicationId, RequestInterceptorChainWrapper> getPipelines() {
+
+return this.applPipelineMap;
+}

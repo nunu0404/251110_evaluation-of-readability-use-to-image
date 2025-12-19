@@ -1,0 +1,8 @@
+/**
+ * Get the output stream for BlockAppender's consumption.
+ * 
+ * @return the output stream suitable for writing block data.
+ */
+public InputStream getInputStream() {
+  return in;
+}

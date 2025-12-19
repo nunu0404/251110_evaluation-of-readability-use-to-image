@@ -1,0 +1,10 @@
+/**
+ * With context.
+ *
+ * @param sources  the sources
+ * @param original the original
+ * @return the context.
+ */
+public Context with(final List<PropertyKeySource<?>> sources, final ConfigLoader<Config> original) {
+    return new Context(original, sources);
+}

@@ -1,0 +1,17 @@
+/**
+ * Creates a dirty entry in the {@link #jobResultStore} based on the passed {@code
+ * hasDirtyJobResultEntry} flag.
+ *
+ * @param executionGraph The {@link AccessExecutionGraph} that is used to generate the entry.
+ * @param hasDirtyJobResultEntry The decision the entry creation is based on.
+ * @return {@code CompletableFuture} that completes as soon as the entry exists.
+ */
+private CompletableFuture<Void> createDirtyJobResultEntryAsync(
+        AccessExecutionGraph executionGraph, boolean hasDirtyJobResultEntry) {
+    if (hasDirtyJobResultEntry) {
+        return FutureUtils.completedVoidFuture();
+    }
+
+    return jobResultStore.createDirtyResultAsync(
+            new JobResultEntry(JobResult.createFrom(executionGraph)));
+}

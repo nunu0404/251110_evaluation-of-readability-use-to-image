@@ -1,0 +1,13 @@
+/**
+ * Create a protocol buffer MutateRequest for a delete
+ * @return a mutate request
+ */
+public static MutateRequest buildMutateRequest(final byte[] regionName, final Delete delete)
+  throws IOException {
+  MutateRequest.Builder builder = MutateRequest.newBuilder();
+  RegionSpecifier region = buildRegionSpecifier(RegionSpecifierType.REGION_NAME, regionName);
+  builder.setRegion(region);
+  builder.setMutation(
+    ProtobufUtil.toMutation(MutationType.DELETE, delete, MutationProto.newBuilder()));
+  return builder.build();
+}

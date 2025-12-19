@@ -1,0 +1,9 @@
+/**
+ * Get the object used for filtering in this data communicator.
+ *
+ * @return the filter object of this data communicator
+ * @since 8.0.6
+ */
+protected Object getFilter() {
+    return filter;
+}

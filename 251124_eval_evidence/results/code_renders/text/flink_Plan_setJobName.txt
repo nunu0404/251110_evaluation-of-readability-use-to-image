@@ -1,0 +1,9 @@
+/**
+ * Sets the jobName for this Plan.
+ *
+ * @param jobName The jobName to set.
+ */
+public void setJobName(String jobName) {
+    checkNotNull(jobName, "The job name must not be null.");
+    this.jobName = jobName;
+}

@@ -1,0 +1,30 @@
+/**
+ * Finalizes a Cross transformation by applying a {@link CrossFunction} to each pair of
+ * crossed elements.
+ *
+ * <p>Each CrossFunction call returns exactly one element.
+ *
+ * @param function The CrossFunction that is called for each pair of crossed elements.
+ * @return An CrossOperator that represents the crossed result DataSet
+ * @see CrossFunction
+ * @see DataSet
+ */
+public <R> CrossOperator<I1, I2, R> with(CrossFunction<I1, I2, R> function) {
+    if (function == null) {
+        throw new NullPointerException("Cross function must not be null.");
+    }
+    TypeInformation<R> returnType =
+            TypeExtractor.getCrossReturnTypes(
+                    function,
+                    getInput1().getType(),
+                    getInput2().getType(),
+                    super.getDefaultName(),
+                    true);
+    return new CrossOperator<I1, I2, R>(
+            getInput1(),
+            getInput2(),
+            clean(function),
+            returnType,
+            getCrossHint(),
+            Utils.getCallLocationName());
+}

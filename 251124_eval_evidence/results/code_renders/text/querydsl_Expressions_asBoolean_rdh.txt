@@ -1,0 +1,10 @@
+/**
+ * Create a new BooleanExpression
+ *
+ * @param value
+ * 		boolean
+ * @return new BooleanExpression
+ */
+public static BooleanExpression asBoolean(boolean value) {
+return asBoolean(constant(value));
+}

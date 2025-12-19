@@ -1,0 +1,9 @@
+/**
+ * {@inheritDoc}
+ * <p>
+ * The action is to signal success by returning the exit code 0.
+ */
+@Override
+public int execute() throws Exception {
+  return LauncherExitCodes.EXIT_SUCCESS;
+}

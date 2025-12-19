@@ -1,0 +1,13 @@
+/**
+ * Aggregates the thread's local samples into the global metrics. The caller
+ * should ensure its thread safety.
+ */
+private void aggregateLocalStatesToGlobalMetrics(
+    final ConcurrentMap<String, ThreadSafeSampleStat> localStats) {
+  for (Map.Entry<String, ThreadSafeSampleStat> entry : localStats
+      .entrySet()) {
+    String name = entry.getKey();
+    MutableRate globalMetric = addMetricIfNotExists(name);
+    entry.getValue().snapshotInto(globalMetric);
+  }
+}

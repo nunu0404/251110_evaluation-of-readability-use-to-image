@@ -1,0 +1,28 @@
+/**
+ * Merges the range start to end of two {@code RLESparseResourceAllocation}
+ * using a given {@code RLEOperator}.
+ *
+ * @param resCalc the resource calculator
+ * @param clusterResource the total cluster resources (for DRF)
+ * @param a the left operand
+ * @param b the right operand
+ * @param operator the operator to be applied during merge
+ * @param start the start-time of the range to be considered
+ * @param end the end-time of the range to be considered
+ * @return the a merged RLESparseResourceAllocation, produced by applying
+ *         "operator" to "a" and "b"
+ * @throws PlanningException in case the operator is subtractTestPositive and
+ *           the result would contain a negative value
+ */
+public static RLESparseResourceAllocation merge(ResourceCalculator resCalc,
+    Resource clusterResource, RLESparseResourceAllocation a,
+    RLESparseResourceAllocation b, RLEOperator operator, long start, long end)
+    throws PlanningException {
+  NavigableMap<Long, Resource> cumA =
+      a.getRangeOverlapping(start, end).getCumulative();
+  NavigableMap<Long, Resource> cumB =
+      b.getRangeOverlapping(start, end).getCumulative();
+  NavigableMap<Long, Resource> out =
+      merge(resCalc, clusterResource, cumA, cumB, start, end, operator);
+  return new RLESparseResourceAllocation(out, resCalc);
+}

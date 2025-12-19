@@ -1,0 +1,13 @@
+/**
+ * If shutdown before all jobs have completed, any still-running jobs
+ * may be extracted from the component.
+ *
+ * @throws IllegalStateException
+ * 		If monitoring thread is still running.
+ * @return Any jobs submitted and not known to have completed.
+ */
+List<JobStats> getRemainingJobs() {
+    synchronized(mJobs) {
+        return new  ArrayList<JobStats>(mJobs);
+    }
+}

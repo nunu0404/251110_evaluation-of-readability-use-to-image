@@ -1,0 +1,14 @@
+    /**
+     * Parse secondary index str to List<HoodieSecondaryIndex>
+     *
+     * @param jsonStr
+     * 		Secondary indexes with json format
+     * @return List<HoodieSecondaryIndex>
+     */
+    public static List<HoodieSecondaryIndex> fromJsonString(String jsonStr) {
+        try {
+        return SecondaryIndexUtils.m0(jsonStr, new TypeReference<List<HoodieSecondaryIndex>>() {});
+    } catch (Exception e) {
+        throw new HoodieSecondaryIndexException("Fail to get secondary indexes", e);
+    }
+}

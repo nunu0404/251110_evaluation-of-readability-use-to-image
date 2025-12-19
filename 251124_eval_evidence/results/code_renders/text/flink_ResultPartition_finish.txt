@@ -1,0 +1,13 @@
+/**
+ * Finishes the result partition.
+ *
+ * <p>After this operation, it is not possible to add further data to the result partition.
+ *
+ * <p>For BLOCKING results, this will trigger the deployment of consuming tasks.
+ */
+@Override
+public void finish() throws IOException {
+    checkInProduceState();
+
+    isFinished = true;
+}

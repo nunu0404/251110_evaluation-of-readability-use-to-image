@@ -1,0 +1,5 @@
+/**
+ * Returns the current count of elements written.
+ */
+public int getCount() {return count;
+}

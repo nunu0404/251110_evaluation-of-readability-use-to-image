@@ -1,0 +1,16 @@
+/**
+ * Returns the name of the partition metadata.
+ *
+ * @return Name of the partition metafile or empty option
+ */
+public static Option<Path> getPartitionMetafilePath(FileSystem fs, Path partitionPath) {
+    // The partition listing is a costly operation so instead we are searching for existence of the files instead.
+    // This is in expected order as properties file based partition metafiles should be the most common.
+    try {
+        Option<Path> textFormatPath = textFormatMetaPathIfExists(fs, partitionPath);
+        if (textFormatPath.isPresent()) {return textFormatPath;} else {
+            return baseFormatMetaPathIfExists(fs, partitionPath);
+        }} catch (IOException ioe) {
+        throw new HoodieException("Error checking Hoodie partition metadata for " + partitionPath, ioe);
+    }
+}

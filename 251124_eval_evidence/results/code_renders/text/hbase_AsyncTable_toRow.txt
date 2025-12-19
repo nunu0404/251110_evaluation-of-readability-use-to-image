@@ -1,0 +1,7 @@
+/**
+ * Specify a stop row
+ * @param endKey select regions up to and including the region containing this row, exclusive.
+ */
+default CoprocessorServiceBuilder<S, R> toRow(byte[] endKey) {
+  return toRow(endKey, false);
+}

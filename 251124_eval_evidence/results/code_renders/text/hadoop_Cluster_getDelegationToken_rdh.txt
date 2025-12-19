@@ -1,0 +1,12 @@
+/**
+ * Get a delegation token for the user from the JobTracker.
+ *
+ * @param renewer
+ * 		the user who can renew the token
+ * @return the new token
+ * @throws IOException
+ */
+public Token<DelegationTokenIdentifier> getDelegationToken(Text renewer) throws IOException, InterruptedException {
+    // client has already set the service
+    return client.getDelegationToken(renewer);
+}

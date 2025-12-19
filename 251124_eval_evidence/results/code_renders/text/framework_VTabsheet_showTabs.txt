@@ -1,0 +1,10 @@
+/**
+ * Makes tab bar visible.
+ *
+ * @since 7.2
+ */
+public void showTabs() {
+    tb.setVisible(true);
+    removeStyleName(CLASSNAME + "-hidetabs");
+    tb.recalculateCaptionWidths();
+}

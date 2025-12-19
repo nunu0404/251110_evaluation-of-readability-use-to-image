@@ -1,0 +1,8 @@
+/**
+ * get dlq topic name
+ *
+ * @return
+ */
+public String dlqTopicName() {
+    return config.getString(DLQ_TOPIC_NAME_CONFIG, "");
+}

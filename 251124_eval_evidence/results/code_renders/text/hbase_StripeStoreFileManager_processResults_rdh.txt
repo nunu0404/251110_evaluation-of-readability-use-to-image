@@ -1,0 +1,40 @@
+/**
+ * Process new files, and add them either to the structure of existing stripes, or to the list
+ * of new candidate stripes.
+ *
+ * @return New candidate stripes.
+ */
+private TreeMap<byte[], HStoreFile> processResults() {
+TreeMap<byte[], HStoreFile>  v82 = null;
+for (HStoreFile sf :
+this.results) {
+byte[]
+startRow = startOf(sf);
+byte[] endRow = endOf(sf);
+if (isInvalid(endRow) || isInvalid(startRow)) {
+if (!isFlush) {
+LOG.warn("The newly compacted file doesn't have stripes set: " + sf.getPath());
+}
+insertFileIntoStripe(getLevel0Copy(), sf);
+this.l0Results.add(sf);
+continue;
+}
+if (!this.stripeFiles.isEmpty()) {
+int stripeIndex = findStripeIndexByEndRow(endRow);
+if   ((stripeIndex >= 0) && rowEquals(getStartRow(stripeIndex), startRow)) {
+// Simple/common case - add file to an existing stripe.
+insertFileIntoStripe(getStripeCopy(stripeIndex), sf);
+continue;
+}
+}
+// Make a new candidate stripe.
+if (v82 == null) {
+v82 = new TreeMap<>(MAP_COMPARATOR);
+}
+HStoreFile oldSf = v82.put(endRow, sf);
+if (oldSf != null)   {
+throw new IllegalStateException((((("Compactor has produced multiple files for the stripe ending in [" + Bytes.toString(endRow)) + "], found ") + sf.getPath()) + " and ") + oldSf.getPath());
+}
+}
+return v82;
+}

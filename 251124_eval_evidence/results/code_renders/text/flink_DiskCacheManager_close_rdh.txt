@@ -1,0 +1,5 @@
+/**
+ * Close this {@link DiskCacheManager}, it means no data can append to memory.
+ */void close() {
+    forceFlushCachedBuffers();
+}

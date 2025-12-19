@@ -1,0 +1,7 @@
+/**
+ * Initialize the state storage
+ */
+@Override
+public void serviceInit(Configuration conf) throws IOException {
+    initStorage(conf);
+}

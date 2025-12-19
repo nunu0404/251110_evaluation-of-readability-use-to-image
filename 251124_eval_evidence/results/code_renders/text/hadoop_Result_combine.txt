@@ -1,0 +1,9 @@
+/**
+ * Returns the combination of this and another result.
+ * @param other other.
+ * @return result.
+ */
+public Result combine(Result other) {
+  return new Result(this.isPass() && other.isPass(), this.isDescend()
+      && other.isDescend());
+}

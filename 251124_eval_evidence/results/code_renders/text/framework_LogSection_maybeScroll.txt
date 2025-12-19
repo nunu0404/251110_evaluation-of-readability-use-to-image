@@ -1,0 +1,9 @@
+/**
+ * Schedules a scoll if scroll lock is not active.
+ */
+private void maybeScroll() {
+    if (scrollTimer != null) {
+        scrollTimer.cancel();
+        scrollTimer.schedule(SCROLL_DELAY);
+    }
+}

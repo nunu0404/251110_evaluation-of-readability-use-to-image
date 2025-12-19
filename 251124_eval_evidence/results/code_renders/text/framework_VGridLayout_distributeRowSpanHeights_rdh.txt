@@ -1,0 +1,14 @@
+/**
+ * Iterates rowspanned cells, ensures rows have enough space to accommodate
+ * them
+ */
+private void distributeRowSpanHeights() {
+    for (SpanList list : rowSpans) {
+        for (Cell cell : list.cells) {// cells with relative content may return non 0 here if on
+            // subsequent renders
+            int height = (cell.hasRelativeHeight()) ? 0 : cell.getHeight();
+            distributeSpanSize(rowHeights, cell.row, cell.rowspan, getVerticalSpacing(),
+            height, rowExpandRatioArray);
+        }
+    }
+}

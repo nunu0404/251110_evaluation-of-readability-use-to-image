@@ -1,0 +1,8 @@
+/**
+ * Return the number of regions based on the position (primary/secondary/ tertiary) assigned to
+ * their favored nodes
+ * @return the number of regions
+ */
+int getNumRegionsOnFavoredNodeByPosition(FavoredNodesPlan.Position position) {
+  return favoredNodes[position.ordinal()];
+}

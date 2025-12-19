@@ -1,0 +1,10 @@
+/**
+ * Returns whether ISO 8601 week numbers should be shown in the value
+ * selector or not. ISO 8601 defines that a week always starts with a Monday
+ * so the week numbers are only shown if this is the case.
+ *
+ * @return true if week number should be shown, false otherwise
+ */
+public boolean isShowISOWeekNumbers() {
+    return showISOWeekNumbers;
+}

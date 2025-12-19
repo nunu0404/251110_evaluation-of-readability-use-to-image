@@ -1,0 +1,9 @@
+/**
+ * Gets the current filter.
+ *
+ * @return the filter
+ */
+public F getFilter() {
+
+    return filter;
+}

@@ -1,0 +1,9 @@
+/**
+ * True (default) if the append operation should return the results. A client that is not
+ * interested in the result can save network bandwidth setting this to false.
+ */
+@Override
+public Append setReturnResults(boolean returnResults) {
+    super.setReturnResults(returnResults);
+    return this;
+}

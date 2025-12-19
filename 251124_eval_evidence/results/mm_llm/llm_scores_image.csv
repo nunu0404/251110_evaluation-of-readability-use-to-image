@@ -1,0 +1,101 @@
+id,code,image_path,human_score,llm_score,raw_response
+sample_145,,results/code_renders_merged/images\sample_145.png,2.0991735537190084,2.0,2
+sample_335,,results/code_renders_merged/images\sample_335.png,3.333333333333333,2.0,2
+sample_175,,results/code_renders_merged/images\sample_175.png,2.71900826446281,4.0,4
+sample_370,,results/code_renders_merged/images\sample_370.png,4.777777777777778,4.0,4
+sample_417,,results/code_renders_merged/images\sample_417.png,3.0,3.0,3
+sample_73,,results/code_renders_merged/images\sample_73.png,3.510204081632653,2.0,2
+sample_132,,results/code_renders_merged/images\sample_132.png,3.5371900826446283,4.0,4
+sample_137,,results/code_renders_merged/images\sample_137.png,3.7355371900826446,4.0,4
+sample_30,,results/code_renders_merged/images\sample_30.png,3.2519083969465647,3.0,3
+sample_72,,results/code_renders_merged/images\sample_72.png,2.5851063829787235,3.0,3
+sample_70,,results/code_renders_merged/images\sample_70.png,3.59375,3.0,3
+sample_94,,results/code_renders_merged/images\sample_94.png,3.1277777777777778,2.0,2
+sample_369,,results/code_renders_merged/images\sample_369.png,2.888888888888889,4.0,4
+sample_90,,results/code_renders_merged/images\sample_90.png,3.7096774193548394,4.0,4
+sample_327,,results/code_renders_merged/images\sample_327.png,3.888888888888889,3.0,3
+sample_413,,results/code_renders_merged/images\sample_413.png,3.7777777777777777,,"ERROR: Error code: 429 - {'error': {'message': 'Rate limit reached for gpt-4o-mini in organization org-jaOIPwIrhEUxsOLqlq6vpjph on tokens per min (TPM): Limit 200000, Used 200000, Requested 821. Please try again in 246ms. Visit https://platform.openai.com/account/rate-limits to learn more.', 'type': 'tokens', 'param': None, 'code': 'rate_limit_exceeded'}}"
+sample_9,,results/code_renders_merged/images\sample_9.png,3.324110671936759,3.0,3
+sample_247,,results/code_renders_merged/images\sample_247.png,3.7777777777777777,3.0,3
+sample_196,,results/code_renders_merged/images\sample_196.png,3.487603305785124,,"ERROR: Error code: 429 - {'error': {'message': 'Rate limit reached for gpt-4o-mini in organization org-jaOIPwIrhEUxsOLqlq6vpjph on tokens per min (TPM): Limit 200000, Used 200000, Requested 821. Please try again in 246ms. Visit https://platform.openai.com/account/rate-limits to learn more.', 'type': 'tokens', 'param': None, 'code': 'rate_limit_exceeded'}}"
+sample_231,,results/code_renders_merged/images\sample_231.png,4.0,,"ERROR: Error code: 429 - {'error': {'message': 'Rate limit reached for gpt-4o-mini in organization org-jaOIPwIrhEUxsOLqlq6vpjph on tokens per min (TPM): Limit 200000, Used 200000, Requested 821. Please try again in 246ms. Visit https://platform.openai.com/account/rate-limits to learn more.', 'type': 'tokens', 'param': None, 'code': 'rate_limit_exceeded'}}"
+sample_192,,results/code_renders_merged/images\sample_192.png,2.8595041322314048,3.0,3
+sample_239,,results/code_renders_merged/images\sample_239.png,4.0,5.0,5
+sample_419,,results/code_renders_merged/images\sample_419.png,3.6666666666666665,,"ERROR: Error code: 429 - {'error': {'message': 'Rate limit reached for gpt-4o-mini in organization org-jaOIPwIrhEUxsOLqlq6vpjph on tokens per min (TPM): Limit 200000, Used 200000, Requested 821. Please try again in 246ms. Visit https://platform.openai.com/account/rate-limits to learn more.', 'type': 'tokens', 'param': None, 'code': 'rate_limit_exceeded'}}"
+sample_228,,results/code_renders_merged/images\sample_228.png,3.111111111111111,3.0,3
+sample_55,,results/code_renders_merged/images\sample_55.png,3.401639344262295,4.0,4
+sample_354,,results/code_renders_merged/images\sample_354.png,3.7777777777777777,,"ERROR: Error code: 429 - {'error': {'message': 'Rate limit reached for gpt-4o-mini in organization org-jaOIPwIrhEUxsOLqlq6vpjph on tokens per min (TPM): Limit 200000, Used 200000, Requested 821. Please try again in 246ms. Visit https://platform.openai.com/account/rate-limits to learn more.', 'type': 'tokens', 'param': None, 'code': 'rate_limit_exceeded'}}"
+sample_56,,results/code_renders_merged/images\sample_56.png,2.676348547717842,3.0,3
+sample_297,,results/code_renders_merged/images\sample_297.png,4.444444444444445,3.0,3
+sample_271,,results/code_renders_merged/images\sample_271.png,3.4444444444444446,,"ERROR: Error code: 429 - {'error': {'message': 'Rate limit reached for gpt-4o-mini in organization org-jaOIPwIrhEUxsOLqlq6vpjph on tokens per min (TPM): Limit 200000, Used 200000, Requested 821. Please try again in 246ms. Visit https://platform.openai.com/account/rate-limits to learn more.', 'type': 'tokens', 'param': None, 'code': 'rate_limit_exceeded'}}"
+sample_79,,results/code_renders_merged/images\sample_79.png,2.818713450292398,3.0,3
+sample_410,,results/code_renders_merged/images\sample_410.png,3.7777777777777777,4.0,4
+sample_116,,results/code_renders_merged/images\sample_116.png,3.1020408163265305,,"ERROR: Error code: 429 - {'error': {'message': 'Rate limit reached for gpt-4o-mini in organization org-jaOIPwIrhEUxsOLqlq6vpjph on tokens per min (TPM): Limit 200000, Used 200000, Requested 821. Please try again in 246ms. Visit https://platform.openai.com/account/rate-limits to learn more.', 'type': 'tokens', 'param': None, 'code': 'rate_limit_exceeded'}}"
+sample_208,,results/code_renders_merged/images\sample_208.png,3.231404958677686,3.0,3
+sample_194,,results/code_renders_merged/images\sample_194.png,3.809917355371901,4.0,4
+sample_338,,results/code_renders_merged/images\sample_338.png,3.888888888888889,4.0,4
+sample_184,,results/code_renders_merged/images\sample_184.png,3.5950413223140494,,"ERROR: Error code: 429 - {'error': {'message': 'Rate limit reached for gpt-4o-mini in organization org-jaOIPwIrhEUxsOLqlq6vpjph on tokens per min (TPM): Limit 200000, Used 200000, Requested 821. Please try again in 246ms. Visit https://platform.openai.com/account/rate-limits to learn more.', 'type': 'tokens', 'param': None, 'code': 'rate_limit_exceeded'}}"
+sample_218,,results/code_renders_merged/images\sample_218.png,3.008264462809917,3.0,3
+sample_39,,results/code_renders_merged/images\sample_39.png,3.207792207792208,3.0,3
+sample_168,,results/code_renders_merged/images\sample_168.png,3.933884297520661,,"ERROR: Error code: 429 - {'error': {'message': 'Rate limit reached for gpt-4o-mini in organization org-jaOIPwIrhEUxsOLqlq6vpjph on tokens per min (TPM): Limit 200000, Used 200000, Requested 821. Please try again in 246ms. Visit https://platform.openai.com/account/rate-limits to learn more.', 'type': 'tokens', 'param': None, 'code': 'rate_limit_exceeded'}}"
+sample_262,,results/code_renders_merged/images\sample_262.png,4.666666666666667,4.0,4
+sample_75,,results/code_renders_merged/images\sample_75.png,3.82122905027933,4.0,4
+sample_76,,results/code_renders_merged/images\sample_76.png,3.3154761904761907,,"ERROR: Error code: 429 - {'error': {'message': 'Rate limit reached for gpt-4o-mini in organization org-jaOIPwIrhEUxsOLqlq6vpjph on tokens per min (TPM): Limit 200000, Used 200000, Requested 821. Please try again in 246ms. Visit https://platform.openai.com/account/rate-limits to learn more.', 'type': 'tokens', 'param': None, 'code': 'rate_limit_exceeded'}}"
+sample_416,,results/code_renders_merged/images\sample_416.png,2.555555555555556,2.0,2
+sample_33,,results/code_renders_merged/images\sample_33.png,3.879377431906615,4.0,4
+sample_113,,results/code_renders_merged/images\sample_113.png,3.1372549019607843,4.0,4
+sample_376,,results/code_renders_merged/images\sample_376.png,3.2222222222222223,,"ERROR: Error code: 429 - {'error': {'message': 'Rate limit reached for gpt-4o-mini in organization org-jaOIPwIrhEUxsOLqlq6vpjph on tokens per min (TPM): Limit 200000, Used 200000, Requested 821. Please try again in 246ms. Visit https://platform.openai.com/account/rate-limits to learn more.', 'type': 'tokens', 'param': None, 'code': 'rate_limit_exceeded'}}"
+sample_148,,results/code_renders_merged/images\sample_148.png,2.8677685950413223,,"ERROR: Error code: 429 - {'error': {'message': 'Rate limit reached for gpt-4o-mini in organization org-jaOIPwIrhEUxsOLqlq6vpjph on tokens per min (TPM): Limit 200000, Used 200000, Requested 821. Please try again in 246ms. Visit https://platform.openai.com/account/rate-limits to learn more.', 'type': 'tokens', 'param': None, 'code': 'rate_limit_exceeded'}}"
+sample_294,,results/code_renders_merged/images\sample_294.png,1.8888888888888888,2.0,2
+sample_368,,results/code_renders_merged/images\sample_368.png,3.0,3.0,3
+sample_15,,results/code_renders_merged/images\sample_15.png,3.129032258064516,3.0,3
+sample_78,,results/code_renders_merged/images\sample_78.png,3.560693641618497,,"ERROR: Error code: 429 - {'error': {'message': 'Rate limit reached for gpt-4o-mini in organization org-jaOIPwIrhEUxsOLqlq6vpjph on tokens per min (TPM): Limit 200000, Used 200000, Requested 821. Please try again in 246ms. Visit https://platform.openai.com/account/rate-limits to learn more.', 'type': 'tokens', 'param': None, 'code': 'rate_limit_exceeded'}}"
+sample_317,,results/code_renders_merged/images\sample_317.png,2.7777777777777777,,"ERROR: Error code: 429 - {'error': {'message': 'Rate limit reached for gpt-4o-mini in organization org-jaOIPwIrhEUxsOLqlq6vpjph on tokens per min (TPM): Limit 200000, Used 200000, Requested 821. Please try again in 246ms. Visit https://platform.openai.com/account/rate-limits to learn more.', 'type': 'tokens', 'param': None, 'code': 'rate_limit_exceeded'}}"
+sample_0,,results/code_renders_merged/images\sample_0.png,3.541832669322709,,"ERROR: Error code: 429 - {'error': {'message': 'Rate limit reached for gpt-4o-mini in organization org-jaOIPwIrhEUxsOLqlq6vpjph on tokens per min (TPM): Limit 200000, Used 200000, Requested 821. Please try again in 246ms. Visit https://platform.openai.com/account/rate-limits to learn more.', 'type': 'tokens', 'param': None, 'code': 'rate_limit_exceeded'}}"
+sample_19,,results/code_renders_merged/images\sample_19.png,3.2231404958677685,3.0,3
+sample_390,,results/code_renders_merged/images\sample_390.png,3.111111111111111,4.0,4
+sample_278,,results/code_renders_merged/images\sample_278.png,3.555555555555556,,"ERROR: Error code: 429 - {'error': {'message': 'Rate limit reached for gpt-4o-mini in organization org-jaOIPwIrhEUxsOLqlq6vpjph on tokens per min (TPM): Limit 200000, Used 200000, Requested 821. Please try again in 246ms. Visit https://platform.openai.com/account/rate-limits to learn more.', 'type': 'tokens', 'param': None, 'code': 'rate_limit_exceeded'}}"
+sample_280,,results/code_renders_merged/images\sample_280.png,3.888888888888889,,"ERROR: Error code: 429 - {'error': {'message': 'Rate limit reached for gpt-4o-mini in organization org-jaOIPwIrhEUxsOLqlq6vpjph on tokens per min (TPM): Limit 200000, Used 200000, Requested 821. Please try again in 246ms. Visit https://platform.openai.com/account/rate-limits to learn more.', 'type': 'tokens', 'param': None, 'code': 'rate_limit_exceeded'}}"
+sample_277,,results/code_renders_merged/images\sample_277.png,3.555555555555556,4.0,4
+sample_77,,results/code_renders_merged/images\sample_77.png,3.269461077844311,4.0,4
+sample_82,,results/code_renders_merged/images\sample_82.png,3.3067484662576687,4.0,4
+sample_357,,results/code_renders_merged/images\sample_357.png,3.0,,"ERROR: Error code: 429 - {'error': {'message': 'Rate limit reached for gpt-4o-mini in organization org-jaOIPwIrhEUxsOLqlq6vpjph on tokens per min (TPM): Limit 200000, Used 200000, Requested 821. Please try again in 246ms. Visit https://platform.openai.com/account/rate-limits to learn more.', 'type': 'tokens', 'param': None, 'code': 'rate_limit_exceeded'}}"
+sample_104,,results/code_renders_merged/images\sample_104.png,3.016042780748663,3.0,3
+sample_25,,results/code_renders_merged/images\sample_25.png,3.475806451612903,4.0,4
+sample_380,,results/code_renders_merged/images\sample_380.png,4.333333333333333,3.0,3
+sample_172,,results/code_renders_merged/images\sample_172.png,2.644628099173554,,"ERROR: Error code: 429 - {'error': {'message': 'Rate limit reached for gpt-4o-mini in organization org-jaOIPwIrhEUxsOLqlq6vpjph on tokens per min (TPM): Limit 200000, Used 200000, Requested 821. Please try again in 246ms. Visit https://platform.openai.com/account/rate-limits to learn more.', 'type': 'tokens', 'param': None, 'code': 'rate_limit_exceeded'}}"
+sample_367,,results/code_renders_merged/images\sample_367.png,3.4444444444444446,,"ERROR: Error code: 429 - {'error': {'message': 'Rate limit reached for gpt-4o-mini in organization org-jaOIPwIrhEUxsOLqlq6vpjph on tokens per min (TPM): Limit 200000, Used 200000, Requested 821. Please try again in 246ms. Visit https://platform.openai.com/account/rate-limits to learn more.', 'type': 'tokens', 'param': None, 'code': 'rate_limit_exceeded'}}"
+sample_266,,results/code_renders_merged/images\sample_266.png,3.333333333333333,3.0,3
+sample_42,,results/code_renders_merged/images\sample_42.png,2.7782608695652176,3.0,3
+sample_173,,results/code_renders_merged/images\sample_173.png,2.727272727272727,,"ERROR: Error code: 429 - {'error': {'message': 'Rate limit reached for gpt-4o-mini in organization org-jaOIPwIrhEUxsOLqlq6vpjph on tokens per min (TPM): Limit 200000, Used 200000, Requested 821. Please try again in 246ms. Visit https://platform.openai.com/account/rate-limits to learn more.', 'type': 'tokens', 'param': None, 'code': 'rate_limit_exceeded'}}"
+sample_371,,results/code_renders_merged/images\sample_371.png,4.555555555555555,4.0,4
+sample_124,,results/code_renders_merged/images\sample_124.png,4.033057851239669,4.0,4
+sample_340,,results/code_renders_merged/images\sample_340.png,3.888888888888889,3.0,3
+sample_296,,results/code_renders_merged/images\sample_296.png,4.444444444444445,,"ERROR: Error code: 429 - {'error': {'message': 'Rate limit reached for gpt-4o-mini in organization org-jaOIPwIrhEUxsOLqlq6vpjph on tokens per min (TPM): Limit 200000, Used 200000, Requested 821. Please try again in 246ms. Visit https://platform.openai.com/account/rate-limits to learn more.', 'type': 'tokens', 'param': None, 'code': 'rate_limit_exceeded'}}"
+sample_272,,results/code_renders_merged/images\sample_272.png,4.0,3.0,3
+sample_22,,results/code_renders_merged/images\sample_22.png,3.865079365079365,4.0,4
+sample_46,,results/code_renders_merged/images\sample_46.png,3.653508771929825,,"ERROR: Error code: 429 - {'error': {'message': 'Rate limit reached for gpt-4o-mini in organization org-jaOIPwIrhEUxsOLqlq6vpjph on tokens per min (TPM): Limit 200000, Used 200000, Requested 821. Please try again in 246ms. Visit https://platform.openai.com/account/rate-limits to learn more.', 'type': 'tokens', 'param': None, 'code': 'rate_limit_exceeded'}}"
+sample_284,,results/code_renders_merged/images\sample_284.png,3.888888888888889,4.0,4
+sample_93,,results/code_renders_merged/images\sample_93.png,2.763313609467456,3.0,3
+sample_407,,results/code_renders_merged/images\sample_407.png,4.444444444444445,2.0,2
+sample_409,,results/code_renders_merged/images\sample_409.png,3.555555555555556,,"ERROR: Error code: 429 - {'error': {'message': 'Rate limit reached for gpt-4o-mini in organization org-jaOIPwIrhEUxsOLqlq6vpjph on tokens per min (TPM): Limit 200000, Used 200000, Requested 821. Please try again in 246ms. Visit https://platform.openai.com/account/rate-limits to learn more.', 'type': 'tokens', 'param': None, 'code': 'rate_limit_exceeded'}}"
+sample_57,,results/code_renders_merged/images\sample_57.png,3.724,5.0,5
+sample_412,,results/code_renders_merged/images\sample_412.png,3.111111111111111,3.0,3
+sample_24,,results/code_renders_merged/images\sample_24.png,3.661157024793389,,"ERROR: Error code: 429 - {'error': {'message': 'Rate limit reached for gpt-4o-mini in organization org-jaOIPwIrhEUxsOLqlq6vpjph on tokens per min (TPM): Limit 200000, Used 200000, Requested 821. Please try again in 246ms. Visit https://platform.openai.com/account/rate-limits to learn more.', 'type': 'tokens', 'param': None, 'code': 'rate_limit_exceeded'}}"
+sample_17,,results/code_renders_merged/images\sample_17.png,3.054621848739496,4.0,4
+sample_66,,results/code_renders_merged/images\sample_66.png,2.764705882352941,3.0,3
+sample_131,,results/code_renders_merged/images\sample_131.png,3.644628099173554,3.0,3
+sample_31,,results/code_renders_merged/images\sample_31.png,3.70566037735849,,"ERROR: Error code: 429 - {'error': {'message': 'Rate limit reached for gpt-4o-mini in organization org-jaOIPwIrhEUxsOLqlq6vpjph on tokens per min (TPM): Limit 200000, Used 200000, Requested 821. Please try again in 246ms. Visit https://platform.openai.com/account/rate-limits to learn more.', 'type': 'tokens', 'param': None, 'code': 'rate_limit_exceeded'}}"
+sample_84,,results/code_renders_merged/images\sample_84.png,3.338888888888889,3.0,3
+sample_289,,results/code_renders_merged/images\sample_289.png,3.0,3.0,3
+sample_408,,results/code_renders_merged/images\sample_408.png,3.888888888888889,3.0,3
+sample_334,,results/code_renders_merged/images\sample_334.png,4.666666666666667,,"ERROR: Error code: 429 - {'error': {'message': 'Rate limit reached for gpt-4o-mini in organization org-jaOIPwIrhEUxsOLqlq6vpjph on tokens per min (TPM): Limit 200000, Used 200000, Requested 821. Please try again in 246ms. Visit https://platform.openai.com/account/rate-limits to learn more.', 'type': 'tokens', 'param': None, 'code': 'rate_limit_exceeded'}}"
+sample_153,,results/code_renders_merged/images\sample_153.png,4.016528925619835,,"ERROR: Error code: 429 - {'error': {'message': 'Rate limit reached for gpt-4o-mini in organization org-jaOIPwIrhEUxsOLqlq6vpjph on tokens per min (TPM): Limit 200000, Used 200000, Requested 821. Please try again in 246ms. Visit https://platform.openai.com/account/rate-limits to learn more.', 'type': 'tokens', 'param': None, 'code': 'rate_limit_exceeded'}}"
+sample_246,,results/code_renders_merged/images\sample_246.png,3.2222222222222223,4.0,4
+sample_204,,results/code_renders_merged/images\sample_204.png,3.9421487603305785,4.0,4
+sample_210,,results/code_renders_merged/images\sample_210.png,3.355371900826446,3.0,3
+sample_5,,results/code_renders_merged/images\sample_5.png,2.936651583710407,,"ERROR: Error code: 429 - {'error': {'message': 'Rate limit reached for gpt-4o-mini in organization org-jaOIPwIrhEUxsOLqlq6vpjph on tokens per min (TPM): Limit 200000, Used 200000, Requested 821. Please try again in 246ms. Visit https://platform.openai.com/account/rate-limits to learn more.', 'type': 'tokens', 'param': None, 'code': 'rate_limit_exceeded'}}"
+sample_45,,results/code_renders_merged/images\sample_45.png,3.439655172413793,3.0,3
+sample_281,,results/code_renders_merged/images\sample_281.png,3.888888888888889,3.0,3
+sample_403,,results/code_renders_merged/images\sample_403.png,3.555555555555556,,"ERROR: Error code: 429 - {'error': {'message': 'Rate limit reached for gpt-4o-mini in organization org-jaOIPwIrhEUxsOLqlq6vpjph on tokens per min (TPM): Limit 200000, Used 200000, Requested 821. Please try again in 246ms. Visit https://platform.openai.com/account/rate-limits to learn more.', 'type': 'tokens', 'param': None, 'code': 'rate_limit_exceeded'}}"
+sample_362,,results/code_renders_merged/images\sample_362.png,3.111111111111111,3.0,3

@@ -1,0 +1,10 @@
+/**
+ * Helper to cast {@link #getWidget()} to {@link AbstractTextField}. The
+ * method exists only because getWidget() must return a {@link Widget} and
+ * not an interface.
+ *
+ * @return the widget as an AbstractTextFieldWidget
+ */
+private AbstractTextFieldWidget getAbstractTextField() {
+    return ((AbstractTextFieldWidget) (getWidget()));
+}

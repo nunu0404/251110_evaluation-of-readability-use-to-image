@@ -1,0 +1,16 @@
+/**
+ * Adds a previously removed property back to GeneratedPropertyContainer.
+ * Adding a property that is not previously removed causes an
+ * UnsupportedOperationException.
+ */
+@Override
+public boolean addContainerProperty(Object propertyId, Class<?> type,
+        Object defaultValue) throws UnsupportedOperationException {
+    if (!removedProperties.contains(propertyId)) {
+        throw new UnsupportedOperationException(
+                "GeneratedPropertyContainer does not support adding properties.");
+    }
+    removedProperties.remove(propertyId);
+    fireContainerPropertySetChange();
+    return true;
+}

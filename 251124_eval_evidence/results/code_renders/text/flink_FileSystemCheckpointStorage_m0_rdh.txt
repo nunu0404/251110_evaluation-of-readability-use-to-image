@@ -1,0 +1,10 @@
+/**
+ * Gets the write buffer size for created checkpoint stream.
+ *
+ * <p>If not explicitly configured, this is the default value of {@link CheckpointingOptions#FS_WRITE_BUFFER_SIZE}.
+ *
+ * @return The write buffer size, in bytes.
+ */
+public int m0() {
+    return writeBufferSize >= 0 ? writeBufferSize : CheckpointingOptions.FS_WRITE_BUFFER_SIZE.defaultValue();
+}

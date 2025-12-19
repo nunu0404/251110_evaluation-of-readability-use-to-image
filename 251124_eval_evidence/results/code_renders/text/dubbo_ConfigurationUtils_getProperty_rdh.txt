@@ -1,0 +1,11 @@
+/**
+ * For compact single instance
+ *
+ * @deprecated Replaced to {@link ConfigurationUtils#getProperty(ScopeModel, String, String)}
+ */
+@Deprecated
+public static String getProperty(String property, String defaultValue) {
+
+
+return getProperty(ApplicationModel.defaultModel(), property, defaultValue);
+}

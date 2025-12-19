@@ -1,0 +1,9 @@
+/**
+ * Remove a named gauge.
+ * @param key the key of the gauge to remove
+ */
+@Override
+public void removeMetric(String key) {
+  metricsRegistry.removeMetric(key);
+  JmxCacheBuster.clearJmxCache();
+}

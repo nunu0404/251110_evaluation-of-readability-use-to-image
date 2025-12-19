@@ -1,0 +1,10 @@
+/**
+ * @param service       one service name
+ * @param otherServices other service names
+ * @return {@link ReferenceBuilder}
+ * @since 2.7.8
+ */
+public ReferenceBuilder<T> services(String service, String... otherServices) {
+    this.services = toCommaDelimitedString(service, otherServices);
+    return getThis();
+}

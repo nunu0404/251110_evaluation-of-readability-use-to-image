@@ -1,0 +1,20 @@
+/**
+ * Override {@link NamespaceHandlerSupport#parse(Element, ParserContext)} method
+ *
+ * @param element
+ * 		{@link Element}
+ * @param parserContext
+ * 		{@link ParserContext}
+ * @return  * @since 2.7.5
+ */
+@Override
+public BeanDefinition parse(Element element, ParserContext
+parserContext) {
+    BeanDefinitionRegistry registry = parserContext.getRegistry();
+    registerAnnotationConfigProcessors(registry);
+    // initialize dubbo beans
+    DubboSpringInitializer.initialize(parserContext.getRegistry());
+    BeanDefinition beanDefinition = super.parse(element, parserContext);
+    setSource(beanDefinition);
+    return beanDefinition;
+}

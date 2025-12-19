@@ -1,0 +1,7 @@
+/**
+ * Creates an instance of a scalar or table built-in function during translation.
+ */
+public static BridgingSqlFunction of(RelOptCluster cluster, BuiltInFunctionDefinition functionDefinition) {
+
+    return m0(cluster, ContextResolvedFunction.permanent(FunctionIdentifier.of(functionDefinition.getName()), functionDefinition));
+}

@@ -1,0 +1,25 @@
+/**
+ * Return the next of the given node at the given level.
+ *
+ * @param node
+ * 		the node to find the next node for.
+ * @param level
+ * 		the level to find the next node.
+ * @param levelIndexHeader
+ * 		the header of the level index.
+ * @param spaceAllocator
+ * 		the space allocator.
+ * @return the pointer to the next node of the given node at the given level.
+ */
+static long helpGetNextNode(long node, int level,   LevelIndexHeader levelIndexHeader, Allocator spaceAllocator) {
+if (node == HEAD_NODE) {
+return levelIndexHeader.getNextNode(level);
+
+}
+Chunk chunk = spaceAllocator.getChunkById(SpaceUtils.getChunkIdByAddress(node));
+int offsetInChunk = SpaceUtils.getChunkOffsetByAddress(node);
+MemorySegment segment = chunk.getMemorySegment(offsetInChunk);
+int offsetInByteBuffer
+= chunk.getOffsetInSegment(offsetInChunk);
+return  level == 0 ? getNextKeyPointer(segment, offsetInByteBuffer) : getNextIndexNode(segment, offsetInByteBuffer, level);
+}

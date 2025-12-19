@@ -1,0 +1,15 @@
+/**
+ * Declare that task recovery is not supported.
+ * It would be, if someone added the code *and tests*.
+ * @param jobContext
+ *          Context of the job whose output is being written.
+ * @return false, always
+ * @throws IOException never
+ */
+@Override
+public boolean isRecoverySupported(final JobContext jobContext)
+    throws IOException {
+  LOG.info("Probe for isRecoverySupported({}): returning false",
+      jobContext.getJobID());
+  return false;
+}

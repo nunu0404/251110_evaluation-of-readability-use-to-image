@@ -1,0 +1,14 @@
+/*
+ * (non-Javadoc)
+ *
+ * @see
+ * com.google.gwt.event.dom.client.BlurHandler#onBlur(com.google.gwt.event
+ * .dom.client.BlurEvent)
+ */
+@Override
+public void onBlur(BlurEvent event) {
+    treeHasFocus = false;
+    if (focusedNode != null) {
+        focusedNode.setFocused(false);
+    }
+}

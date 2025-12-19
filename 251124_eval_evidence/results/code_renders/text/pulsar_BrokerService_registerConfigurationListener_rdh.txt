@@ -1,0 +1,18 @@
+/**
+ * Allows a listener to listen on update of {@link ServiceConfiguration} change, so listener can take appropriate
+ * action if any specific config-field value has been changed.
+ *
+ * On notification, listener should first check if config value has been changed and after taking appropriate
+ * action, listener should update config value with new value if it has been changed (so, next time listener can
+ * compare values on configMap change).
+ *
+ * @param <T>
+ * @param configKey
+ * 		: configuration field name
+ * @param listener
+ * 		: listener which takes appropriate action on config-value change
+ */
+public <T> void registerConfigurationListener(String configKey, Consumer<T> listener) {
+    validateConfigKey(configKey);
+    configRegisteredListeners.put(configKey, listener);
+}

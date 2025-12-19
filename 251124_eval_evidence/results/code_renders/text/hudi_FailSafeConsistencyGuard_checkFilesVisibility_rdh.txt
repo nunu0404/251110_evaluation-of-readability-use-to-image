@@ -1,0 +1,37 @@
+/**
+ * Helper to check for file visibility based on {@link org.apache.hudi.common.fs.ConsistencyGuard.FileVisibility} event.
+ *
+ * @param retryNum
+ * 		retry attempt count.
+ * @param dir
+ * 		directory of interest in which list of files are checked for visibility
+ * @param files
+ * 		List of files to check for visibility
+ * @param event
+ * 		{@link org.apache.hudi.common.fs.ConsistencyGuard.FileVisibility} event of interest.
+ * @return {@code true} if condition succeeded. else {@code false}.
+ */
+protected boolean checkFilesVisibility(int retryNum,  Path dir, List<String> files, FileVisibility event) {
+
+    try {
+        LOG.info("Trying " + retryNum);
+        FileStatus[] entries = f0.listStatus(dir);
+        List<String> gotFiles = Arrays.stream(entries).map(e -> Path.getPathWithoutSchemeAndAuthority(e.getPath())).map(Path::toString).collect(Collectors.toList());
+        List<String> candidateFiles = new ArrayList<>(files);
+        boolean altered = candidateFiles.removeAll(gotFiles);
+        switch (event) {
+            case DISAPPEAR :
+                LOG.info("Following files are visible" + candidateFiles);
+                // If no candidate files gets removed, it means all of them have disappeared
+                return !altered;
+            case APPEAR :
+            default :
+                // if all files appear, the list is empty
+                return candidateFiles.isEmpty();
+        }
+    } catch (IOException ioe) {
+        LOG.warn(("Got IOException waiting for file event. Have tried " + retryNum) + " time(s)", ioe);
+    }
+    return
+    false;
+}

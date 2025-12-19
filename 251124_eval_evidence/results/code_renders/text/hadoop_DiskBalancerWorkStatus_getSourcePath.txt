@@ -1,0 +1,8 @@
+/**
+ * Returns the source path.
+ *
+ * @return - Source path
+ */
+public String getSourcePath() {
+  return sourcePath;
+}

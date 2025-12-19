@@ -1,0 +1,7 @@
+/**
+ * Like {@link #asJsonString()}, but prints the result to {@link System#out}.
+ */
+default CompiledPlan printJsonString() {
+    System.out.println(this.asJsonString());
+    return this;
+}

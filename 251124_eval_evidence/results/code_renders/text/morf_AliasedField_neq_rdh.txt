@@ -1,0 +1,11 @@
+/**
+ *
+ * @param value
+ * 		value to compare to
+ * @return criteria for non-equality of this field to value.
+ */
+public Criterion neq(Object value) {
+return  Criterion.neq(this,   value);
+
+
+}

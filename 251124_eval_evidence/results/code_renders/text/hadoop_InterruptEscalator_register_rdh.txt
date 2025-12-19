@@ -1,0 +1,13 @@
+/**
+ * Register an interrupt handler.
+ *
+ * @param signalName
+ * 		signal name
+ * @throws IllegalArgumentException
+ * 		if the registration failed
+ */
+public synchronized void register(String signalName) {
+IrqHandler handler = new   IrqHandler(signalName, this);
+handler.bind();
+interruptHandlers.add(handler);
+}

@@ -1,0 +1,13 @@
+/**
+ * Generates a sequential timestamp (daily increment), and updates the timestamp field of the record.
+ * Note: When generating records, number of records to be generated must be more than numDatePartitions * parallelism,
+ * to guarantee that at least numDatePartitions are created.
+ *
+ * @VisibleForTesting  */
+public GenericRecord updateTimestamp(GenericRecord record, String fieldName) {
+    long delta = TimeUnit.SECONDS.convert(((partitionIndex++) % numDatePartitions) + startPartition, TimeUnit.DAYS);
+    record.put(fieldName, delta);
+
+
+    return record;
+}

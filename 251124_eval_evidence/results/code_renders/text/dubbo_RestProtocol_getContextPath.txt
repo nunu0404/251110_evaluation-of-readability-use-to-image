@@ -1,0 +1,23 @@
+/**
+ * getPath() will return: [contextpath + "/" +] path
+ * 1. contextpath is empty if user does not set through ProtocolConfig or ProviderConfig
+ * 2. path will never be empty, its default value is the interface name.
+ *
+ * @return return path only if user has explicitly gave then a value.
+ */
+private String getContextPath(URL url) {
+    String contextPath = url.getPath();
+    if (contextPath != null) {
+        if (contextPath.equalsIgnoreCase(url.getParameter(INTERFACE_KEY))) {
+            return "";
+        }
+        if (contextPath.endsWith(url.getParameter(INTERFACE_KEY))) {
+            contextPath = contextPath.substring(0, contextPath.lastIndexOf(url.getParameter(INTERFACE_KEY)));
+        }
+        return contextPath.endsWith(PATH_SEPARATOR)
+                ? contextPath.substring(0, contextPath.length() - 1)
+                : contextPath;
+    } else {
+        return "";
+    }
+}

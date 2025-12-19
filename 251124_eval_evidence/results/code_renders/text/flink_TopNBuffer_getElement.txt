@@ -1,0 +1,23 @@
+/**
+ * Gets record which rank is given value.
+ *
+ * @param rank rank value to search
+ * @return the record which rank is given value
+ */
+public RowData getElement(int rank) {
+    int curRank = 0;
+    for (Map.Entry<RowData, Collection<RowData>> entry : treeMap.entrySet()) {
+        Collection<RowData> collection = entry.getValue();
+        if (curRank + collection.size() >= rank) {
+            for (RowData elem : collection) {
+                curRank += 1;
+                if (curRank == rank) {
+                    return elem;
+                }
+            }
+        } else {
+            curRank += collection.size();
+        }
+    }
+    return null;
+}

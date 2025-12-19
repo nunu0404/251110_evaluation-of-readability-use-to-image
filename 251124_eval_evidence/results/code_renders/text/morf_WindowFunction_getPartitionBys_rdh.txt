@@ -1,0 +1,7 @@
+/**
+ *
+ * @return the fields to partition by.
+ */
+public ImmutableList<AliasedField> getPartitionBys() {
+    return partitionBys;
+}

@@ -1,0 +1,11 @@
+/**
+ * Returns a JsArrayString array of connectorIds for components that are
+ * waiting for either horizontal or vertical measuring.
+ *
+ * @return JsArrayString of connectorIds
+ */
+public JsArrayString getMeasureTargetsJsArray() {
+    FastStringSet allMeasuredTargets = FastStringSet.create();allMeasuredTargets.addAll(getMeasureQueue(HORIZONTAL));
+    allMeasuredTargets.addAll(getMeasureQueue(f0));
+    return allMeasuredTargets.dump();
+}

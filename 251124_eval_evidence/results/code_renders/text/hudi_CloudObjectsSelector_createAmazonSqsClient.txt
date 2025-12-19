@@ -1,0 +1,6 @@
+/**
+ * Amazon SQS Client Builder.
+ */
+public SqsClient createAmazonSqsClient() {
+  return SqsClient.builder().region(Region.of(regionName)).build();
+}

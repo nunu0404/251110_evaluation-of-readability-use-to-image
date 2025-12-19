@@ -1,0 +1,7 @@
+/**
+ * Set the login object
+ * @param login
+ */
+public void setLogin(LoginContext login) {
+  this.login = login;
+}

@@ -1,0 +1,42 @@
+/**
+ * Compiles an expression code to a janino {@link ExpressionEvaluator}.
+ *
+ * @param code the expression code
+ * @param argumentNames the expression argument names
+ * @param argumentClasses the expression argument classes
+ * @param returnClass the return type of the expression
+ * @return the compiled class
+ */
+public static ExpressionEvaluator compileExpression(
+        String code,
+        List<String> argumentNames,
+        List<Class<?>> argumentClasses,
+        Class<?> returnClass) {
+    try {
+        ExpressionKey key =
+                new ExpressionKey(code, argumentNames, argumentClasses, returnClass);
+        return COMPILED_EXPRESSION_CACHE.get(
+                key,
+                () -> {
+                    ExpressionEvaluator expressionEvaluator = new ExpressionEvaluator();
+                    // Input args
+                    expressionEvaluator.setParameters(
+                            argumentNames.toArray(new String[0]),
+                            argumentClasses.toArray(new Class[0]));
+                    // Result type
+                    expressionEvaluator.setExpressionType(returnClass);
+                    try {
+                        // Compile
+                        expressionEvaluator.cook(code);
+                    } catch (CompileException e) {
+                        throw new InvalidProgramException(
+                                "Table program cannot be compiled. This is a bug. Please file an issue.\nExpression: "
+                                        + code,
+                                e);
+                    }
+                    return expressionEvaluator;
+                });
+    } catch (Exception e) {
+        throw new FlinkRuntimeException(e.getMessage(), e);
+    }
+}

@@ -1,0 +1,4 @@
+// --------------------------------------------------------------------------------------------
+private static String createStateId(int fieldIndex, String fieldName) {
+    return (("agg" + fieldIndex) + "$") + fieldName;
+}

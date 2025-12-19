@@ -1,0 +1,6 @@
+/**
+ * @return 2 to the power of a in GF(size)
+ */
+int exp(int a) {
+  return expTable[a];
+}

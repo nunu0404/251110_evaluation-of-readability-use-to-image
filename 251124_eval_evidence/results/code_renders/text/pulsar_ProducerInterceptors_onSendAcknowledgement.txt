@@ -1,0 +1,26 @@
+/**
+ * This method is called when the message send to the broker has been acknowledged, or when sending the record fails
+ * before it gets send to the broker.
+ * This method calls {@link ProducerInterceptor#onSendAcknowledgement(Producer, Message, MessageId, Throwable)}
+ * method for each interceptor.
+ *
+ * This method does not throw exceptions. Exceptions thrown by any of interceptor methods are caught and ignored.
+ *
+ * @param producer the producer which contains the interceptor.
+ * @param message The message returned from the last interceptor is returned from
+ *   {@link ProducerInterceptor#beforeSend(Producer, Message)}
+ * @param msgId The message id that broker returned. Null if has error occurred.
+ * @param exception The exception thrown during processing of this message. Null if no error occurred.
+ */
+public void onSendAcknowledgement(Producer producer, Message message, MessageId msgId, Throwable exception) {
+    for (ProducerInterceptor interceptor : interceptors) {
+        if (!interceptor.eligible(message)) {
+            continue;
+        }
+        try {
+            interceptor.onSendAcknowledgement(producer, message, msgId, exception);
+        } catch (Throwable e) {
+            log.warn("Error executing interceptor onSendAcknowledgement callback ", e);
+        }
+    }
+}

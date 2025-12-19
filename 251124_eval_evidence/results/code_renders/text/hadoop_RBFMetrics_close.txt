@@ -1,0 +1,13 @@
+/**
+ * Unregister the JMX beans.
+ */
+public void close() {
+  if (this.routerBeanName != null) {
+    MBeans.unregister(routerBeanName);
+  }
+  if (this.federationBeanName != null) {
+    MBeans.unregister(federationBeanName);
+  }
+  MetricsSystem ms = DefaultMetricsSystem.instance();
+  ms.unregisterSource(RBFMetrics.class.getName());
+}

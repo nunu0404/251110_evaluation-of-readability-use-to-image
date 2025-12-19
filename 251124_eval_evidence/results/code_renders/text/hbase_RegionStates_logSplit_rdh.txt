@@ -1,0 +1,9 @@
+/**
+ * Called after we've split all logs on a crashed Server.
+ *
+ * @see #logSplitting(ServerName)
+ */
+public void logSplit(final ServerName serverName)
+{
+setServerState(serverName, ServerState.OFFLINE);
+}

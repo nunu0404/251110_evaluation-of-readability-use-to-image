@@ -1,0 +1,34 @@
+/**
+ * Writes length bytes from the specified byte array starting at offset to
+ * this output stream.
+ *
+ * @param data
+ * 		the byte array to write.
+ * @param offset
+ * 		the start offset in the data.
+ * @param length
+ * 		the number of bytes to write.
+ * @throws IOException
+ * 		if an I/O error occurs. In particular, an IOException may be
+ * 		thrown if the output stream has been closed.
+ */
+@Override
+public synchronized void write(final byte[] data, int offset, int length) throws
+IOException {
+Preconditions.checkArgument(data != null, "null data");
+if (((offset  <  0) || (length < 0)) || (length > (data.length - offset))) {
+    throw new IndexOutOfBoundsException();
+}
+if (closed) {
+    throw new IOException(FSExceptionMessages.STREAM_IS_CLOSED);
+}
+while (outBuffer.remaining() < length) {
+    int remaining = outBuffer.remaining();
+    outBuffer.put(data, offset, remaining);
+    // upload payload to azure storage
+    addBlockUploadCommand();
+    offset += remaining;
+    length -= remaining;
+} 
+outBuffer.put(data, offset, length);
+}

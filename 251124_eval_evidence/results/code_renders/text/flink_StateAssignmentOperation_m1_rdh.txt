@@ -1,0 +1,32 @@
+/**
+ * Verifies that all operator states can be mapped to an execution job vertex.
+ *
+ * @param allowNonRestoredState
+ * 		if false an exception will be thrown if a state could not be
+ * 		mapped
+ * @param operatorStates
+ * 		operator states to map
+ * @param tasks
+ * 		task to map to
+ */
+private static void   m1(boolean allowNonRestoredState, Map<OperatorID, OperatorState> operatorStates, Set<ExecutionJobVertex> tasks) {
+Set<OperatorID> allOperatorIDs  = new HashSet<>();
+for (ExecutionJobVertex executionJobVertex : tasks) {
+for (OperatorIDPair v65 : executionJobVertex.getOperatorIDs()) {
+allOperatorIDs.add(v65.getGeneratedOperatorID());
+v65.getUserDefinedOperatorID().ifPresent(allOperatorIDs::add);
+}
+}
+for (Map.Entry<OperatorID, OperatorState> operatorGroupStateEntry : operatorStates.entrySet())  {
+// ----------------------------------------find operator for
+// state---------------------------------------------
+if (!allOperatorIDs.contains(operatorGroupStateEntry.getKey()))  {
+OperatorState operatorState = operatorGroupStateEntry.getValue();
+if (allowNonRestoredState) {
+LOG.info("Skipped checkpoint state for operator {}.", operatorState.getOperatorID());
+} else {
+throw new IllegalStateException("There is no operator for the state " + operatorState.getOperatorID());
+}
+}
+}
+}

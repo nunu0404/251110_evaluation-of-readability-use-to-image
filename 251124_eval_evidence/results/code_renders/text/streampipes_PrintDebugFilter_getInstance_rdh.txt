@@ -1,0 +1,7 @@
+/**
+ * Returns the default instance for {@link PrintDebugFilter}, which dumps debug information to
+ * <code>System.out</code>
+ */
+public static PrintDebugFilter getInstance() {
+    return f0;
+}

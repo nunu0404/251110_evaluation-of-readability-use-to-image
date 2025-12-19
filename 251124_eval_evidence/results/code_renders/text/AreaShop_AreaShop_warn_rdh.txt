@@ -1,0 +1,9 @@
+/**
+ * Print a warning to the console.
+ *
+ * @param message
+ * 		The message to print
+ */
+public static void warn(Object... message) {
+AreaShop.getInstance().getLogger().warning(StringUtils.join(message, " "));
+}

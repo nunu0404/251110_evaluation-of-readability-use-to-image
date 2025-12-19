@@ -1,0 +1,4 @@
+/** Returns true, if this object is the default reference. */
+public boolean isDefaultReference() {
+    return encodedReference == null;
+}

@@ -1,0 +1,7 @@
+/**
+ * Whether to include MVCC or not
+ */
+public CreateStoreFileWriterParams includeMVCCReadpoint(boolean includeMVCCReadpoint) {
+  this.includeMVCCReadpoint = includeMVCCReadpoint;
+  return this;
+}

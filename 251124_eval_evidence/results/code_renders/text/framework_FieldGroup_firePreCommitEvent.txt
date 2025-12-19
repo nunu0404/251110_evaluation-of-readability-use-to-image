@@ -1,0 +1,14 @@
+/**
+ * Sends a preCommit event to all registered commit handlers
+ *
+ * @throws CommitException
+ *             If the commit should be aborted
+ */
+private void firePreCommitEvent() throws CommitException {
+    CommitHandler[] handlers = commitHandlers
+            .toArray(new CommitHandler[commitHandlers.size()]);
+
+    for (CommitHandler handler : handlers) {
+        handler.preCommit(new CommitEvent(this));
+    }
+}

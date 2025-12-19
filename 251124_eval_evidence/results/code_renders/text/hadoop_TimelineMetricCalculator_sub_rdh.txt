@@ -1,0 +1,23 @@
+/**
+ * Subtract operation between two Numbers.
+ *
+ * @param n1
+ * 		Number n1
+ * @param n2
+ * 		Number n2
+ * @return Number represent to (n1 - n2).
+ */
+public  static Number sub(Number n1, Number n2)   {
+if (n1   == null) {
+    throw  new YarnRuntimeException("Number to be subtracted shouldn't be null.");
+} else if (n2 == null) {
+    return n1;
+
+}if ((n1 instanceof Integer) || (n1 instanceof Long)) {
+    return n1.longValue() - n2.longValue();
+}
+if ((n1 instanceof Float) || (n1 instanceof Double)) {
+    return n1.doubleValue() - n2.doubleValue();
+}
+// TODO throw warnings/exceptions for other types of number.
+return null;}

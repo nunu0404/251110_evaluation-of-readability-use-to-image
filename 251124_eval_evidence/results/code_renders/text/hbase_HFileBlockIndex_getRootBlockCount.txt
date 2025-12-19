@@ -1,0 +1,4 @@
+/** Returns the number of root-level blocks in this block index */
+public int getRootBlockCount() {
+  return rootCount;
+}

@@ -1,0 +1,9 @@
+/**
+ * Sets the value to the given date and time.
+ *
+ * @param value
+ * 		the date and time to set.
+ */
+public void setDateTime(LocalDateTime value) {
+    setISOValue(value.format(getISOFormatter()));
+}

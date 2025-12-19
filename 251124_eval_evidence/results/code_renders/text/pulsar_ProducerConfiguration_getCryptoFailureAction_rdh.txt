@@ -1,0 +1,7 @@
+/**
+ *
+ * @return The ProducerCryptoFailureAction
+ */
+public ProducerCryptoFailureAction getCryptoFailureAction()  {
+    return conf.getCryptoFailureAction();
+}

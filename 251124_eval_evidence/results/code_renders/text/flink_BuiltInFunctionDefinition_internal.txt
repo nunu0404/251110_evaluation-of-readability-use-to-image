@@ -1,0 +1,8 @@
+/**
+ * Specifies that this {@link BuiltInFunctionDefinition} is meant for internal purposes only
+ * and should not be exposed when listing functions.
+ */
+public Builder internal() {
+    this.isInternal = true;
+    return this;
+}

@@ -1,0 +1,18 @@
+/**
+ * {@inheritDoc}
+ *
+ * <p>
+ * The {@link #getSession()} and {@link #getUI()} methods might return
+ * <code>null</code> after this method is called.
+ * </p>
+ */
+@Override
+public void detach() {
+    for (ClientConnector connector : getAllChildrenIterable(this)) {
+        connector.detach();
+    }
+
+    fireEvent(new DetachEvent(this));
+
+    getUI().getConnectorTracker().unregisterConnector(this);
+}

@@ -1,0 +1,7 @@
+/**
+ * @return an object used for mutual exclusion of all operations that involve data and state
+ *     mutation. (a.k.a. checkpoint lock).
+ */
+public Object getMutex() {
+    return mutex;
+}

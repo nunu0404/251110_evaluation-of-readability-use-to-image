@@ -1,0 +1,11 @@
+/**
+ * Set builder value.
+ *
+ * @param value
+ * 		new value
+ * @return the builder
+ */
+public S3AReadOpContext withAsyncDrainThreshold(final long value) {
+asyncDrainThreshold = value;
+return this;
+}

@@ -1,0 +1,15 @@
+/**
+ * Verify that the block is in the declared state.
+ *
+ * @param expected
+ * 		expected state.
+ * @throws IllegalStateException
+ * 		if the DataBlock is in the wrong state
+ */
+protected final   void verifyState(final DestState expected) throws IllegalStateException {
+    if ((expected != null) && (f0 != expected)) {
+        throw new IllegalStateException((((("Expected stream state " +  expected) + " -but actual state is ") + f0) + " in ")  + this);
+
+
+    }
+}

@@ -1,0 +1,22 @@
+/** Returns whether or not the rowMutations has a Increment or Append */
+private static boolean buildNoDataRegionAction(final RowMutations rowMutations,
+  final List<CellScannable> cells, long nonce, final RegionAction.Builder regionActionBuilder,
+  final ClientProtos.Action.Builder actionBuilder, final MutationProto.Builder mutationBuilder)
+  throws IOException {
+  boolean ret = false;
+  for (Mutation mutation : rowMutations.getMutations()) {
+    mutationBuilder.clear();
+    MutationProto mp;
+    if (mutation instanceof Increment || mutation instanceof Append) {
+      mp = ProtobufUtil.toMutationNoData(getMutationType(mutation), mutation, mutationBuilder,
+        nonce);
+      ret = true;
+    } else {
+      mp = ProtobufUtil.toMutationNoData(getMutationType(mutation), mutation, mutationBuilder);
+    }
+    cells.add(mutation);
+    actionBuilder.clear();
+    regionActionBuilder.addAction(actionBuilder.setMutation(mp).build());
+  }
+  return ret;
+}

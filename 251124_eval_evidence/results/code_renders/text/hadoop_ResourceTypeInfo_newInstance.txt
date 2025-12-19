@@ -1,0 +1,11 @@
+/**
+ * Create a new instance of ResourceTypeInfo from name.
+ *
+ * @param name name of resource type
+ * @return the new ResourceTypeInfo object
+ */
+@InterfaceAudience.Public
+@InterfaceStability.Unstable
+public static ResourceTypeInfo newInstance(String name) {
+  return ResourceTypeInfo.newInstance(name, "");
+}

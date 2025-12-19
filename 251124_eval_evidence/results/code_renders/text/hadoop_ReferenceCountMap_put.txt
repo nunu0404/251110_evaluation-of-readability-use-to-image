@@ -1,0 +1,15 @@
+/**
+ * Add the reference. If the instance already present, just increase the
+ * reference count.
+ * 
+ * @param key Key to put in reference map
+ * @return Referenced instance
+ */
+public E put(E key) {
+  E value = referenceMap.putIfAbsent(key, key);
+  if (value == null) {
+    value = key;
+  }
+  value.incrementAndGetRefCount();
+  return value;
+}

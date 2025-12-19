@@ -1,0 +1,1428 @@
+id,human_score,action_index,prompt_variant,reward,similarity,orig_proxy,new_proxy,change_ratio,original_code,rewritten_code
+sample_145,2.0991735537190084,1,Rewrite the code to maximize readability and simplicity.,25.991112698628754,0.24833333333333332,-90.1360959603881,-63.14498326175935,0.7516666666666667,"
+            public boolean check(Unit u, PathNode p) {
+                if (p.getTile().getSettlement() != null && p.getTile().getSettlement().getOwner() == player
+                        && p.getTile().getSettlement() != inSettlement) {
+                    Settlement s = p.getTile().getSettlement();
+                    int turns = p.getTurns();
+                    destinations.add(new ChoiceItem(s.toString() + "" ("" + turns + "")"", s));
+","```java
+public boolean check(Unit unit, PathNode pathNode) {
+    Settlement settlement = pathNode.getTile().getSettlement();
+    
+    if (isValidSettlement(settlement)) {
+        int turns = pathNode.getTurns();
+        String choiceLabel = createChoiceLabel(settlement, turns);
+        destinations.add(new ChoiceItem(choiceLabel, settlement));
+    }
+    
+    return false; // Assuming the method should return false if the condition is not met
+}
+
+private boolean isValidSettlement(Settlement settlement) {
+    return settlement != null 
+           && settlement.getOwner() == player 
+           && settlement != inSettlement;
+}
+
+private String createChoiceLabel(Settlement settlement, int turns) {
+    return settlement.toString() + "" ("" + turns + "")"";
+}
+```"
+sample_335,3.333333333333333,0,Rewrite the code for better readability.,-8.67250486442655,0.6616161616161617,-44.96319951266235,-53.1357043770889,0.33838383838383834,"public final void caseSList() throws RecognitionException, TokenStreamException {
+		
+		
+		{
+		_loop119:
+		do {
+			if ((_tokenSet_6.member(LA(1)))) {
+				statement();
+			}
+			else {
+				break _loop119;
+			}
+			
+		} while (true);
+		}
+	}","```java
+public final void caseSList() throws RecognitionException, TokenStreamException {
+    while (_tokenSet_6.member(LA(1))) {
+        statement();
+    }
+}
+```"
+sample_175,2.71900826446281,0,Rewrite the code for better readability.,32.628715250483765,0.8396094839609484,-78.5818742147707,-45.95315896428694,0.16039051603905163,"
+        if (missionChip == null) {
+            GraphicsConfiguration gc = GraphicsEnvironment.getLocalGraphicsEnvironment().getDefaultScreenDevice()
+                    .getDefaultConfiguration();
+            loadMissionChip(gc, color, expertMission);
+
+            if (expertMission) {
+                missionChip = expertMissionChips.get(color);
+","```java
+if (missionChip == null) {
+    GraphicsConfiguration graphicsConfig = 
+        GraphicsEnvironment.getLocalGraphicsEnvironment()
+            .getDefaultScreenDevice()
+            .getDefaultConfiguration();
+    
+    loadMissionChip(graphicsConfig, color, expertMission);
+
+    if (expertMission) {
+        missionChip = expertMissionChips.get(color);
+    }
+}
+```"
+sample_370,4.777777777777778,1,Rewrite the code to maximize readability and simplicity.,-1.9391416540642687,0.4479638009049774,-23.07727752463352,-24.016419178697788,0.5520361990950227,"@Override
+	public void release() {
+		if ( reader == null ) {
+			return;
+		}
+		try {
+			reader.close();
+		}
+		catch (IOException ignore) {
+		}
+	}","```java
+@Override
+public void release() {
+    if (isReaderNull()) {
+        return;
+    }
+    closeReader();
+}
+
+private boolean isReaderNull() {
+    return reader == null;
+}
+
+private void closeReader() {
+    try {
+        reader.close();
+    } catch (IOException e) {
+        // Ignored
+    }
+}
+```"
+sample_417,3.0,0,Rewrite the code for better readability.,5.12824138830473,0.672093023255814,-76.189352650408,-70.56111126210327,0.327906976744186,"private void resolveEntityKey(
+			ResultSet resultSet,
+			ResultSetProcessingContextImpl context,
+			FetchSource fetchSource,
+			Map<EntityReference,EntityReferenceInitializer> initializerByEntityReference) throws SQLException {
+		// Resolve any bidirectional entity references first.
+		for ( BidirectionalEntityReference bidirectionalEntityReference : fetchSource.getBidirectionalEntityReferences() ) {
+			final EntityReferenceInitializer targetEntityReferenceInitializer = initializerByEntityReference.get(
+					bidirectionalEntityReference.getTargetEntityReference()
+			);
+			resolveEntityKey(
+					resultSet,
+					context,
+					targetEntityReferenceInitializer,
+					initializerByEntityReference
+			);
+			targetEntityReferenceInitializer.hydrateEntityState( resultSet, context );
+		}
+		for ( Fetch fetch : fetchSource.getFetches() ) {
+			if ( EntityFetch.class.isInstance( fetch ) ) {
+				final EntityFetch entityFetch = (EntityFetch) fetch;
+				final EntityReferenceInitializer  entityReferenceInitializer = initializerByEntityReference.get( entityFetch );
+				if ( entityReferenceInitializer != null ) {
+					resolveEntityKey(
+							resultSet,
+							context,
+							entityReferenceInitializer,
+							initializerByEntityReference
+					);
+					entityReferenceInitializer.hydrateEntityState( resultSet, context );
+				}
+			}
+			else if ( CompositeFetch.class.isInstance( fetch ) ) {
+				resolveEntityKey(
+						resultSet,
+						context,
+						(CompositeFetch) fetch,
+						initializerByEntityReference );
+			}
+		}
+	}","```java
+private void resolveEntityKey(
+        ResultSet resultSet,
+        ResultSetProcessingContextImpl context,
+        FetchSource fetchSource,
+        Map<EntityReference, EntityReferenceInitializer> initializerByEntityReference
+) throws SQLException {
+    // Resolve any bidirectional entity references first.
+    for (BidirectionalEntityReference bidirectionalEntityReference : 
+            fetchSource.getBidirectionalEntityReferences()) {
+        
+        final EntityReferenceInitializer targetEntityReferenceInitializer = 
+                initializerByEntityReference.get(bidirectionalEntityReference.getTargetEntityReference());
+        
+        resolveEntityKey(
+                resultSet,
+                context,
+                targetEntityReferenceInitializer,
+                initializerByEntityReference
+        );
+        
+        targetEntityReferenceInitializer.hydrateEntityState(resultSet, context);
+    }
+    
+    for (Fetch fetch : fetchSource.getFetches()) {
+        if (fetch instanceof EntityFetch) {
+            final EntityFetch entityFetch = (EntityFetch) fetch;
+            final EntityReferenceInitializer entityReferenceInitializer = 
+                    initializerByEntityReference.get(entityFetch);
+            
+            if (entityReferenceInitializer != null) {
+                resolveEntityKey(
+                        resultSet,
+                        context,
+                        entityReferenceInitializer,
+                        initializerByEntityReference
+                );
+                
+                entityReferenceInitializer.hydrateEntityState(resultSet, context);
+            }
+        } else if (fetch instanceof CompositeFetch) {
+            resolveEntityKey(
+                    resultSet,
+                    context,
+                    (CompositeFetch) fetch,
+                    initializerByEntityReference
+            );
+        }
+    }
+}
+```"
+sample_73,3.510204081632653,0,Rewrite the code for better readability.,-0.23564196953802252,0.7096774193548387,-39.707214698647576,-39.4428566681856,0.29032258064516125,"				}
+			}
+			catch (Exception e) {
+			}
+
+			Thread.sleep(1000);
+		}
+
+		selenium.clickAt(""//div[@title='Knowledge Base Article']/p/a"",
+			RuntimeVariables.replace(""Add""));
+","```java
+try {
+    // Your code logic here
+} catch (Exception e) {
+    // Handle exception if necessary
+}
+
+Thread.sleep(1000);
+
+selenium.clickAt(""//div[@title='Knowledge Base Article']/p/a"",
+    RuntimeVariables.replace(""Add""));
+```"
+sample_132,3.5371900826446283,0,Rewrite the code for better readability.,8.708540884263027,0.796812749003984,-37.1291410348987,-28.420600150635675,0.20318725099601598,"
+        
+        btPanel.add(cancel);
+
+        getRootPane().setDefaultButton(ok);
+        
+        panel.add(btPanel, BorderLayout.SOUTH);
+","```java
+btPanel.add(cancel);
+
+getRootPane().setDefaultButton(ok);
+
+panel.add(btPanel, BorderLayout.SOUTH);
+```"
+sample_137,3.7355371900826446,0,Rewrite the code for better readability.,9.18047820004086,0.8444444444444444,-50.15259811520572,-40.97211991516486,0.15555555555555556,"        
+        mDevices = new Vector<DeviceIf>();
+        
+        DeviceFileHandling reader = new DeviceFileHandling();
+
+        for (int i = 0; i < num; i++) {
+            String classname = (String) in.readObject();
+","```java
+mDevices = new Vector<DeviceIf>();
+DeviceFileHandling reader = new DeviceFileHandling();
+
+for (int i = 0; i < num; i++) {
+    String className = (String) in.readObject();
+}
+```"
+sample_30,3.2519083969465647,0,Rewrite the code for better readability.,-3.6798196907478484,0.8569718731298623,-49.619650492266416,-53.299470183014265,0.14302812687013766,"		if (name == null) {
+			throw new IllegalArgumentException();
+		}
+
+		_events.add(new EventImpl(name.getLocalPart(), name, value));
+	}
+
+	public void setEvent(String name, Serializable value) {
+		if (name == null) {
+			throw new IllegalArgumentException();
+		}
+
+		setEvent(new QName(getDefaultNamespace(), name), value);
+	}
+
+	public void setPortletMode(PortletMode portletMode)
+		throws PortletModeException {
+
+		if (_redirectLocation != null) {
+			throw new IllegalStateException();
+		}
+
+		if (!_portletRequestImpl.isPortletModeAllowed(portletMode)) {
+			throw new PortletModeException(portletMode.toString(), portletMode);
+		}
+
+		try {
+			_portletMode = PortalUtil.updatePortletMode(
+				_portletName, _user, _layout, portletMode,
+				_portletRequestImpl.getHttpServletRequest());
+","```java
+if (name == null) {
+    throw new IllegalArgumentException();
+}
+
+_events.add(new EventImpl(name.getLocalPart(), name, value));
+}
+
+public void setEvent(String name, Serializable value) {
+    if (name == null) {
+        throw new IllegalArgumentException();
+    }
+
+    setEvent(new QName(getDefaultNamespace(), name), value);
+}
+
+public void setPortletMode(PortletMode portletMode) throws PortletModeException {
+    if (_redirectLocation != null) {
+        throw new IllegalStateException();
+    }
+
+    if (!_portletRequestImpl.isPortletModeAllowed(portletMode)) {
+        throw new PortletModeException(portletMode.toString(), portletMode);
+    }
+
+    try {
+        _portletMode = PortalUtil.updatePortletMode(
+            _portletName, 
+            _user, 
+            _layout, 
+            portletMode,
+            _portletRequestImpl.getHttpServletRequest()
+        );
+    }
+}
+```"
+sample_72,2.5851063829787235,0,Rewrite the code for better readability.,-9.45952682830628,0.8370102074415542,-70.21715376583128,-79.67668059413757,0.1629897925584458,"			RuntimeVariables.replace(""Add""));
+
+		for (int second = 0;; second++) {
+			if (second >= 90) {
+				fail(""timeout"");
+			}
+
+			try {
+				if (selenium.isVisible(
+							""//div[@class='lfr-component lfr-menu-list']/ul/li[4]/a"")) {
+					break;
+				}
+			}
+			catch (Exception e) {
+			}
+
+			Thread.sleep(1000);
+		}
+
+		assertEquals(RuntimeVariables.replace(""Basic Document""),
+			selenium.getText(
+				""//div[@class='lfr-component lfr-menu-list']/ul/li[4]/a""));
+		selenium.clickAt(""//div[@class='lfr-component lfr-menu-list']/ul/li[4]/a"",
+			RuntimeVariables.replace(""Basic Document""));
+		selenium.waitForPageToLoad(""30000"");
+		loadRequiredJavaScriptModules();
+		selenium.type(""//input[@id='_20_file']"",
+			RuntimeVariables.replace(
+				""L:\\portal\\build\\portal-web\\test\\com\\liferay\\portalweb\\portlet\\documentlibrary\\dependencies\\test_document.txt""));
+		selenium.type(""//input[@id='_20_title']"",
+			RuntimeVariables.replace(""DL Folder Document Title""));
+		selenium.type(""//textarea[@id='_20_description']"",
+			RuntimeVariables.replace(""DL Folder Document Description""));
+		selenium.clickAt(""//input[@value='Publish']"",
+			RuntimeVariables.replace(""Publish""));
+		selenium.waitForPageToLoad(""30000"");
+		loadRequiredJavaScriptModules();
+
+		for (int second = 0;; second++) {
+			if (second >= 90) {
+				fail(""timeout"");
+			}
+
+			try {
+				if (selenium.isVisible(""//div[@class='portlet-msg-success']"")) {
+					break;
+				}
+			}
+			catch (Exception e) {
+			}
+","```java
+RuntimeVariables.replace(""Add"");
+
+for (int timeoutCounter = 0; ; timeoutCounter++) {
+    if (timeoutCounter >= 90) {
+        fail(""timeout"");
+    }
+
+    try {
+        if (selenium.isVisible(""//div[@class='lfr-component lfr-menu-list']/ul/li[4]/a"")) {
+            break;
+        }
+    } catch (Exception e) {
+        // Ignoring exception
+    }
+
+    Thread.sleep(1000);
+}
+
+assertEquals(RuntimeVariables.replace(""Basic Document""),
+    selenium.getText(""//div[@class='lfr-component lfr-menu-list']/ul/li[4]/a""));
+
+selenium.clickAt(""//div[@class='lfr-component lfr-menu-list']/ul/li[4]/a"",
+    RuntimeVariables.replace(""Basic Document""));
+selenium.waitForPageToLoad(""30000"");
+loadRequiredJavaScriptModules();
+
+selenium.type(""//input[@id='_20_file']"",
+    RuntimeVariables.replace(""L:\\portal\\build\\portal-web\\test\\com\\liferay\\portalweb\\portlet\\documentlibrary\\dependencies\\test_document.txt""));
+selenium.type(""//input[@id='_20_title']"",
+    RuntimeVariables.replace(""DL Folder Document Title""));
+selenium.type(""//textarea[@id='_20_description']"",
+    RuntimeVariables.replace(""DL Folder Document Description""));
+
+selenium.clickAt(""//input[@value='Publish']"",
+    RuntimeVariables.replace(""Publish""));
+selenium.waitForPageToLoad(""30000"");
+loadRequiredJavaScriptModules();
+
+for (int timeoutCounter = 0; ; timeoutCounter++) {
+    if (timeoutCounter >= 90) {
+        fail(""timeout"");
+    }
+
+    try {
+        if (selenium.isVisible(""//div[@class='portlet-msg-success']"")) {
+            break;
+        }
+    } catch (Exception e) {
+        // Ignoring exception
+    }
+}
+```"
+sample_70,3.59375,0,Rewrite the code for better readability.,3.4251841548556,0.8994708994708994,-42.390548988140296,-38.965364833284696,0.10052910052910058,"
+		for (KaleoTimer model : models) {
+			soapModels.add(toSoapModel(model));
+		}
+
+		return soapModels.toArray(new KaleoTimerSoap[soapModels.size()]);
+	}
+
+	public KaleoTimerSoap() {
+	}
+","```java
+for (KaleoTimer model : models) {
+    soapModels.add(toSoapModel(model));
+}
+
+return soapModels.toArray(new KaleoTimerSoap[soapModels.size()]);
+```
+
+```java
+public KaleoTimerSoap() {
+}
+```"
+sample_94,3.1277777777777778,0,Rewrite the code for better readability.,0.7868289034034888,0.9143780290791599,-42.25632858428372,-41.46949968088023,0.08562197092084012,"			LiferayPortletRequest liferayPortletRequest,
+			LiferayPortletResponse liferayPortletResponse)
+		throws Exception;
+
+	public PortletURL getURLExport(
+			LiferayPortletRequest liferayPortletRequest,
+			LiferayPortletResponse liferayPortletResponse)
+		throws Exception;
+
+	public String getUrlTitle();
+","```java
+LiferayPortletRequest liferayPortletRequest,
+LiferayPortletResponse liferayPortletResponse)
+throws Exception;
+
+public PortletURL getURLExport(
+        LiferayPortletRequest liferayPortletRequest,
+        LiferayPortletResponse liferayPortletResponse)
+        throws Exception;
+
+public String getUrlTitle();
+```"
+sample_369,2.888888888888889,0,Rewrite the code for better readability.,-7.65301136279173,0.7639802631578947,-75.24332771814032,-82.89633908093205,0.2360197368421053,"/**
+	 * As per sections 12.2.3.23.9, 12.2.4.8.9 and 12.2.5.3.6 of the JPA 2.0
+	 * specification, the element-collection subelement completely overrides the
+	 * mapping for the specified field or property.  Thus, any methods which
+	 * might in some contexts merge with annotations must not do so in this
+	 * context.
+	 */
+	private void getElementCollection(List<Annotation> annotationList, XMLContext.Default defaults) {
+		for ( Element element : elementsForProperty ) {
+			if ( ""element-collection"".equals( element.getName() ) ) {
+				AnnotationDescriptor ad = new AnnotationDescriptor( ElementCollection.class );
+				addTargetClass( element, ad, ""target-class"", defaults );
+				getFetchType( ad, element );
+				getOrderBy( annotationList, element );
+				getOrderColumn( annotationList, element );
+				getMapKey( annotationList, element );
+				getMapKeyClass( annotationList, element, defaults );
+				getMapKeyTemporal( annotationList, element );
+				getMapKeyEnumerated( annotationList, element );
+				getMapKeyColumn( annotationList, element );
+				buildMapKeyJoinColumns( annotationList, element );
+				Annotation annotation = getColumn( element.element( ""column"" ), false, element );
+				addIfNotNull( annotationList, annotation );
+				getTemporal( annotationList, element );
+				getEnumerated( annotationList, element );
+				getLob( annotationList, element );
+				//Both map-key-attribute-overrides and attribute-overrides
+				//translate into AttributeOverride annotations, which need
+				//need to be wrapped in the same AttributeOverrides annotation.
+				List<AttributeOverride> attributes = new ArrayList<AttributeOverride>();
+				attributes.addAll( buildAttributeOverrides( element, ""map-key-attribute-override"" ) );
+				attributes.addAll( buildAttributeOverrides( element, ""attribute-override"" ) );
+				annotation = mergeAttributeOverrides( defaults, attributes, false );
+				addIfNotNull( annotationList, annotation );
+				annotation = getAssociationOverrides( element, defaults, false );
+				addIfNotNull( annotationList, annotation );
+				getCollectionTable( annotationList, element, defaults );
+				annotationList.add( AnnotationFactory.create( ad ) );
+				getAccessType( annotationList, element );
+			}
+		}
+	}","```java
+/**
+ * As per sections 12.2.3.23.9, 12.2.4.8.9 and 12.2.5.3.6 of the JPA 2.0
+ * specification, the element-collection subelement completely overrides the
+ * mapping for the specified field or property. Thus, any methods which
+ * might in some contexts merge with annotations must not do so in this
+ * context.
+ */
+private void getElementCollection(List<Annotation> annotationList, XMLContext.Default defaults) {
+    for (Element element : elementsForProperty) {
+        if (""element-collection"".equals(element.getName())) {
+            AnnotationDescriptor annotationDescriptor = new AnnotationDescriptor(ElementCollection.class);
+            addTargetClass(element, annotationDescriptor, ""target-class"", defaults);
+            getFetchType(annotationDescriptor, element);
+            getOrderBy(annotationList, element);
+            getOrderColumn(annotationList, element);
+            getMapKey(annotationList, element);
+            getMapKeyClass(annotationList, element, defaults);
+            getMapKeyTemporal(annotationList, element);
+            getMapKeyEnumerated(annotationList, element);
+            getMapKeyColumn(annotationList, element);
+            buildMapKeyJoinColumns(annotationList, element);
+            
+            Annotation columnAnnotation = getColumn(element.element(""column""), false, element);
+            addIfNotNull(annotationList, columnAnnotation);
+            
+            getTemporal(annotationList, element);
+            getEnumerated(annotationList, element);
+            getLob(annotationList, element);
+            
+            // Both map-key-attribute-overrides and attribute-overrides
+            // translate into AttributeOverride annotations, which need
+            // to be wrapped in the same AttributeOverrides annotation.
+            List<AttributeOverride> attributeOverrides = new ArrayList<>();
+            attributeOverrides.addAll(buildAttributeOverrides(element, ""map-key-attribute-override""));
+            attributeOverrides.addAll(buildAttributeOverrides(element, ""attribute-override""));
+            
+            Annotation mergedAttributes = mergeAttributeOverrides(defaults, attributeOverrides, false);
+            addIfNotNull(annotationList, mergedAttributes);
+            
+            Annotation associationOverrides = getAssociationOverrides(element, defaults, false);
+            addIfNotNull(annotationList, associationOverrides);
+            
+            getCollectionTable(annotationList, element, defaults);
+            annotationList.add(AnnotationFactory.create(annotationDescriptor));
+            getAccessType(annotationList, element);
+        }
+    }
+}
+```"
+sample_90,3.7096774193548394,0,Rewrite the code for better readability.,2.5770003855817833,0.9358600583090378,-47.808177965805704,-45.23117758022392,0.06413994169096215,"import com.liferay.portalweb.portal.BaseTestCase;
+import com.liferay.portalweb.portal.util.RuntimeVariables;
+
+/**
+ * @author Brian Wing Shun Chan
+ */
+public class AddFrontPageTest extends BaseTestCase {
+	public void testAddFrontPage() throws Exception {
+		selenium.open(""/web/guest/home/"");
+		loadRequiredJavaScriptModules();
+","```java
+import com.liferay.portalweb.portal.BaseTestCase;
+import com.liferay.portalweb.portal.util.RuntimeVariables;
+
+/**
+ * @author Brian Wing Shun Chan
+ */
+public class AddFrontPageTest extends BaseTestCase {
+    public void testAddFrontPage() throws Exception {
+        selenium.open(""/web/guest/home/"");
+        loadRequiredJavaScriptModules();
+    }
+}
+```"
+sample_327,3.888888888888889,1,Rewrite the code to maximize readability and simplicity.,17.522627857471832,0.21952736318407962,-96.42378712006888,-77.90115926259705,0.7804726368159204,"private UniqueEntityLoader getAppropriateLoader(LockOptions lockOptions, SessionImplementor session) {
+		if ( queryLoader != null ) {
+			// if the user specified a custom query loader we need to that
+			// regardless of any other consideration
+			return queryLoader;
+		}
+		else if ( isAffectedByEnabledFilters( session ) ) {
+			// because filters affect the rows returned (because they add
+			// restrictions) these need to be next in precedence
+			return createEntityLoader(lockOptions, session.getLoadQueryInfluencers() );
+		}
+		else if ( session.getLoadQueryInfluencers().getInternalFetchProfile() != null && LockMode.UPGRADE.greaterThan( lockOptions.getLockMode() ) ) {
+			// Next, we consider whether an 'internal' fetch profile has been set.
+			// This indicates a special fetch profile Hibernate needs applied
+			// (for its merge loading process e.g.).
+			return ( UniqueEntityLoader ) getLoaders().get( session.getLoadQueryInfluencers().getInternalFetchProfile() );
+		}
+		else if ( isAffectedByEnabledFetchProfiles( session ) ) {
+			// If the session has associated influencers we need to adjust the
+			// SQL query used for loading based on those influencers
+			return createEntityLoader(lockOptions, session.getLoadQueryInfluencers() );
+		}
+		else if ( isAffectedByEntityGraph( session ) ) {
+			return createEntityLoader( lockOptions, session.getLoadQueryInfluencers() );
+		}
+		else if ( lockOptions.getTimeOut() != LockOptions.WAIT_FOREVER ) {
+			return createEntityLoader( lockOptions, session.getLoadQueryInfluencers() );
+		}
+		else {
+			return ( UniqueEntityLoader ) getLoaders().get( lockOptions.getLockMode() );
+		}
+	}","```java
+private UniqueEntityLoader getAppropriateLoader(LockOptions lockOptions, SessionImplementor session) {
+    if (isCustomQueryLoaderSpecified()) {
+        return queryLoader;
+    }
+
+    if (isAffectedByEnabledFilters(session)) {
+        return createEntityLoader(lockOptions, session.getLoadQueryInfluencers());
+    }
+
+    if (isInternalFetchProfileSet(session) && isLockModeUpgrade(lockOptions)) {
+        return getInternalFetchProfileLoader(session);
+    }
+
+    if (isAffectedByEnabledFetchProfiles(session) || isAffectedByEntityGraph(session) || isTimeoutSpecified(lockOptions)) {
+        return createEntityLoader(lockOptions, session.getLoadQueryInfluencers());
+    }
+
+    return getDefaultLoader(lockOptions);
+}
+
+private boolean isCustomQueryLoaderSpecified() {
+    return queryLoader != null;
+}
+
+private boolean isInternalFetchProfileSet(SessionImplementor session) {
+    return session.getLoadQueryInfluencers().getInternalFetchProfile() != null;
+}
+
+private boolean isLockModeUpgrade(LockOptions lockOptions) {
+    return LockMode.UPGRADE.greaterThan(lockOptions.getLockMode());
+}
+
+private UniqueEntityLoader getInternalFetchProfileLoader(SessionImplementor session) {
+    return (UniqueEntityLoader) getLoaders().get(session.getLoadQueryInfluencers().getInternalFetchProfile());
+}
+
+private boolean isTimeoutSpecified(LockOptions lockOptions) {
+    return lockOptions.getTimeOut() != LockOptions.WAIT_FOREVER;
+}
+
+private UniqueEntityLoader getDefaultLoader(LockOptions lockOptions) {
+    return (UniqueEntityLoader) getLoaders().get(lockOptions.getLockMode());
+}
+```"
+sample_413,3.7777777777777777,0,Rewrite the code for better readability.,23.59050327561983,0.6738131699846861,-83.74577838966371,-59.65527511404388,0.3261868300153139,"protected AnnotationInstance parserPrimaryKeyJoinColumnList(List<JaxbPrimaryKeyJoinColumn> primaryKeyJoinColumnList, AnnotationTarget target) {
+		if ( MockHelper.isNotEmpty( primaryKeyJoinColumnList ) ) {
+			if ( primaryKeyJoinColumnList.size() == 1 ) {
+				return parserPrimaryKeyJoinColumn( primaryKeyJoinColumnList.get( 0 ), target );
+			}
+			else {
+				return create(
+						PRIMARY_KEY_JOIN_COLUMNS,
+						target,
+						nestedPrimaryKeyJoinColumnList( ""value"", primaryKeyJoinColumnList, null )
+				);
+			}
+		}
+
+		return null;
+
+	}","```java
+protected AnnotationInstance parserPrimaryKeyJoinColumnList(
+        List<JaxbPrimaryKeyJoinColumn> primaryKeyJoinColumnList, 
+        AnnotationTarget target) {
+    
+    if (MockHelper.isNotEmpty(primaryKeyJoinColumnList)) {
+        if (primaryKeyJoinColumnList.size() == 1) {
+            return parserPrimaryKeyJoinColumn(
+                    primaryKeyJoinColumnList.get(0), 
+                    target);
+        } else {
+            return create(
+                    PRIMARY_KEY_JOIN_COLUMNS,
+                    target,
+                    nestedPrimaryKeyJoinColumnList(""value"", 
+                                                    primaryKeyJoinColumnList, 
+                                                    null));
+        }
+    }
+
+    return null;
+}
+```"
+sample_9,3.324110671936759,0,Rewrite the code for better readability.,-3.912151148279854,0.8233890214797136,-50.22260999618347,-54.134761144463326,0.1766109785202864,"		selenium.open(""/web/guest/home/"");
+		loadRequiredJavaScriptModules();
+
+		for (int second = 0;; second++) {
+			if (second >= 90) {
+				fail(""timeout"");
+			}
+
+			try {
+				if (selenium.isElementPresent(""link=Site Name"")) {
+					break;
+				}
+			}
+			catch (Exception e) {
+			}
+
+			Thread.sleep(1000);
+		}
+
+		selenium.clickAt(""link=Site Name"", RuntimeVariables.replace(""Site Name""));
+		selenium.waitForPageToLoad(""30000"");
+		loadRequiredJavaScriptModules();
+		selenium.clickAt(""link=Web Content Display Test Page"",
+			RuntimeVariables.replace(""Web Content Display Test Page""));
+		selenium.waitForPageToLoad(""30000"");
+		loadRequiredJavaScriptModules();
+		assertTrue(selenium.isPartialText(""//a[@id='_145_addApplication']"",
+				""More""));
+		selenium.clickAt(""//a[@id='_145_addApplication']"",
+			RuntimeVariables.replace(""More""));
+
+		for (int second = 0;; second++) {
+			if (second >= 90) {
+				fail(""timeout"");
+			}
+
+			try {
+				if (selenium.isElementPresent(
+							""//div[@title='Web Content Display']/p/a"")) {
+					break;
+				}
+			}
+			catch (Exception e) {
+			}
+
+			Thread.sleep(1000);
+		}
+
+		selenium.clickAt(""//div[@title='Web Content Display']/p/a"",
+			RuntimeVariables.replace(""Web Content Display""));
+","```java
+selenium.open(""/web/guest/home/"");
+loadRequiredJavaScriptModules();
+
+for (int timeoutCounter = 0; ; timeoutCounter++) {
+    if (timeoutCounter >= 90) {
+        fail(""timeout"");
+    }
+
+    try {
+        if (selenium.isElementPresent(""link=Site Name"")) {
+            break;
+        }
+    } catch (Exception e) {
+        // Ignored
+    }
+
+    Thread.sleep(1000);
+}
+
+selenium.clickAt(""link=Site Name"", RuntimeVariables.replace(""Site Name""));
+selenium.waitForPageToLoad(""30000"");
+loadRequiredJavaScriptModules();
+
+selenium.clickAt(""link=Web Content Display Test Page"",
+    RuntimeVariables.replace(""Web Content Display Test Page""));
+selenium.waitForPageToLoad(""30000"");
+loadRequiredJavaScriptModules();
+
+assertTrue(selenium.isPartialText(""//a[@id='_145_addApplication']"", ""More""));
+selenium.clickAt(""//a[@id='_145_addApplication']"", RuntimeVariables.replace(""More""));
+
+for (int timeoutCounter = 0; ; timeoutCounter++) {
+    if (timeoutCounter >= 90) {
+        fail(""timeout"");
+    }
+
+    try {
+        if (selenium.isElementPresent(""//div[@title='Web Content Display']/p/a"")) {
+            break;
+        }
+    } catch (Exception e) {
+        // Ignored
+    }
+
+    Thread.sleep(1000);
+}
+
+selenium.clickAt(""//div[@title='Web Content Display']/p/a"",
+    RuntimeVariables.replace(""Web Content Display""));
+```"
+sample_247,3.7777777777777777,0,Rewrite the code for better readability.,4.175563955087426,0.8210526315789474,-76.85462369375007,-72.67905973866264,0.17894736842105263,"private void considerExplicitFieldAndPropertyAccess() {
+		for ( XProperty property : fieldAccessMap.values() ) {
+			Access access = property.getAnnotation( Access.class );
+			if ( access == null ) {
+				continue;
+			}
+
+			// see ""2.3.2 Explicit Access Type"" of JPA 2 spec
+			// the access type for this property is explicitly set to AccessType.FIELD, hence we have to
+			// use field access for this property even if the default access type for the class is AccessType.PROPERTY
+			AccessType accessType = AccessType.getAccessStrategy( access.value() );
+            if (accessType == AccessType.FIELD) {
+				propertyAccessMap.put(property.getName(), property);
+			}
+            else {
+				LOG.debug( ""Placing @Access(AccessType.FIELD) on a field does not have any effect."" );
+			}
+		}
+
+		for ( XProperty property : propertyAccessMap.values() ) {
+			Access access = property.getAnnotation( Access.class );
+			if ( access == null ) {
+				continue;
+			}
+
+			AccessType accessType = AccessType.getAccessStrategy( access.value() );
+
+			// see ""2.3.2 Explicit Access Type"" of JPA 2 spec
+			// the access type for this property is explicitly set to AccessType.PROPERTY, hence we have to
+			// return use method access even if the default class access type is AccessType.FIELD
+            if (accessType == AccessType.PROPERTY) {
+				fieldAccessMap.put(property.getName(), property);
+			}
+            else {
+				LOG.debug( ""Placing @Access(AccessType.PROPERTY) on a field does not have any effect."" );
+			}
+		}
+	}","```java
+private void considerExplicitFieldAndPropertyAccess() {
+    for (XProperty property : fieldAccessMap.values()) {
+        Access access = property.getAnnotation(Access.class);
+        if (access == null) {
+            continue;
+        }
+
+        // see ""2.3.2 Explicit Access Type"" of JPA 2 spec
+        // the access type for this property is explicitly set to AccessType.FIELD,
+        // hence we have to use field access for this property even if the default
+        // access type for the class is AccessType.PROPERTY
+        AccessType accessType = AccessType.getAccessStrategy(access.value());
+        if (accessType == AccessType.FIELD) {
+            propertyAccessMap.put(property.getName(), property);
+        } else {
+            LOG.debug(""Placing @Access(AccessType.FIELD) on a field does not have any effect."");
+        }
+    }
+
+    for (XProperty property : propertyAccessMap.values()) {
+        Access access = property.getAnnotation(Access.class);
+        if (access == null) {
+            continue;
+        }
+
+        AccessType accessType = AccessType.getAccessStrategy(access.value());
+
+        // see ""2.3.2 Explicit Access Type"" of JPA 2 spec
+        // the access type for this property is explicitly set to AccessType.PROPERTY,
+        // hence we have to return use method access even if the default class
+        // access type is AccessType.FIELD
+        if (accessType == AccessType.PROPERTY) {
+            fieldAccessMap.put(property.getName(), property);
+        } else {
+            LOG.debug(""Placing @Access(AccessType.PROPERTY) on a field does not have any effect."");
+        }
+    }
+}
+```"
+sample_196,3.487603305785124,0,Rewrite the code for better readability.,9.896019379400414,0.855072463768116,-50.77324643508439,-40.877227055683974,0.14492753623188404,"      
+      out.writeObject(device.getDriver().getClass().getName());
+      out.writeObject(device.getName());
+      
+      device.writeData(out);
+","```java
+out.writeObject(device.getDriver().getClass().getName());
+out.writeObject(device.getName());
+
+device.writeData(out);
+```"
+sample_231,4.0,0,Rewrite the code for better readability.,-3.552723782654951,0.8349673202614379,-64.17660017606715,-67.7293239587221,0.16503267973856206,"public void propertyChange(PropertyChangeEvent evt) {
+        // the project changed
+        if (evt.getPropertyName()
+            .equals(ProjectManager.CURRENT_PROJECT_PROPERTY_NAME)) {
+            Project p = (Project) evt.getNewValue();
+            if (p != null) {
+                titleHandler.buildTitle(p.getName(), null);
+                //Designer.TheDesigner.getToDoList().removeAllElements();
+                Designer.setCritiquingRoot(p);
+                // update all panes
+                TargetManager.getInstance().setTarget(p.getInitialTarget());
+            }
+        }
+    }","```java
+public void propertyChange(PropertyChangeEvent evt) {
+    // Check if the project has changed
+    if (evt.getPropertyName().equals(ProjectManager.CURRENT_PROJECT_PROPERTY_NAME)) {
+        Project currentProject = (Project) evt.getNewValue();
+        
+        if (currentProject != null) {
+            titleHandler.buildTitle(currentProject.getName(), null);
+            //Designer.TheDesigner.getToDoList().removeAllElements();
+            Designer.setCritiquingRoot(currentProject);
+            // Update all panes
+            TargetManager.getInstance().setTarget(currentProject.getInitialTarget());
+        }
+    }
+}
+```"
+sample_192,2.8595041322314048,0,Rewrite the code for better readability.,48.3649676635219,0.5452380952380952,-92.5034692664623,-43.1385016029404,0.4547619047619048,"    public Component getListCellRendererComponent(JList list, Object value, int index, boolean isSelected, boolean cellHasFocus) {
+
+        JLabel label = (JLabel) super.getListCellRendererComponent(list, value, index, isSelected, cellHasFocus);
+        
+        String str;
+        
+        if (value instanceof DeviceIf) {
+            DeviceIf device = (DeviceIf)value; 
+","```java
+public Component getListCellRendererComponent(
+        JList list, 
+        Object value, 
+        int index, 
+        boolean isSelected, 
+        boolean cellHasFocus) {
+
+    JLabel label = (JLabel) super.getListCellRendererComponent(
+            list, 
+            value, 
+            index, 
+            isSelected, 
+            cellHasFocus);
+    
+    String str;
+    
+    if (value instanceof DeviceIf) {
+        DeviceIf device = (DeviceIf) value; 
+```"
+sample_239,4.0,0,Rewrite the code for better readability.,-1.7149798506174108,0.8744326777609682,-33.040877160173395,-34.755857010790805,0.12556732223903178,"/**
+	 * Constructs a Oracle8iDialect
+	 */
+	public Oracle8iDialect() {
+		super();
+		registerCharacterTypeMappings();
+		registerNumericTypeMappings();
+		registerDateTimeTypeMappings();
+		registerLargeObjectTypeMappings();
+		registerReverseHibernateTypeMappings();
+		registerFunctions();
+		registerDefaultProperties();
+	}","```java
+/**
+ * Constructs an Oracle8iDialect
+ */
+public Oracle8iDialect() {
+    super();
+    registerCharacterTypeMappings();
+    registerNumericTypeMappings();
+    registerDateTimeTypeMappings();
+    registerLargeObjectTypeMappings();
+    registerReverseHibernateTypeMappings();
+    registerFunctions();
+    registerDefaultProperties();
+}
+```"
+sample_419,3.6666666666666665,0,Rewrite the code for better readability.,-11.452371671178526,0.6506024096385542,-68.38181050931483,-79.33418218049336,0.3493975903614458,"@Test
+	public void testChildIdColumnName() {
+		Assert.assertEquals(
+				""other_id"",
+				((Column) getCfg()
+						.getClassMapping(
+								""org.hibernate.envers.test.integration.inheritance.joined.primarykeyjoin.ChildPrimaryKeyJoinEntity_AUD""
+						)
+						.getKey().getColumnIterator().next()).getName()
+		);
+	}","```java
+@Test
+public void testChildIdColumnName() {
+    String expectedColumnName = ""other_id"";
+    String actualColumnName = ((Column) getCfg()
+            .getClassMapping(""org.hibernate.envers.test.integration.inheritance.joined.primarykeyjoin.ChildPrimaryKeyJoinEntity_AUD"")
+            .getKey()
+            .getColumnIterator()
+            .next()).getName();
+
+    Assert.assertEquals(expectedColumnName, actualColumnName);
+}
+```"
+sample_228,3.111111111111111,0,Rewrite the code for better readability.,1.3789045091579695,0.7436380772855796,-50.574907014919006,-48.69600250576104,0.2563619227144204,"protected synchronized String evalToString(
+            Object self,
+            String expr,
+            String sep)
+    	throws ExpansionException {
+
+        _scratchBindings.put(""self"", self);
+        java.util.List values = eval(_scratchBindings, expr);
+        _strBuf.setLength(0);
+        Iterator iter = values.iterator();
+        while (iter.hasNext()) {
+            Object v = iter.next();
+            if (Model.getFacade().isAModelElement(v)) {
+                v = Model.getFacade().getName(v);
+                if ("""".equals(v)) {
+                    v = Translator.localize(""misc.name.anon"");
+                }
+            }
+            if (Model.getFacade().isAExpression(v)) {
+                v = Model.getFacade().getBody(v);
+                if ("""".equals(v)) {
+                    v = ""(unspecified)"";
+                }
+            }
+            if (!"""".equals(v)) {
+                _strBuf.append(v);
+                if (iter.hasNext()) {
+                    _strBuf.append(sep);
+                }
+            }
+        }
+        return _strBuf.toString();
+    }","```java
+protected synchronized String evalToString(
+        Object self,
+        String expr,
+        String sep) throws ExpansionException {
+
+    _scratchBindings.put(""self"", self);
+    java.util.List<Object> values = eval(_scratchBindings, expr);
+    _strBuf.setLength(0);
+    Iterator<Object> iter = values.iterator();
+
+    while (iter.hasNext()) {
+        Object value = iter.next();
+
+        if (Model.getFacade().isAModelElement(value)) {
+            value = Model.getFacade().getName(value);
+            if ("""".equals(value)) {
+                value = Translator.localize(""misc.name.anon"");
+            }
+        }
+
+        if (Model.getFacade().isAExpression(value)) {
+            value = Model.getFacade().getBody(value);
+            if ("""".equals(value)) {
+                value = ""(unspecified)"";
+            }
+        }
+
+        if (!"""".equals(value)) {
+            _strBuf.append(value);
+            if (iter.hasNext()) {
+                _strBuf.append(sep);
+            }
+        }
+    }
+    
+    return _strBuf.toString();
+}
+```"
+sample_55,3.401639344262295,0,Rewrite the code for better readability.,0.31232608683967555,0.8455988455988456,-52.70722191596225,-52.394895829122575,0.15440115440115443,"		throws InstanceNotFoundException, MBeanRegistrationException {
+
+		synchronized (_objectNameCache) {
+			ObjectName objectName = _objectNameCache.get(objectNameCacheKey);
+
+			if (objectName == null) {
+				_mBeanServer.unregisterMBean(defaultObjectName);
+			}
+			else {
+				_objectNameCache.remove(objectNameCacheKey);
+","```java
+throws InstanceNotFoundException, MBeanRegistrationException {
+
+    synchronized (_objectNameCache) {
+        ObjectName objectName = _objectNameCache.get(objectNameCacheKey);
+
+        if (objectName == null) {
+            _mBeanServer.unregisterMBean(defaultObjectName);
+        } else {
+            _objectNameCache.remove(objectNameCacheKey);
+        }
+    }
+}
+```"
+sample_354,3.7777777777777777,0,Rewrite the code for better readability.,0.9734598049507213,0.7355712603062426,-85.2838879453727,-83.81042814042198,0.26442873969375735,"@Test
+	@TestForIssue( jiraKey = ""HHH-4685"" )
+	public void testOneToManyEmbeddableBiDirectionalDotNotationInMappedBy() throws Exception {
+		// Section 11.1.26
+		// The ManyToOne annotation may be used within an embeddable class to specify a relationship from the embeddable
+		// class to an entity class. If the relationship is bidirectional, the non-owning OneToMany entity side must use the
+		// mappedBy element of the OneToMany annotation to specify the relationship field or property of the embeddable field
+		// or property on the owning side of the relationship. The dot (""."") notation syntax must be used in the mappedBy
+		// element to indicate the relationship attribute within the embedded attribute. The value of each identifier used
+		// with the dot notation is the name of the respective embedded field or property.
+		Session s;
+		s = openSession();
+		s.getTransaction().begin();
+		Employee e = new Employee();
+		JobInfo job = new JobInfo();
+		job.setJobDescription( ""Sushi Chef"" );
+		ProgramManager pm = new ProgramManager();
+		Collection<Employee> employees = new ArrayList<Employee>();
+		employees.add(e);
+		pm.setManages( employees );
+		job.setPm(pm);
+		e.setJobInfo( job );
+		s.persist( e );
+		s.getTransaction().commit();
+		s.close();
+
+		s = openSession();
+		s.getTransaction().begin();
+		e = (Employee) s.get( e.getClass(), e.getId() );
+		assertEquals( ""same job in both directions"", 
+			e.getJobInfo().getJobDescription(),
+			e.getJobInfo().getPm().getManages().iterator().next().getJobInfo().getJobDescription()  );
+		s.getTransaction().commit();
+		s.close();
+	}","```java
+@Test
+@TestForIssue(jiraKey = ""HHH-4685"")
+public void testOneToManyEmbeddableBiDirectionalDotNotationInMappedBy() throws Exception {
+    // Section 11.1.26
+    // The ManyToOne annotation may be used within an embeddable class to specify a relationship from the embeddable
+    // class to an entity class. If the relationship is bidirectional, the non-owning OneToMany entity side must use the
+    // mappedBy element of the OneToMany annotation to specify the relationship field or property of the embeddable field
+    // or property on the owning side of the relationship. The dot (""."") notation syntax must be used in the mappedBy
+    // element to indicate the relationship attribute within the embedded attribute. The value of each identifier used
+    // with the dot notation is the name of the respective embedded field or property.
+
+    Session session = openSession();
+    session.getTransaction().begin();
+
+    Employee employee = new Employee();
+    JobInfo jobInfo = new JobInfo();
+    jobInfo.setJobDescription(""Sushi Chef"");
+
+    ProgramManager programManager = new ProgramManager();
+    Collection<Employee> employees = new ArrayList<>();
+    employees.add(employee);
+    programManager.setManages(employees);
+    jobInfo.setPm(programManager);
+    employee.setJobInfo(jobInfo);
+
+    session.persist(employee);
+    session.getTransaction().commit();
+    session.close();
+
+    session = openSession();
+    session.getTransaction().begin();
+
+    employee = (Employee) session.get(employee.getClass(), employee.getId());
+    assertEquals(""same job in both directions"", 
+        employee.getJobInfo().getJobDescription(),
+        employee.getJobInfo().getPm().getManages().iterator().next().getJobInfo().getJobDescription());
+
+    session.getTransaction().commit();
+    session.close();
+}
+```"
+sample_56,2.676348547717842,0,Rewrite the code for better readability.,-14.63788276855275,0.8784355179704016,-51.83563048896415,-66.4735132575169,0.12156448202959835,"				selenium.clickAt(""link=Control Panel"",
+					RuntimeVariables.replace(""Control Panel""));
+				selenium.waitForPageToLoad(""30000"");
+				loadRequiredJavaScriptModules();
+				selenium.clickAt(""link=Sites"", RuntimeVariables.replace(""Sites""));
+				selenium.waitForPageToLoad(""30000"");
+				loadRequiredJavaScriptModules();
+				selenium.type(""//input[@id='_134_name']"",
+					RuntimeVariables.replace(""Community""));
+				selenium.clickAt(""//input[@value='Search']"",
+					RuntimeVariables.replace(""Search""));
+				selenium.waitForPageToLoad(""30000"");
+				loadRequiredJavaScriptModules();
+
+				boolean community1Present = selenium.isElementPresent(
+						""//span[@title='Actions']/ul/li/strong/a/span"");
+
+				if (!community1Present) {
+					label = 2;
+
+					continue;
+				}
+
+				selenium.clickAt(""//span[@title='Actions']/ul/li/strong/a/span"",
+					RuntimeVariables.replace(""Actions""));
+
+				for (int second = 0;; second++) {
+					if (second >= 90) {
+						fail(""timeout"");
+					}
+","```java
+selenium.clickAt(""link=Control Panel"", RuntimeVariables.replace(""Control Panel""));
+selenium.waitForPageToLoad(""30000"");
+loadRequiredJavaScriptModules();
+
+selenium.clickAt(""link=Sites"", RuntimeVariables.replace(""Sites""));
+selenium.waitForPageToLoad(""30000"");
+loadRequiredJavaScriptModules();
+
+selenium.type(""//input[@id='_134_name']"", RuntimeVariables.replace(""Community""));
+selenium.clickAt(""//input[@value='Search']"", RuntimeVariables.replace(""Search""));
+selenium.waitForPageToLoad(""30000"");
+loadRequiredJavaScriptModules();
+
+boolean isCommunityPresent = selenium.isElementPresent(""//span[@title='Actions']/ul/li/strong/a/span"");
+
+if (!isCommunityPresent) {
+    label = 2;
+    continue;
+}
+
+selenium.clickAt(""//span[@title='Actions']/ul/li/strong/a/span"", RuntimeVariables.replace(""Actions""));
+
+for (int secondsElapsed = 0; ; secondsElapsed++) {
+    if (secondsElapsed >= 90) {
+        fail(""timeout"");
+    }
+}
+```"
+sample_297,4.444444444444445,0,Rewrite the code for better readability.,1.9942492575776072,0.7829949238578681,-54.170320701049725,-52.17607144347212,0.21700507614213194,"@Test
+	@TestForIssue( jiraKey = ""HHH-2045"" )
+	@RequiresDialect( H2Dialect.class )
+	public void testEmptyInList() {
+		Session session = openSession();
+		session.beginTransaction();
+		Human human = new Human();
+		human.setName( new Name( ""Lukasz"", null, ""Antoniak"" ) );
+		human.setNickName( ""NONE"" );
+		session.save( human );
+		session.getTransaction().commit();
+		session.close();
+
+		session = openSession();
+		session.beginTransaction();
+		List results = session.createQuery( ""from Human h where h.nickName in ()"" ).list();
+		assertEquals( 0, results.size() );
+		session.getTransaction().commit();
+		session.close();
+
+		session = openSession();
+		session.beginTransaction();
+		session.delete( human );
+		session.getTransaction().commit();
+		session.close();
+	}","```java
+@Test
+@TestForIssue(jiraKey = ""HHH-2045"")
+@RequiresDialect(H2Dialect.class)
+public void testEmptyInList() {
+    Session session = openSession();
+    session.beginTransaction();
+    
+    Human human = new Human();
+    human.setName(new Name(""Lukasz"", null, ""Antoniak""));
+    human.setNickName(""NONE"");
+    
+    session.save(human);
+    session.getTransaction().commit();
+    session.close();
+
+    session = openSession();
+    session.beginTransaction();
+    
+    List<?> results = session.createQuery(""from Human h where h.nickName in ()"").list();
+    assertEquals(0, results.size());
+    
+    session.getTransaction().commit();
+    session.close();
+
+    session = openSession();
+    session.beginTransaction();
+    
+    session.delete(human);
+    session.getTransaction().commit();
+    session.close();
+}
+```"
+sample_271,3.4444444444444446,0,Rewrite the code for better readability.,-12.64370746100893,0.5933014354066986,-68.56164653746634,-80.20535399847527,0.40669856459330145,"/**
+     * Saves the given actions in the configuration file
+     * 
+     * @param newActions
+     *            the actions array
+     */
+    public static void saveShortcuts(Action[] newActions) {
+        for (int i = 0; i < newActions.length; i++) {
+            Action oldAction = (Action) shortcutHash
+                    .get(newActions[i].getKey());
+            if (newActions[i].getCurrentShortcut() == null
+                    && newActions[i].getDefaultShortcut() != null) {
+                // if a default action was voided then we have to save it
+                Configuration.setString(Configuration.makeKey(oldAction
+                        .getKey()), """");
+            } else if (newActions[i].getCurrentShortcut() != null
+                    && !newActions[i].getCurrentShortcut().equals(
+                            newActions[i].getDefaultShortcut())) {
+                // if a not-default current shortcut was added, then we have to
+                // save it
+                Configuration.setString(Configuration.makeKey(oldAction
+                        .getKey()), KeyEventUtils.formatKeyStroke(newActions[i]
+                        .getCurrentShortcut()));
+            } else {
+                // if the actual is not going to be saved, then try to remove it
+                // (as it could have been cancelled)
+                Configuration.removeKey(Configuration.makeKey(oldAction
+                        .getKey()));
+            }
+        }
+    }","```java
+/**
+ * Saves the given actions in the configuration file
+ * 
+ * @param newActions the actions array
+ */
+public static void saveShortcuts(Action[] newActions) {
+    for (int i = 0; i < newActions.length; i++) {
+        Action oldAction = (Action) shortcutHash.get(newActions[i].getKey());
+        
+        if (newActions[i].getCurrentShortcut() == null 
+                && newActions[i].getDefaultShortcut() != null) {
+            // If a default action was voided, then we have to save it
+            Configuration.setString(Configuration.makeKey(oldAction.getKey()), """");
+        } else if (newActions[i].getCurrentShortcut() != null 
+                && !newActions[i].getCurrentShortcut().equals(newActions[i].getDefaultShortcut())) {
+            // If a non-default current shortcut was added, then we have to save it
+            Configuration.setString(Configuration.makeKey(oldAction.getKey()), 
+                KeyEventUtils.formatKeyStroke(newActions[i].getCurrentShortcut()));
+        } else {
+            // If the actual shortcut is not going to be saved, then try to remove it
+            // (as it could have been cancelled)
+            Configuration.removeKey(Configuration.makeKey(oldAction.getKey()));
+        }
+    }
+}
+```"
+sample_79,2.818713450292398,0,Rewrite the code for better readability.,-6.762265184168221,0.7917205692108668,-43.35334154940093,-50.11560673356915,0.20827943078913325,"					PropsKeys.XUGGLER_ENABLED, PropsValues.XUGGLER_ENABLED) ||
+				_hasAudio(fileVersion)) {
+
+				return;
+			}
+
+			if (_isGeneratePreview(fileVersion)) {
+				File file = null;
+
+				if (fileVersion instanceof LiferayFileVersion) {
+					try {
+						LiferayFileVersion liferayFileVersion =
+							(LiferayFileVersion)fileVersion;
+
+						file = liferayFileVersion.getFile(false);
+					}
+					catch (UnsupportedOperationException uoe) {
+					}
+				}
+
+				if (file == null) {
+					InputStream inputStream = fileVersion.getContentStream(
+						false);
+
+					FileUtil.write(audioTempFile, inputStream);
+
+					file = audioTempFile;
+				}
+
+				try {
+					_generateAudioXuggler(fileVersion, file, previewTempFile);
+				}
+				catch (Exception e) {
+					_log.error(e, e);
+				}
+			}
+		}
+		catch (NoSuchFileEntryException nsfee) {
+		}
+		finally {
+			_fileVersionIds.remove(fileVersion.getFileVersionId());
+
+			FileUtil.delete(audioTempFile);
+			FileUtil.delete(previewTempFile);
+		}
+	}
+
+	private void _generateAudioXuggler(
+			FileVersion fileVersion, File srcFile, File destFile)
+		throws Exception {
+","```java
+if (PropsKeys.XUGGLER_ENABLED.equals(PropsValues.XUGGLER_ENABLED) || 
+    _hasAudio(fileVersion)) {
+    return;
+}
+
+if (_isGeneratePreview(fileVersion)) {
+    File file = null;
+
+    if (fileVersion instanceof LiferayFileVersion) {
+        try {
+            LiferayFileVersion liferayFileVersion = 
+                (LiferayFileVersion) fileVersion;
+
+            file = liferayFileVersion.getFile(false);
+        } catch (UnsupportedOperationException uoe) {
+            // Handle exception if needed
+        }
+    }
+
+    if (file == null) {
+        InputStream inputStream = fileVersion.getContentStream(false);
+        FileUtil.write(audioTempFile, inputStream);
+        file = audioTempFile;
+    }
+
+    try {
+        _generateAudioXuggler(fileVersion, file, previewTempFile);
+    } catch (Exception e) {
+        _log.error(e, e);
+    }
+}
+} catch (NoSuchFileEntryException nsfee) {
+    // Handle exception if needed
+} finally {
+    _fileVersionIds.remove(fileVersion.getFileVersionId());
+    FileUtil.delete(audioTempFile);
+    FileUtil.delete(previewTempFile);
+}
+
+private void _generateAudioXuggler(
+        FileVersion fileVersion, File srcFile, File destFile) 
+        throws Exception {
+    // Implementation here
+}
+```"

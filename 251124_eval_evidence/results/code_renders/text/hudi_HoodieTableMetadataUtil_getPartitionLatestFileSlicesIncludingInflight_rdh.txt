@@ -1,0 +1,17 @@
+/**
+ * Get the latest file slices for a given partition including the inflight ones.
+ *
+ * @param metaClient
+ * 		- instance of {@link HoodieTableMetaClient}
+ * @param fileSystemView
+ * 		- hoodie table file system view, which will be fetched from meta client if not already present
+ * @param partition
+ * 		- name of the partition whose file groups are to be loaded
+ * @return  */
+public static List<FileSlice> getPartitionLatestFileSlicesIncludingInflight(HoodieTableMetaClient metaClient, Option<HoodieTableFileSystemView>
+fileSystemView, String
+partition) {
+    HoodieTableFileSystemView fsView = fileSystemView.orElse(getFileSystemView(metaClient));
+    Stream<FileSlice> fileSliceStream = fsView.fetchLatestFileSlicesIncludingInflight(partition);
+    return fileSliceStream.sorted(Comparator.comparing(FileSlice::getFileId)).collect(Collectors.toList());
+}

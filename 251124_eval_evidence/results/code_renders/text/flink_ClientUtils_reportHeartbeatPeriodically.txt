@@ -1,0 +1,33 @@
+/**
+ * The client reports the heartbeat to the dispatcher for aliveness.
+ *
+ * @param jobClient The job client.
+ * @param interval The heartbeat interval.
+ * @param timeout The heartbeat timeout.
+ * @return The ScheduledExecutorService which reports heartbeat periodically.
+ */
+public static ScheduledExecutorService reportHeartbeatPeriodically(
+        JobClient jobClient, long interval, long timeout) {
+    checkArgument(
+            interval < timeout,
+            "The client's heartbeat interval "
+                    + "should be less than the heartbeat timeout. Please adjust the param '"
+                    + ClientOptions.CLIENT_HEARTBEAT_INTERVAL
+                    + "' or '"
+                    + ClientOptions.CLIENT_HEARTBEAT_TIMEOUT
+                    + "'");
+
+    JobID jobID = jobClient.getJobID();
+    LOG.info("Begin to report client's heartbeat for the job {}.", jobID);
+
+    ScheduledExecutorService scheduledExecutor = Executors.newSingleThreadScheduledExecutor();
+    scheduledExecutor.scheduleAtFixedRate(
+            () -> {
+                LOG.debug("Report client's heartbeat for the job {}.", jobID);
+                jobClient.reportHeartbeat(System.currentTimeMillis() + timeout);
+            },
+            interval,
+            interval,
+            TimeUnit.MILLISECONDS);
+    return scheduledExecutor;
+}

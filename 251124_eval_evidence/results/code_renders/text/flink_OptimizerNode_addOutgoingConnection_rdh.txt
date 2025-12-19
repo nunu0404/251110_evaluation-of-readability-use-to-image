@@ -1,0 +1,14 @@
+/**
+ * Adds a new outgoing connection to this node.
+ *
+ * @param connection
+ * 		The connection to add.
+ */
+public void addOutgoingConnection(DagConnection connection) {
+    if (this.outgoingConnections == null) {
+        this.outgoingConnections = new ArrayList<DagConnection>();
+    } else if (this.outgoingConnections.size() == 64) {
+        throw new CompilerException("Cannot currently handle nodes with more than 64 outputs.");
+    }
+    this.outgoingConnections.add(connection);
+}

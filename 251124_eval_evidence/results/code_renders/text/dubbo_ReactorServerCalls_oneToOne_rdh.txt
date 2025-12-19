@@ -1,0 +1,22 @@
+/**
+ * Implements a unary -> unary call as Mono -> Mono
+ *
+ * @param request
+ * 		request
+ * @param responseObserver
+ * 		response StreamObserver
+ * @param func
+ * 		service implementation
+ */
+public static <T, R> void oneToOne(T request, StreamObserver<R> responseObserver,  Function<Mono<T>, Mono<R>> func) {
+    func.apply(Mono.just(request)).subscribe(res -> {
+        CompletableFuture.completedFuture(res).whenComplete((r, t) -> {
+            if (t != null) {
+                responseObserver.onError(t);
+            } else {
+                responseObserver.onNext(r);
+                responseObserver.onCompleted();
+            }
+                });
+            });
+        }

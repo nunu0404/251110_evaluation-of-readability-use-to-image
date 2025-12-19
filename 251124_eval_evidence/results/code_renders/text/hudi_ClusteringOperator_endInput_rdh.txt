@@ -1,0 +1,7 @@
+/**
+ * End input action for batch source.
+ */
+public void endInput() {
+    // no operation
+
+}

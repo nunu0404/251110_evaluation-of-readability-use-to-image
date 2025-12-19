@@ -1,0 +1,32 @@
+/**
+ * Get a string list setting for this region, defined as follows
+ * - If the region has the setting in its own file (/regions/regionName.yml), use that
+ * - If the region has groups, use the setting defined by the most important group, if any
+ * - Otherwise fallback to the default.yml file setting
+ * @param path The path to get the setting of
+ * @return The value of the setting
+ */
+public List<String> getStringListSetting(String path) {
+	if(config.isSet(path)) {
+		return config.getStringList(path);
+	}
+	List<String> result = null;
+	int priority = Integer.MIN_VALUE;
+	boolean found = false;
+	for(RegionGroup group : plugin.getFileManager().getGroups()) {
+		if(group.isMember(this) && group.getSettings().isSet(path) && group.getPriority() > priority) {
+			result = group.getSettings().getStringList(path);
+			priority = group.getPriority();
+			found = true;
+		}
+	}
+	if(found) {
+		return result;
+	}
+
+	if(this.getFileManager().getRegionSettings().isSet(path)) {
+		return this.getFileManager().getRegionSettings().getStringList(path);
+	} else {
+		return this.getFileManager().getFallbackRegionSettings().getStringList(path);
+	}
+}

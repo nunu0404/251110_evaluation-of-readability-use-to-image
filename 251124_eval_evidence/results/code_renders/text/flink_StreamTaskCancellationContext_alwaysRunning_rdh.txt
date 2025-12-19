@@ -1,0 +1,8 @@
+/**
+ * Factory for a context that always returns {@code false} when {@link #isCancelled()} is
+ * called.
+ *
+ * @return context
+ */static StreamTaskCancellationContext alwaysRunning() {
+    return () -> false;
+}

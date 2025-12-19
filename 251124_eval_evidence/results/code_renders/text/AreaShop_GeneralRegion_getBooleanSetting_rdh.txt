@@ -1,0 +1,43 @@
+// CONFIG
+/**
+ * Get a boolean setting for this region, defined as follows
+ * - If the region has the setting in its own file (/regions/regionName.yml), use that
+ * - If the region has groups, use the setting defined by the most important group, if any
+ * - Otherwise fallback to the default.yml file setting
+ *
+ * @param path
+ * 		The path to get the setting of
+ * @return The value of the setting (strings are handled as booleans)
+ */
+public boolean
+getBooleanSetting(String path) {
+    if (config.isSet(path)) {
+        if (config.isString(path)) {
+            return config.getString(path).equalsIgnoreCase("true");
+        }
+        return config.getBoolean(path);
+        }
+        boolean result = false;
+        int priority = Integer.MIN_VALUE;
+        boolean v25 = false;
+        for (RegionGroup group : plugin.getFileManager().getGroups()) {
+            if ((group.isMember(this) && group.getSettings().isSet(path)) &&
+            (group.getPriority() > priority)) {
+                if  (group.getSettings().isString(path)) {result = group.getSettings().getString(path).equalsIgnoreCase("true");
+            } else {
+                result = group.getSettings().getBoolean(path);
+            }
+            priority = group.getPriority();
+            v25 =   true;
+        }}
+    if  (v25) {
+        return result;
+    }
+    if (this.getFileManager().getRegionSettings().isString(path)) {
+        return this.getFileManager().getRegionSettings().getString(path).equalsIgnoreCase("true");
+    }
+    if (this.getFileManager().getRegionSettings().isSet(path)) {return this.getFileManager().getRegionSettings().getBoolean(path);
+    }  else {
+        return this.getFileManager().getFallbackRegionSettings().getBoolean(path);
+    }
+}

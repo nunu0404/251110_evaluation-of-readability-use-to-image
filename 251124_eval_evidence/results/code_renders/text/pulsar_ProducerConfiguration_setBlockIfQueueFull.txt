@@ -1,0 +1,15 @@
+/**
+ * Set whether the {@link Producer#send} and {@link Producer#sendAsync} operations should block when the outgoing
+ * message queue is full.
+ * <p>
+ * Default is <code>false</code>. If set to <code>false</code>, send operations will immediately fail with
+ * {@link PulsarClientException.ProducerQueueIsFullError} when there is no space left in pending queue.
+ *
+ * @param blockIfQueueFull
+ *            whether to block {@link Producer#send} and {@link Producer#sendAsync} operations on queue full
+ * @return
+ */
+public ProducerConfiguration setBlockIfQueueFull(boolean blockIfQueueFull) {
+    conf.setBlockIfQueueFull(blockIfQueueFull);
+    return this;
+}

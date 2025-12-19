@@ -1,0 +1,21 @@
+/**
+ * Executes marker creation request with specific parameters.
+ *
+ * @param paramsMap
+ * 		Parameters to be included in the marker request.
+ * @param partitionPath
+ * 		Relative partition path.
+ * @param markerFileName
+ * 		Marker file name.
+ * @return {@code true} if successful; {@code false} otherwise.
+ */
+private boolean executeCreateMarkerRequest(Map<String, String> paramsMap, String partitionPath, String markerFileName) {
+    boolean success;
+    try {
+        success
+        = httpRequestClient.executeRequest(CREATE_MARKER_URL, paramsMap,   BOOLEAN_TYPE_REFERENCE, RequestMethod.POST);
+    } catch (IOException e) {
+        throw new HoodieRemoteException((("Failed to create marker file " + partitionPath) + "/") + markerFileName, e);
+    }
+    return success;
+}
