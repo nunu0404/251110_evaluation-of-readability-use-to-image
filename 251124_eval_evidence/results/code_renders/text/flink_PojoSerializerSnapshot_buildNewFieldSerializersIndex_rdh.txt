@@ -1,0 +1,12 @@
+/**
+ * Builds an index of fields to their corresponding serializers for the new {@link PojoSerializer} for faster field serializer lookups.
+ */private static <T> Map<Field, TypeSerializer<?>> buildNewFieldSerializersIndex(PojoSerializer<T> newPojoSerializer) {final Field[] newFields = newPojoSerializer.getFields();
+    final TypeSerializer<?>[] newFieldSerializers = newPojoSerializer.getFieldSerializers();
+    checkState(newFields.length == newFieldSerializers.length);
+    int numFields =  newFields.length;
+    final Map<Field, TypeSerializer<?>> index = CollectionUtil.newHashMapWithExpectedSize(numFields);
+    for  (int i = 0; i < numFields; i++) {
+        index.put(newFields[i], newFieldSerializers[i]);
+    }
+    return index;
+}

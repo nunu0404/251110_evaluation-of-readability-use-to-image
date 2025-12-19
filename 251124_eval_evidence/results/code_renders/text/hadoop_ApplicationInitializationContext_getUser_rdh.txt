@@ -1,0 +1,8 @@
+/**
+ * Get the user-name of the application-submitter
+ *
+ * @return user-name
+ */
+public String getUser() {
+    return this.user;
+}

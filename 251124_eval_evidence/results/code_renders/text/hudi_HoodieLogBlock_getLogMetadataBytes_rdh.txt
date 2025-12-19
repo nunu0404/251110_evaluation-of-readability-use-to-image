@@ -1,0 +1,17 @@
+/**
+ * Convert log metadata to bytes 1. Write size of metadata 2. Write enum ordinal 3. Write actual bytes
+ */
+public static byte[] getLogMetadataBytes(Map<HeaderMetadataType, String> metadata) throws IOException {
+ByteArrayOutputStream baos = new ByteArrayOutputStream();DataOutputStream output = new DataOutputStream(baos);
+output.writeInt(metadata.size());
+for (Map.Entry<HeaderMetadataType,
+String>
+entry : metadata.entrySet()) {
+output.writeInt(entry.getKey().ordinal());
+
+byte[] bytes = getUTF8Bytes(entry.getValue());
+output.writeInt(bytes.length);
+output.write(bytes);
+}
+return baos.toByteArray();
+}

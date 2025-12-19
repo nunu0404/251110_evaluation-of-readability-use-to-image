@@ -1,0 +1,12 @@
+/**
+ * Sets the caption of the notification. Set to null for no caption. If both
+ * caption and message are null, client automatically forwards to
+ * sessionExpiredUrl after timeout timer expires. Timer uses value read from
+ * HTTPSession.getMaxInactiveInterval()
+ *
+ * @param sessionExpiredCaption
+ *            the caption
+ */
+public void setSessionExpiredCaption(String sessionExpiredCaption) {
+    this.sessionExpiredCaption = sessionExpiredCaption;
+}

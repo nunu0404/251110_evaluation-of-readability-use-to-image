@@ -1,0 +1,16 @@
+/**
+ * Associates this vertex with a slot sharing group for scheduling. Different vertices in the
+ * same slot sharing group can run one subtask each in the same slot.
+ *
+ * @param grp The slot sharing group to associate the vertex with.
+ */
+public void setSlotSharingGroup(SlotSharingGroup grp) {
+    checkNotNull(grp);
+
+    if (this.slotSharingGroup != null) {
+        this.slotSharingGroup.removeVertexFromGroup(this.getID());
+    }
+
+    grp.addVertexToGroup(this.getID());
+    this.slotSharingGroup = grp;
+}

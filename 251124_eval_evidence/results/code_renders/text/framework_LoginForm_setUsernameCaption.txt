@@ -1,0 +1,14 @@
+/**
+ * Sets the caption of the user name field. Note that the caption can only
+ * be set with this method before the login form has been initialized
+ * (attached).
+ * <p>
+ * As an alternative to calling this method, the method
+ * {@link #createUsernameField()} can be overridden.
+ *
+ * @param usernameCaption
+ *            the caption to set for the user name field
+ */
+public void setUsernameCaption(String usernameCaption) {
+    this.usernameCaption = usernameCaption;
+}

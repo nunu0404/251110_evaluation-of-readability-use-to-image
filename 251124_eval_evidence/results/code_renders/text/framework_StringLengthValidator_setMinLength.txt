@@ -1,0 +1,9 @@
+/**
+ * Sets the minimum permissible length.
+ *
+ * @param minLength
+ *            the minimum length to accept or null for no limit
+ */
+public void setMinLength(Integer minLength) {
+    validator.setMaxValue(minLength);
+}

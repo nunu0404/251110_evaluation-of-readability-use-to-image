@@ -1,0 +1,25 @@
+/**
+ * Returns the constraint validator classes for the given constraint
+ * annotation type, as retrieved from
+ *
+ * <ul>
+ * <li>{@link Constraint#validatedBy()},
+ * <li>internally registered validators for built-in constraints</li>
+ * <li>XML configuration and</li>
+ * <li>programmatically registered validators (see
+ * {@link org.hibernate.validator.cfg.ConstraintMapping#constraintDefinition(Class)}).</li>
+ * </ul>
+ *
+ * The result is cached internally.
+ *
+ * @param annotationType
+ * 		The constraint annotation type.
+ * @param <A>
+ * 		the type of the annotation
+ * @return The validator classes for the given type.
+ */
+public <A extends Annotation> List<ConstraintValidatorDescriptor<A>> getAllValidatorDescriptors(Class<A> annotationType)
+{
+    Contracts.assertNotNull(annotationType, MESSAGES.classCannotBeNull());
+    return validatorDescriptors.computeIfAbsent(annotationType, a -> getDefaultValidatorDescriptors(a));
+}

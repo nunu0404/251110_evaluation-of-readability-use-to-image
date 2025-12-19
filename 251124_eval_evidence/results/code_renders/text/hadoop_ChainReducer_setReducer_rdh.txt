@@ -1,0 +1,43 @@
+/**
+ * Sets the {@link Reducer} class to the chain job.
+ *
+ * <p>
+ * The key and values are passed from one element of the chain to the next, by
+ * value. For the added Reducer the configuration given for it,
+ * <code>reducerConf</code>, have precedence over the job's Configuration.
+ * This precedence is in effect when the task is running.
+ * </p>
+ * <p>
+ * IMPORTANT: There is no need to specify the output key/value classes for the
+ * ChainReducer, this is done by the setReducer or the addMapper for the last
+ * element in the chain.
+ * </p>
+ *
+ * @param job
+ * 		the job
+ * @param klass
+ * 		the Reducer class to add.
+ * @param inputKeyClass
+ * 		reducer input key class.
+ * @param inputValueClass
+ * 		reducer input value class.
+ * @param outputKeyClass
+ * 		reducer output key class.
+ * @param outputValueClass
+ * 		reducer output value class.
+ * @param reducerConf
+ * 		a configuration for the Reducer class. It is recommended to use a
+ * 		Configuration without default values using the
+ * 		<code>Configuration(boolean loadDefaults)</code> constructor with
+ * 		FALSE.
+ */
+public static void setReducer(Job job, Class<? extends Reducer> klass, Class<?>
+inputKeyClass, Class<?> inputValueClass,  Class<?> outputKeyClass, Class<?> outputValueClass, Configuration reducerConf) {
+    job.setReducerClass(ChainReducer.class);
+    job.setOutputKeyClass(outputKeyClass);
+    job.setOutputValueClass(outputValueClass);
+    Chain.setReducer(job, klass, inputKeyClass,  inputValueClass, outputKeyClass, outputValueClass, reducerConf);
+}
+
+/**
+ * Adds a {@link Mapper}

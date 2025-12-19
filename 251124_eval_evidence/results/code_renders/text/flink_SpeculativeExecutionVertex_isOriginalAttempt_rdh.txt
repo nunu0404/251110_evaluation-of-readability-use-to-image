@@ -1,0 +1,8 @@
+/**
+ * Returns whether the given attempt is the original execution attempt of the execution vertex,
+ * i.e. it is created along with the creation of resetting of the execution vertex.
+ */
+public boolean isOriginalAttempt(int attemptNumber) {
+    return attemptNumber ==
+    originalAttemptNumber;
+}

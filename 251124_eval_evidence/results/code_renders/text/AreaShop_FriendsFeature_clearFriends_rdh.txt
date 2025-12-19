@@ -1,0 +1,5 @@
+/**
+ * Remove all friends that are added to this region.
+ */
+public void clearFriends() {getRegion().setSetting("general.friends", null);
+}

@@ -1,0 +1,29 @@
+/**
+ * Set response, according to passed in request.
+ * and return whether we should do following chain.doFilter or not.
+ *
+ * <p>Implementations of this method MUST modify the request by adding the {@link AuthenticatedRoleAttributeName}
+ * and the {@link AuthenticatedDataAttributeName} attributes.</p>
+ *
+ * @return Set response, according to passed in request, and return whether we should do following chain.doFilter.
+ * @throws Exception when authentication failed
+ * @deprecated use and implement {@link AuthenticationProvider#authenticateHttpRequestAsync} instead.
+ */
+@Deprecated
+default boolean authenticateHttpRequest(HttpServletRequest request, HttpServletResponse response) throws Exception {
+    try {
+        AuthenticationState authenticationState = newHttpAuthState(request);
+        String role = authenticateAsync(authenticationState.getAuthDataSource()).get();
+        request.setAttribute(AuthenticatedRoleAttributeName, role);
+        request.setAttribute(AuthenticatedDataAttributeName, authenticationState.getAuthDataSource());
+        return true;
+    } catch (AuthenticationException e) {
+        throw e;
+    } catch (Exception e) {
+        if (e instanceof ExecutionException && e.getCause() instanceof AuthenticationException) {
+            throw (AuthenticationException) e.getCause();
+        } else {
+            throw new AuthenticationException("Failed to authentication http request");
+        }
+    }
+}

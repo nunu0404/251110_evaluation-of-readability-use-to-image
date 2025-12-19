@@ -1,0 +1,9 @@
+/** Returns The comparator serialized using pb */
+@Override
+public byte[] toByteArray() {
+  ComparatorProtos.BinaryComponentComparator.Builder builder =
+    ComparatorProtos.BinaryComponentComparator.newBuilder();
+  builder.setValue(ByteString.copyFrom(this.value));
+  builder.setOffset(this.offset);
+  return builder.build().toByteArray();
+}

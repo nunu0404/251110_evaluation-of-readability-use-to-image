@@ -1,0 +1,12 @@
+/**
+ * Removes this VaadinSession from the HTTP session.
+ *
+ * @param service
+ *            The service this session is associated with
+ * @deprecated as of 7.6, call
+ *             {@link VaadinService#removeSession(WrappedSession)} instead
+ */
+@Deprecated
+public void removeFromSession(VaadinService service) {
+    service.removeSession(session);
+}

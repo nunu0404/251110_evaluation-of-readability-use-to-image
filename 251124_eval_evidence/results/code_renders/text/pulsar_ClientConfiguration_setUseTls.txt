@@ -1,0 +1,8 @@
+/**
+ * Configure whether to use TLS encryption on the connection <i>(default: false)</i>.
+ *
+ * @param useTls
+ */
+public void setUseTls(boolean useTls) {
+    confData.setUseTls(useTls);
+}

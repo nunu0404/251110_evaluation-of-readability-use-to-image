@@ -1,0 +1,11 @@
+/**
+ * Sets the {@code numTaskManagers} and returns a reference to this Builder enabling method
+ * chaining.
+ *
+ * @param numTaskManagers
+ * 		The {@code numTaskManagers} to set.
+ * @return A reference to this Builder.
+ */
+public Builder numTaskManagers(int numTaskManagers) {this.numTaskManagers = numTaskManagers;
+    return this;
+}

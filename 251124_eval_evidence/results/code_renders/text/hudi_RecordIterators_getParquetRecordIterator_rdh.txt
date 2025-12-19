@@ -1,0 +1,27 @@
+/**
+ * Factory clazz for record iterators.
+ */
+public abstract class RecordIterators {public  static ClosableIterator<RowData> getParquetRecordIterator(InternalSchemaManager internalSchemaManager, boolean utcTimestamp, boolean caseSensitive, Configuration conf, String[] fieldNames, DataType[] fieldTypes, Map<String, Object> partitionSpec, int[] selectedFields, int batchSize, Path path, long splitStart,   long splitLength, List<Predicate> predicates) throws IOException {
+    FilterPredicate filterPredicate = getFilterPredicate(conf);
+    for (Predicate predicate :
+    predicates) {
+        FilterPredicate filter = predicate.filter();
+        if (filter != null) {
+            filterPredicate =   (filterPredicate == null) ? filter : and(filterPredicate, filter);
+        }
+    }
+    UnboundRecordFilter recordFilter = getUnboundRecordFilterInstance(conf);
+    InternalSchema   mergeSchema = internalSchemaManager.getMergeSchema(path.getName());
+    if (mergeSchema.isEmptySchema()) {
+        return new ParquetSplitRecordIterator(ParquetSplitReaderUtil.genPartColumnarRowReader(utcTimestamp, caseSensitive, conf, fieldNames, fieldTypes,  partitionSpec, selectedFields, batchSize, path, splitStart, splitLength, filterPredicate, recordFilter));
+    } else {CastMap castMap = internalSchemaManager.getCastMap(mergeSchema, fieldNames, fieldTypes, selectedFields);
+        Option<RowDataProjection> castProjection = castMap.toRowDataProjection(selectedFields);
+        ClosableIterator<RowData>   itr = new ParquetSplitRecordIterator(// the reconciled field names
+        // the reconciled field types
+        ParquetSplitReaderUtil.genPartColumnarRowReader(utcTimestamp, caseSensitive, conf, internalSchemaManager.getMergeFieldNames(mergeSchema, fieldNames), castMap.getFileFieldTypes(), partitionSpec, selectedFields, batchSize, path, splitStart, splitLength, filterPredicate, recordFilter));
+        if (castProjection.isPresent())  {
+            return new SchemaEvolvedRecordIterator(itr, castProjection.get());
+        } else {
+            return itr;
+        }
+    }

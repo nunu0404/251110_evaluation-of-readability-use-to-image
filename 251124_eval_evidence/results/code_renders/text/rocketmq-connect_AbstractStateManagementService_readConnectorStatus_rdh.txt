@@ -1,0 +1,33 @@
+/**
+ * read connector status
+ *
+ * @param key
+ * @param value
+ */
+protected void readConnectorStatus(String key, byte[] value) {
+    String  connector =
+    parseConnectorStatusKey(key);
+    if (connector.isEmpty()) {
+        log.warn("Discarding record with invalid connector status key {}", key);
+        return;
+    }
+
+
+    ConnectorStatus status = parseConnectorStatus(connector, value);
+    if ((status == null) || (State.DESTROYED == status.getState())) {
+        log.trace("Removing connector status for {}", connector);
+        remove(connector);
+        return;
+    }
+    synchronized(this) {
+        log.trace("Received connector {} status update {}", connector, status);
+        ConnAndTaskStatus.CacheEntry<ConnectorStatus> entry = f1.getOrAdd(connector);
+        if (entry.get() != null) {
+            if (status.getGeneration() > entry.get().getGeneration()) {
+                entry.put(status);
+            }
+        } else {
+            entry.put(status);
+        }
+    }
+}

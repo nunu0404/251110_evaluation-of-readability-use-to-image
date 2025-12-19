@@ -1,0 +1,14 @@
+/**
+ * Compare two columns.
+ *
+ * @param column1
+ * 		Column 1
+ * @param column2
+ * 		Column 2
+ * @return Whether they match.
+ */
+public boolean columnsMatch(Column column1, Column column2) {
+noDifferences = true;
+checkColumn(null, column1, column2);
+return noDifferences;
+}

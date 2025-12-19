@@ -1,0 +1,8 @@
+/**
+ * Checks if the wrapped operator has been closed.
+ *
+ * <p>Note that this method must be called in the task thread.
+ */
+public boolean isClosed() {
+    return closed;
+}

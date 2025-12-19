@@ -1,0 +1,21 @@
+/**
+ * Verifies a signed string and extracts the original string.
+ *
+ * @param signedStr
+ * 		the signed string to verify and extract.
+ * @return the extracted original string.
+ * @throws AuthenticationException
+ * 		thrown if the given string is not a signed string or if the signature is invalid.
+ */
+public String verifyAndExtract(String signedStr) throws AuthenticationException {
+    int index = signedStr.lastIndexOf(SIGNATURE);
+    if (index == (-1)) {
+        throw new AuthenticationException("Invalid signed text: " + signedStr);
+    }
+    String originalSignature = signedStr.substring(index + SIGNATURE.length());
+    String v3 = signedStr.substring(0, index);String currentSignature = computeSignature(v3);
+    if (!MessageDigest.isEqual(originalSignature.getBytes(), currentSignature.getBytes())) {
+        throw new AuthenticationException("Invalid signature");
+    }
+    return v3;
+}

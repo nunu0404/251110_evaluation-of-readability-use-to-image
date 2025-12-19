@@ -1,0 +1,6 @@
+/**
+ * @return the name of this country. Avoids clash with name() method of this enum.
+ */
+public String getCountryName() {
+    return countryName;
+}

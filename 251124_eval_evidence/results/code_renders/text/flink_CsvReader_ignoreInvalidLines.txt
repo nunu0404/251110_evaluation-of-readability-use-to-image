@@ -1,0 +1,11 @@
+/**
+ * Sets the CSV reader to ignore any invalid lines. This is useful for files that contain an
+ * empty line at the end, multiple header lines or comments. This would throw an exception
+ * otherwise.
+ *
+ * @return The CSV reader instance itself, to allow for fluent function chaining.
+ */
+public CsvReader ignoreInvalidLines() {
+    ignoreInvalidLines = true;
+    return this;
+}

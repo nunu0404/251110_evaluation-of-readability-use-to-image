@@ -1,0 +1,10 @@
+/**
+ * Get registered {@link Meter} with identifier relative to the root metric group.
+ *
+ * @param identifier
+ * 		identifier relative to the root metric group
+ * @return Optional registered meter
+ */
+public Optional<Meter> getMeter(String... identifier) {
+    return getMetric(Meter.class, identifier);
+        }

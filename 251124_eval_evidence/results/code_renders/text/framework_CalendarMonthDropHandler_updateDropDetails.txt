@@ -1,0 +1,12 @@
+/**
+ * Updates the drop details sent to the server
+ *
+ * @param drag
+ *            The drag event
+ */
+private void updateDropDetails(VDragEvent drag) {
+    int dayIndex = calendarConnector.getWidget().getMonthGrid()
+            .getDayCellIndex(currentTargetDay);
+
+    drag.getDropDetails().put("dropDayIndex", dayIndex);
+}

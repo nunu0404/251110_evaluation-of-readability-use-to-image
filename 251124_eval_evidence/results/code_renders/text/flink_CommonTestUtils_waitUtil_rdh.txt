@@ -1,0 +1,18 @@
+/**
+ * Wait util the given condition is met or timeout.
+ *
+ * @param condition
+ * 		the condition to wait for.
+ * @param timeout
+ * 		the maximum time to wait for the condition to become true.
+ * @param errorMsg
+ * 		the error message to include in the <code>TimeoutException</code> if the
+ * 		condition was not met before timeout.
+ * @throws TimeoutException
+ * 		if the condition is not met before timeout.
+ * @throws InterruptedException
+ * 		if the thread is interrupted.
+ */
+public static void waitUtil(Supplier<Boolean> condition, Duration timeout, String errorMsg) throws TimeoutException, InterruptedException {
+    waitUtil(condition, timeout, Duration.ofMillis(1), errorMsg);
+}

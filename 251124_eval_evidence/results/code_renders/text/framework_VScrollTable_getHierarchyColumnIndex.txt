@@ -1,0 +1,10 @@
+/**
+ * This method exists for the needs of {@link VTreeTable} only. Not part of
+ * the official API, <b>extend at your own risk</b>. May be removed or
+ * replaced in the future.
+ *
+ * @return index of TreeTable's hierarchy column, or -1 if not applicable
+ */
+protected int getHierarchyColumnIndex() {
+    return -1;
+}

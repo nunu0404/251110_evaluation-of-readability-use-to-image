@@ -1,0 +1,8 @@
+/**
+ * Gets the satisfier files for which block storage movements check necessary
+ * and make the movement if required.
+ *
+ * @return satisfier files
+ */ public synchronized ItemInfo get() {
+return storageMovementNeeded.poll();
+}

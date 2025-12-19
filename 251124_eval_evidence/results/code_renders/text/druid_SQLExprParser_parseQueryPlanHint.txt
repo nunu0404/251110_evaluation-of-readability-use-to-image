@@ -1,0 +1,43 @@
+//for ads
+public void parseQueryPlanHint(SQLExpr expr) {
+    if (lexer.token == Token.HINT && (expr instanceof SQLInListExpr
+            || expr instanceof SQLBinaryOpExpr
+            || expr instanceof SQLInSubQueryExpr
+            || expr instanceof SQLExistsExpr
+            || expr instanceof SQLNotExpr
+            || expr instanceof SQLBetweenExpr)) {
+        String text = lexer.stringVal().trim();
+
+        Lexer hintLex = SQLParserUtils.createLexer(text, dbType);
+        hintLex.nextToken();
+
+        //防止SQL注入
+        if (hintLex.token == Token.PLUS) {
+            if (expr instanceof SQLBinaryOpExpr) {
+                SQLBinaryOpExpr binaryOpExpr = (SQLBinaryOpExpr) expr;
+
+                SQLBinaryOperator operator = binaryOpExpr.getOperator();
+
+                if (operator == SQLBinaryOperator.BooleanAnd
+                        || operator == SQLBinaryOperator.BooleanOr) {
+                    if (binaryOpExpr.isParenthesized()) {
+                        binaryOpExpr.setHint(new SQLCommentHint(text));
+                    } else {
+                        SQLExpr right = binaryOpExpr.getRight();
+                        if (right instanceof SQLBinaryOpExpr
+                                || right instanceof SQLBetweenExpr) {
+                            ((SQLExprImpl) right).setHint(new SQLCommentHint(text));
+                        }
+                    }
+                } else {
+                    binaryOpExpr.setHint(new SQLCommentHint(text));
+                }
+            } else if (expr instanceof SQLObjectImpl) {
+                ((SQLExprImpl) expr).setHint(new SQLCommentHint(text));
+            } else {
+                throw new ParserException("TODO : " + lexer.info());
+            }
+            this.lexer.nextToken();
+        }
+    }
+}

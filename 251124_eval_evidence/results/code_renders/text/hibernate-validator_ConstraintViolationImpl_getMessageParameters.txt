@@ -1,0 +1,6 @@
+/**
+ * @return the message parameters added using {@link HibernateConstraintValidatorContext#addMessageParameter(String, Object)}
+ */
+public Map<String, Object> getMessageParameters() {
+	return messageParameters;
+}

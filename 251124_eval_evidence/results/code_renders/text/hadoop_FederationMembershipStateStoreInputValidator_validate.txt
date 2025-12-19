@@ -1,0 +1,22 @@
+/**
+ * Quick validation on the input to check some obvious fail conditions (fail
+ * fast). Check if the provided {@link GetSubClusterInfoRequest} for querying
+ * subcluster's information is valid or not.
+ *
+ * @param request the {@link GetSubClusterInfoRequest} to validate against
+ * @throws FederationStateStoreInvalidInputException if the request is invalid
+ */
+public static void validate(GetSubClusterInfoRequest request)
+    throws FederationStateStoreInvalidInputException {
+
+  // check if the request is present
+  if (request == null) {
+    String message = "Missing GetSubClusterInfo Request."
+        + " Please try again by specifying a Get SubCluster information.";
+    LOG.warn(message);
+    throw new FederationStateStoreInvalidInputException(message);
+  }
+
+  // validate subcluster id
+  checkSubClusterId(request.getSubClusterId());
+}

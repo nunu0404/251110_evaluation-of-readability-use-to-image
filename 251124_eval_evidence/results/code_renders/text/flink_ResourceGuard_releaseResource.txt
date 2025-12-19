@@ -1,0 +1,14 @@
+/**
+ * Releases access for one client of the guarded resource. This method must only be called after
+ * a matching call to {@link #acquireResource()}.
+ */
+private void releaseResource() {
+
+    synchronized (lock) {
+        --leaseCount;
+
+        if (closed && leaseCount == 0) {
+            lock.notifyAll();
+        }
+    }
+}

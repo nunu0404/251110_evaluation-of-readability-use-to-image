@@ -1,0 +1,20 @@
+/**
+ * Comparability form component which is defined in the different jar.
+ *
+ * TODO : Normally this logic shouldn't be here. But it means that the whole
+ * this class has wrong design and implementation and should be refactored.
+ */
+private static boolean isForm(Component component)
+{
+if  (!(component instanceof HasComponents)) {
+return false;
+}Class<?> clazz = component.getClass();
+while (clazz != null) {
+if (component.getClass().getName().equals("com.vaadin.v7.ui.Form"))
+{
+    return   true;
+}
+clazz = clazz.getSuperclass();
+} 
+return false;
+}

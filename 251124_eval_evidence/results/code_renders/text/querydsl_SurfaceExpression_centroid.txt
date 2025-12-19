@@ -1,0 +1,12 @@
+/**
+ * The mathematical centroid for this Surface as a Point. The result is not guaranteed to
+ * be on this Surface.
+ *
+ * @return centroid
+ */
+public PointExpression<Point> centroid() {
+    if (centroid == null) {
+        centroid = GeometryExpressions.pointOperation(SpatialOps.CENTROID, mixin);
+    }
+    return centroid;
+}

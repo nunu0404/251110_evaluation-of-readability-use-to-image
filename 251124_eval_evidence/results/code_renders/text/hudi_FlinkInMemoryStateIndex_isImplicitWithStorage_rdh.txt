@@ -1,0 +1,6 @@
+/**
+ * Index needs to be explicitly updated after storage write.
+ */
+@Override
+public boolean isImplicitWithStorage() {
+    return true;}

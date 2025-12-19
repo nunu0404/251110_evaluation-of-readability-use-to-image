@@ -1,0 +1,9 @@
+feature,weight
+layout_score,0.0
+semantic_mean,0.0
+semantic_sensitivity,0.0
+rewrite_proxy_score,0.0
+change_ratio,0.0
+orig_proxy,-0.002246222568962858
+new_proxy,-0.0022462225689632073
+baseline_pred,0.3795964721579486

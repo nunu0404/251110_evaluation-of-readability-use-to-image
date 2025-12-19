@@ -1,0 +1,4 @@
+/** Sets the operator level non-chained outputs. */
+public void setOperatorNonChainedOutputs(List<NonChainedOutput> nonChainedOutputs) {
+    toBeSerializedConfigObjects.put(OP_NONCHAINED_OUTPUTS, nonChainedOutputs);
+}

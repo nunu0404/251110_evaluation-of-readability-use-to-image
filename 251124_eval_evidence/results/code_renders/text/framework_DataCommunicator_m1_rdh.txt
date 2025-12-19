@@ -1,0 +1,19 @@
+/**
+ * Sets the {@link QuerySortOrder}s to use with backend sorting.
+ *
+ * @param sortOrder
+ * 		list of sort order information to pass to a query
+ * @param immediateReset
+ * 		{@code true} if an internal reset should be performed
+ * 		immediately after updating the comparator (unless full reset
+ * 		is already pending), {@code false} if you are going to trigger
+ * 		reset separately later
+ */
+public void m1(List<QuerySortOrder> sortOrder, boolean immediateReset) {
+backEndSorting.clear();
+backEndSorting.addAll(sortOrder);
+
+if (immediateReset) {
+reset();
+}
+}

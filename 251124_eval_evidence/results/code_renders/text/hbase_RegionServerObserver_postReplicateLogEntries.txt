@@ -1,0 +1,10 @@
+/**
+ * This will be called after executing replication request to shipping log entries.
+ * @param ctx the environment to interact with the framework and region server.
+ * @deprecated As of release 2.0.0 with out any replacement. This is maintained for internal usage
+ *             by AccessController. Do not use these hooks in custom co-processors.
+ */
+@Deprecated
+default void postReplicateLogEntries(
+  final ObserverContext<RegionServerCoprocessorEnvironment> ctx) throws IOException {
+}

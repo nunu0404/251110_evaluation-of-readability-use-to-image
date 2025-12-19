@@ -1,0 +1,15 @@
+/**
+ * Implementation of the corresponding method in
+ * {@link PropertySetChangeNotifier}, override with the corresponding public
+ * method and implement the interface to use this.
+ *
+ * @see PropertySetChangeNotifier#addListener(Container.PropertySetChangeListener)
+ */
+protected void addPropertySetChangeListener(
+        Container.PropertySetChangeListener listener) {
+    if (getPropertySetChangeListeners() == null) {
+        setPropertySetChangeListeners(
+                new LinkedList<Container.PropertySetChangeListener>());
+    }
+    getPropertySetChangeListeners().add(listener);
+}

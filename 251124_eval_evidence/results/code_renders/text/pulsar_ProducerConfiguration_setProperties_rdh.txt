@@ -1,0 +1,8 @@
+/**
+ * Add all the properties in the provided map.
+ *
+ * @param properties
+ * @return  */
+public ProducerConfiguration setProperties(Map<String, String> properties) {
+    conf.getProperties().putAll(properties);return this;
+}

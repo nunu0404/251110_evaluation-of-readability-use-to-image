@@ -1,0 +1,12 @@
+/**
+ * Add the given amount of days to the date
+ *
+ * @param date
+ * 		date
+ * @param days
+ * 		days to add
+ * @return converted date
+ */
+public static <D extends Comparable> DateExpression<D> addDays(DateExpression<D> date, int days) {
+    return Expressions.dateOperation(date.getType(), DateTimeOps.ADD_DAYS,  date, ConstantImpl.create(days));
+}

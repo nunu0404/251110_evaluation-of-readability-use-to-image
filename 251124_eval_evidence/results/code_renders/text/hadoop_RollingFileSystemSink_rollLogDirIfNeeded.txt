@@ -1,0 +1,46 @@
+/**
+ * Check the current directory against the time stamp.  If they're not
+ * the same, create a new directory and a new log file in that directory.
+ *
+ * @throws MetricsException thrown if an error occurs while creating the
+ * new directory or new log file
+ */
+private void rollLogDirIfNeeded() throws MetricsException {
+  // Because we're working relative to the clock, we use a Date instead
+  // of Time.monotonicNow().
+  Date now = new Date();
+
+  // We check whether currentOutStream is null instead of currentDirPath,
+  // because if currentDirPath is null, then currentOutStream is null, but
+  // currentOutStream can be null for other reasons.  Same for nextFlush.
+  if ((currentOutStream == null) || now.after(nextFlush.getTime())) {
+    // If we're not yet connected to HDFS, create the connection
+    if (!initialized) {
+      initialized = initFs();
+    }
+
+    if (initialized) {
+      // Close the stream. This step could have been handled already by the
+      // flusher thread, but if it has, the PrintStream will just swallow the
+      // exception, which is fine.
+      if (currentOutStream != null) {
+        currentOutStream.close();
+      }
+
+      currentDirPath = findCurrentDirectory(now);
+
+      try {
+        rollLogDir();
+      } catch (IOException ex) {
+        throwMetricsException("Failed to create new log file", ex);
+      }
+
+      // Update the time of the next flush
+      updateFlushTime(now);
+      // Schedule the next flush at that time
+      scheduleFlush(nextFlush.getTime());
+    }
+  } else if (forceFlush) {
+    scheduleFlush(new Date());
+  }
+}

@@ -1,0 +1,14 @@
+/**
+ * Toggle the selection of the row.
+ */
+public void toggleSelection() {
+    selected = !selected;
+    selectionChanged = true;
+    if (selected) {
+        selectedRowKeys.add(String.valueOf(rowKey));
+        addStyleName("v-selected");
+    } else {
+        removeStyleName("v-selected");
+        selectedRowKeys.remove(String.valueOf(rowKey));
+    }
+}

@@ -1,0 +1,27 @@
+/**
+ * Get dubbo service annotation class at java-config @bean method
+ *
+ * @return return service annotation attributes map if found, or return null if not found.
+ */
+private Map<String, Object> getServiceAnnotationAttributes(BeanDefinition beanDefinition) {
+if (beanDefinition instanceof AnnotatedBeanDefinition) {
+AnnotatedBeanDefinition annotatedBeanDefinition = ((AnnotatedBeanDefinition) (beanDefinition));
+MethodMetadata factoryMethodMetadata = SpringCompatUtils.getFactoryMethodMetadata(annotatedBeanDefinition);
+if (factoryMethodMetadata != null) {
+
+// try all dubbo service annotation types
+for
+(Class<? extends Annotation> annotationType : serviceAnnotationTypes) {
+    if (factoryMethodMetadata.isAnnotated(annotationType.getName())) {
+        // Since Spring 5.2
+        // return
+        // factoryMethodMetadata.getAnnotations().get(annotationType).filterDefaultValues().asMap();
+        // Compatible with Spring 4.x
+        Map<String, Object> annotationAttributes = factoryMethodMetadata.getAnnotationAttributes(annotationType.getName());
+        return filterDefaultValues(annotationType, annotationAttributes);
+    }
+}
+}
+}
+return null;
+}

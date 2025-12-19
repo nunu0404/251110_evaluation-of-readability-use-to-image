@@ -1,0 +1,24 @@
+/**
+ * Build Hoodie write client.
+ *
+ * @param jsc         Java Spark Context
+ * @param basePath    Base Path
+ * @param schemaStr   Schema
+ * @param parallelism Parallelism
+ */
+public static SparkRDDWriteClient<HoodieRecordPayload> createHoodieClient(JavaSparkContext jsc, String basePath, String schemaStr,
+                                                                          int parallelism, Option<String> compactionStrategyClass, TypedProperties properties) {
+  HoodieCompactionConfig compactionConfig = compactionStrategyClass
+      .map(strategy -> HoodieCompactionConfig.newBuilder().withInlineCompaction(false)
+          .withCompactionStrategy(ReflectionUtils.loadClass(strategy)).build())
+      .orElse(HoodieCompactionConfig.newBuilder().withInlineCompaction(false).build());
+  HoodieWriteConfig config =
+      HoodieWriteConfig.newBuilder().withPath(basePath)
+          .withParallelism(parallelism, parallelism)
+          .withBulkInsertParallelism(parallelism)
+          .withDeleteParallelism(parallelism)
+          .withSchema(schemaStr).combineInput(true, true).withCompactionConfig(compactionConfig)
+          .withIndexConfig(HoodieIndexConfig.newBuilder().withIndexType(HoodieIndex.IndexType.BLOOM).build())
+          .withProps(properties).build();
+  return new SparkRDDWriteClient<>(new HoodieSparkEngineContext(jsc), config);
+}

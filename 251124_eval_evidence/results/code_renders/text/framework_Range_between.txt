@@ -1,0 +1,19 @@
+/**
+ * Creates a range between two integers.
+ * <p>
+ * The range start is <em>inclusive</em> and the end is <em>exclusive</em>.
+ * So, a range "between" 0 and 5 represents the numbers 0, 1, 2, 3 and 4,
+ * but not 5.
+ *
+ * @param start
+ *            the start of the the range, inclusive
+ * @param end
+ *            the end of the range, exclusive
+ * @return a range representing <code>[start..end[</code>
+ * @throws IllegalArgumentException
+ *             if <code>start &gt; end</code>
+ */
+public static Range between(final int start, final int end)
+        throws IllegalArgumentException {
+    return new Range(start, end);
+}

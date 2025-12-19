@@ -1,0 +1,13 @@
+/**
+ * MySQL doesn't permit a open connection to be used for anything else while using a streaming
+ * {@link ResultSet}, so if we know it will be, we disable streaming entirely. This has obvious
+ * memory implications for large data sets, so bulk loads should generally open new transactions
+ * inside the loop iterating the result set, which implicitly opens separate connections, allowing
+ * {@link Integer#MIN_VALUE} to be used instead.
+ *
+ * @see org.alfasoftware.morf.jdbc.SqlDialect#fetchSizeForBulkSelectsAllowingConnectionUseDuringStreaming()
+ */
+@Override
+public int fetchSizeForBulkSelectsAllowingConnectionUseDuringStreaming() {
+  return Integer.MAX_VALUE;
+}

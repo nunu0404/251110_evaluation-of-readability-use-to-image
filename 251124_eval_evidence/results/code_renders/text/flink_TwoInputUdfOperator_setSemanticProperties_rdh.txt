@@ -1,0 +1,14 @@
+/**
+ * Sets the semantic properties for the user-defined function (UDF). The semantic properties
+ * define how fields of tuples and other objects are modified or preserved through this UDF. The
+ * configured properties can be retrieved via {@link UdfOperator#getSemanticProperties()}.
+ *
+ * @param properties
+ * 		The semantic properties for the UDF.
+ * @see UdfOperator#getSemanticProperties()
+ */
+@Internal
+public void setSemanticProperties(DualInputSemanticProperties properties) {
+this.udfSemantics = properties;
+this.analyzedUdfSemantics = false;
+}

@@ -1,0 +1,8 @@
+/**
+ * Gets the value type of this payload.
+ *
+ * @return the type of the value of this payload
+ */
+public ValueType getValueType() {
+    return valueType;
+}

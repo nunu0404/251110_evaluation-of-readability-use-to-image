@@ -1,0 +1,19 @@
+/**
+ * Removes StreamVariables that belong to connectors that are no longer
+ * attached to the session.
+ */
+private void cleanStreamVariables() { if   (pidToNameToStreamVariable != null) {
+        ConnectorTracker connectorTracker = uI.getConnectorTracker();
+        Iterator<String> iterator = pidToNameToStreamVariable.keySet().iterator();
+        while (iterator.hasNext()) {
+            String connectorId =   iterator.next();
+            if (connectorTracker.getConnector(connectorId) == null) {// Owner is no longer attached to the session
+                Map<String, StreamVariable> removed = pidToNameToStreamVariable.get(connectorId);
+                for (String key : removed.keySet()) {
+                    streamVariableToSeckey.remove(removed.get(key));
+                }
+                iterator.remove();
+            }
+        } 
+    }
+}

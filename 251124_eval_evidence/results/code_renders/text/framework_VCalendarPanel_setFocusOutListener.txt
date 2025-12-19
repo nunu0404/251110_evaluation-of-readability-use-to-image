@@ -1,0 +1,10 @@
+/**
+ * A focus out listener is triggered when the panel loosed focus. This can
+ * happen either after a user clicks outside the panel or tabs out.
+ *
+ * @param listener
+ *            The listener to trigger
+ */
+public void setFocusOutListener(FocusOutListener listener) {
+    focusOutListener = listener;
+}

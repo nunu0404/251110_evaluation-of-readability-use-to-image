@@ -1,0 +1,4 @@
+// sql server
+public SQLExpr getTransactionName() {
+    return transactionName;
+}

@@ -1,0 +1,11 @@
+/**
+ * @param attributes
+ * @param defaultInterfaceClass
+ * @param environment
+ * @return
+ * @since 2.7.3
+ */
+public static ServiceBeanNameBuilder create(
+        AnnotationAttributes attributes, Class<?> defaultInterfaceClass, Environment environment) {
+    return new ServiceBeanNameBuilder(attributes, defaultInterfaceClass, environment);
+}

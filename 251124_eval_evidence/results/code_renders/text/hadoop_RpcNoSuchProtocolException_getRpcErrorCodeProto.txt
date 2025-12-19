@@ -1,0 +1,6 @@
+/**
+ * get the detailed rpc status corresponding to this exception
+ */
+public RpcErrorCodeProto getRpcErrorCodeProto() {
+  return RpcErrorCodeProto.ERROR_NO_SUCH_PROTOCOL;
+}

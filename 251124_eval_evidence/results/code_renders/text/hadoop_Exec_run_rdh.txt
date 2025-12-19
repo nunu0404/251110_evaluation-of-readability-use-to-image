@@ -1,0 +1,43 @@
+/**
+ * Runs the specified command and saves each line of the command's output to
+ * the given list and each line of the command's stderr to the other list.
+ *
+ * @param command
+ * 		List containing command and all arguments
+ * @param output
+ * 		List in/out parameter to receive command output
+ * @param errors
+ * 		List in/out parameter to receive command stderr
+ * @return int exit code of command
+ */
+public int run(List<String> command,
+List<String> output, List<String> errors) {
+    int retCode = 1;
+    ProcessBuilder pb = new ProcessBuilder(command);
+    try   {
+        Process p = pb.start();
+        OutputBufferThread stdOut = new OutputBufferThread(p.getInputStream());
+        OutputBufferThread stdErr = new OutputBufferThread(p.getErrorStream());stdOut.start();
+        stdErr.start();
+        retCode = p.waitFor();
+        if (retCode != 0) {
+            mojo.getLog().warn((command   + " failed with error code ") + retCode);
+            for (String s : stdErr.getOutput()) {mojo.getLog().debug(s);
+                    }
+                }
+                stdOut.join();
+                stdErr.join();
+                output.addAll(stdOut.getOutput());
+                if (errors != null) {
+                    errors.addAll(stdErr.getOutput());
+
+                }
+            }
+            catch (IOException ioe) {
+                mojo.getLog().warn((command +  " failed: ") + ioe.toString());
+            } catch (InterruptedException ie) {
+                mojo.getLog().warn((command + " failed: ") +
+                ie.toString());
+            }
+            return retCode;
+        }

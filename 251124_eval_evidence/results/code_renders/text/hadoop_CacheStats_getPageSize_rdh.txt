@@ -1,0 +1,8 @@
+/**
+ * Get the OS page size.
+ *
+ * @return the OS page size.
+ */
+long getPageSize() {
+    return usedBytesCount.f0.osPageSize;
+}

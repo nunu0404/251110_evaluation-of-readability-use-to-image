@@ -1,0 +1,35 @@
+/**
+ * Execute an S3 Select operation.
+ * On a failure, the request is only logged at debug to avoid the
+ * select exception being printed.
+ *
+ * @param source
+ * 		source for selection
+ * @param request
+ * 		Select request to issue.
+ * @param action
+ * 		the action for use in exception creation
+ * @return response
+ * @throws IOException
+ * 		failure
+ */
+@Retries.RetryTranslated
+public SelectEventStreamPublisher select(final Path source, final SelectObjectContentRequest request, final  String action) throws IOException {
+    // no setting of span here as the select binding is (statically) created
+    // without any span.
+    String bucketName = request.bucket();
+    Preconditions.checkArgument(bucket.equals(bucketName), "wrong bucket: %s", bucketName);
+    if (LOG.isDebugEnabled()) {
+        LOG.debug("Initiating select call {} {}",  source, request.expression());
+        LOG.debug(SelectBinding.toString(request));
+    }return invoker.retry(action, source.toString(), true,   withinAuditSpan(getAuditSpan(), () -> {
+    try (DurationInfo ignored =
+    new DurationInfo(LOG, "S3 Select operation")) {
+        try   {
+            return SelectObjectContentHelper.select(writeOperationHelperCallbacks, source, request, action);
+        } catch (Throwable e) {
+            LOG.error("Failure of S3 Select request against {}", source);
+            LOG.debug("S3 Select request against {}:\n{}", source, SelectBinding.toString(request), e); throw e;
+        }
+    }
+}));}

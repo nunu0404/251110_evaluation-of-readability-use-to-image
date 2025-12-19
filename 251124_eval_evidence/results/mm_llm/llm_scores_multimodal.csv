@@ -1,0 +1,2425 @@
+id,code,image_path,human_score,llm_score,raw_response
+sample_145,"
+            public boolean check(Unit u, PathNode p) {
+                if (p.getTile().getSettlement() != null && p.getTile().getSettlement().getOwner() == player
+                        && p.getTile().getSettlement() != inSettlement) {
+                    Settlement s = p.getTile().getSettlement();
+                    int turns = p.getTurns();
+                    destinations.add(new ChoiceItem(s.toString() + "" ("" + turns + "")"", s));
+",results/code_renders_merged/images\sample_145.png,2.0991735537190084,3.0,3.00
+sample_335,"public final void caseSList() throws RecognitionException, TokenStreamException {
+		
+		
+		{
+		_loop119:
+		do {
+			if ((_tokenSet_6.member(LA(1)))) {
+				statement();
+			}
+			else {
+				break _loop119;
+			}
+			
+		} while (true);
+		}
+	}",results/code_renders_merged/images\sample_335.png,3.333333333333333,3.0,3.00
+sample_175,"
+        if (missionChip == null) {
+            GraphicsConfiguration gc = GraphicsEnvironment.getLocalGraphicsEnvironment().getDefaultScreenDevice()
+                    .getDefaultConfiguration();
+            loadMissionChip(gc, color, expertMission);
+
+            if (expertMission) {
+                missionChip = expertMissionChips.get(color);
+",results/code_renders_merged/images\sample_175.png,2.71900826446281,3.0,3.00
+sample_370,"@Override
+	public void release() {
+		if ( reader == null ) {
+			return;
+		}
+		try {
+			reader.close();
+		}
+		catch (IOException ignore) {
+		}
+	}",results/code_renders_merged/images\sample_370.png,4.777777777777778,4.0,4.00
+sample_417,"private void resolveEntityKey(
+			ResultSet resultSet,
+			ResultSetProcessingContextImpl context,
+			FetchSource fetchSource,
+			Map<EntityReference,EntityReferenceInitializer> initializerByEntityReference) throws SQLException {
+		// Resolve any bidirectional entity references first.
+		for ( BidirectionalEntityReference bidirectionalEntityReference : fetchSource.getBidirectionalEntityReferences() ) {
+			final EntityReferenceInitializer targetEntityReferenceInitializer = initializerByEntityReference.get(
+					bidirectionalEntityReference.getTargetEntityReference()
+			);
+			resolveEntityKey(
+					resultSet,
+					context,
+					targetEntityReferenceInitializer,
+					initializerByEntityReference
+			);
+			targetEntityReferenceInitializer.hydrateEntityState( resultSet, context );
+		}
+		for ( Fetch fetch : fetchSource.getFetches() ) {
+			if ( EntityFetch.class.isInstance( fetch ) ) {
+				final EntityFetch entityFetch = (EntityFetch) fetch;
+				final EntityReferenceInitializer  entityReferenceInitializer = initializerByEntityReference.get( entityFetch );
+				if ( entityReferenceInitializer != null ) {
+					resolveEntityKey(
+							resultSet,
+							context,
+							entityReferenceInitializer,
+							initializerByEntityReference
+					);
+					entityReferenceInitializer.hydrateEntityState( resultSet, context );
+				}
+			}
+			else if ( CompositeFetch.class.isInstance( fetch ) ) {
+				resolveEntityKey(
+						resultSet,
+						context,
+						(CompositeFetch) fetch,
+						initializerByEntityReference );
+			}
+		}
+	}",results/code_renders_merged/images\sample_417.png,3.0,3.2,3.20
+sample_73,"				}
+			}
+			catch (Exception e) {
+			}
+
+			Thread.sleep(1000);
+		}
+
+		selenium.clickAt(""//div[@title='Knowledge Base Article']/p/a"",
+			RuntimeVariables.replace(""Add""));
+",results/code_renders_merged/images\sample_73.png,3.510204081632653,2.0,2.00
+sample_132,"
+        
+        btPanel.add(cancel);
+
+        getRootPane().setDefaultButton(ok);
+        
+        panel.add(btPanel, BorderLayout.SOUTH);
+",results/code_renders_merged/images\sample_132.png,3.5371900826446283,4.0,4.00
+sample_137,"        
+        mDevices = new Vector<DeviceIf>();
+        
+        DeviceFileHandling reader = new DeviceFileHandling();
+
+        for (int i = 0; i < num; i++) {
+            String classname = (String) in.readObject();
+",results/code_renders_merged/images\sample_137.png,3.7355371900826446,3.0,3.00
+sample_30,"		if (name == null) {
+			throw new IllegalArgumentException();
+		}
+
+		_events.add(new EventImpl(name.getLocalPart(), name, value));
+	}
+
+	public void setEvent(String name, Serializable value) {
+		if (name == null) {
+			throw new IllegalArgumentException();
+		}
+
+		setEvent(new QName(getDefaultNamespace(), name), value);
+	}
+
+	public void setPortletMode(PortletMode portletMode)
+		throws PortletModeException {
+
+		if (_redirectLocation != null) {
+			throw new IllegalStateException();
+		}
+
+		if (!_portletRequestImpl.isPortletModeAllowed(portletMode)) {
+			throw new PortletModeException(portletMode.toString(), portletMode);
+		}
+
+		try {
+			_portletMode = PortalUtil.updatePortletMode(
+				_portletName, _user, _layout, portletMode,
+				_portletRequestImpl.getHttpServletRequest());
+",results/code_renders_merged/images\sample_30.png,3.2519083969465647,3.2,3.20
+sample_72,"			RuntimeVariables.replace(""Add""));
+
+		for (int second = 0;; second++) {
+			if (second >= 90) {
+				fail(""timeout"");
+			}
+
+			try {
+				if (selenium.isVisible(
+							""//div[@class='lfr-component lfr-menu-list']/ul/li[4]/a"")) {
+					break;
+				}
+			}
+			catch (Exception e) {
+			}
+
+			Thread.sleep(1000);
+		}
+
+		assertEquals(RuntimeVariables.replace(""Basic Document""),
+			selenium.getText(
+				""//div[@class='lfr-component lfr-menu-list']/ul/li[4]/a""));
+		selenium.clickAt(""//div[@class='lfr-component lfr-menu-list']/ul/li[4]/a"",
+			RuntimeVariables.replace(""Basic Document""));
+		selenium.waitForPageToLoad(""30000"");
+		loadRequiredJavaScriptModules();
+		selenium.type(""//input[@id='_20_file']"",
+			RuntimeVariables.replace(
+				""L:\\portal\\build\\portal-web\\test\\com\\liferay\\portalweb\\portlet\\documentlibrary\\dependencies\\test_document.txt""));
+		selenium.type(""//input[@id='_20_title']"",
+			RuntimeVariables.replace(""DL Folder Document Title""));
+		selenium.type(""//textarea[@id='_20_description']"",
+			RuntimeVariables.replace(""DL Folder Document Description""));
+		selenium.clickAt(""//input[@value='Publish']"",
+			RuntimeVariables.replace(""Publish""));
+		selenium.waitForPageToLoad(""30000"");
+		loadRequiredJavaScriptModules();
+
+		for (int second = 0;; second++) {
+			if (second >= 90) {
+				fail(""timeout"");
+			}
+
+			try {
+				if (selenium.isVisible(""//div[@class='portlet-msg-success']"")) {
+					break;
+				}
+			}
+			catch (Exception e) {
+			}
+",results/code_renders_merged/images\sample_72.png,2.5851063829787235,3.2,3.20
+sample_70,"
+		for (KaleoTimer model : models) {
+			soapModels.add(toSoapModel(model));
+		}
+
+		return soapModels.toArray(new KaleoTimerSoap[soapModels.size()]);
+	}
+
+	public KaleoTimerSoap() {
+	}
+",results/code_renders_merged/images\sample_70.png,3.59375,4.0,4.00
+sample_94,"			LiferayPortletRequest liferayPortletRequest,
+			LiferayPortletResponse liferayPortletResponse)
+		throws Exception;
+
+	public PortletURL getURLExport(
+			LiferayPortletRequest liferayPortletRequest,
+			LiferayPortletResponse liferayPortletResponse)
+		throws Exception;
+
+	public String getUrlTitle();
+",results/code_renders_merged/images\sample_94.png,3.1277777777777778,2.0,2.00
+sample_369,"/**
+	 * As per sections 12.2.3.23.9, 12.2.4.8.9 and 12.2.5.3.6 of the JPA 2.0
+	 * specification, the element-collection subelement completely overrides the
+	 * mapping for the specified field or property.  Thus, any methods which
+	 * might in some contexts merge with annotations must not do so in this
+	 * context.
+	 */
+	private void getElementCollection(List<Annotation> annotationList, XMLContext.Default defaults) {
+		for ( Element element : elementsForProperty ) {
+			if ( ""element-collection"".equals( element.getName() ) ) {
+				AnnotationDescriptor ad = new AnnotationDescriptor( ElementCollection.class );
+				addTargetClass( element, ad, ""target-class"", defaults );
+				getFetchType( ad, element );
+				getOrderBy( annotationList, element );
+				getOrderColumn( annotationList, element );
+				getMapKey( annotationList, element );
+				getMapKeyClass( annotationList, element, defaults );
+				getMapKeyTemporal( annotationList, element );
+				getMapKeyEnumerated( annotationList, element );
+				getMapKeyColumn( annotationList, element );
+				buildMapKeyJoinColumns( annotationList, element );
+				Annotation annotation = getColumn( element.element( ""column"" ), false, element );
+				addIfNotNull( annotationList, annotation );
+				getTemporal( annotationList, element );
+				getEnumerated( annotationList, element );
+				getLob( annotationList, element );
+				//Both map-key-attribute-overrides and attribute-overrides
+				//translate into AttributeOverride annotations, which need
+				//need to be wrapped in the same AttributeOverrides annotation.
+				List<AttributeOverride> attributes = new ArrayList<AttributeOverride>();
+				attributes.addAll( buildAttributeOverrides( element, ""map-key-attribute-override"" ) );
+				attributes.addAll( buildAttributeOverrides( element, ""attribute-override"" ) );
+				annotation = mergeAttributeOverrides( defaults, attributes, false );
+				addIfNotNull( annotationList, annotation );
+				annotation = getAssociationOverrides( element, defaults, false );
+				addIfNotNull( annotationList, annotation );
+				getCollectionTable( annotationList, element, defaults );
+				annotationList.add( AnnotationFactory.create( ad ) );
+				getAccessType( annotationList, element );
+			}
+		}
+	}",results/code_renders_merged/images\sample_369.png,2.888888888888889,3.2,3.20
+sample_90,"import com.liferay.portalweb.portal.BaseTestCase;
+import com.liferay.portalweb.portal.util.RuntimeVariables;
+
+/**
+ * @author Brian Wing Shun Chan
+ */
+public class AddFrontPageTest extends BaseTestCase {
+	public void testAddFrontPage() throws Exception {
+		selenium.open(""/web/guest/home/"");
+		loadRequiredJavaScriptModules();
+",results/code_renders_merged/images\sample_90.png,3.7096774193548394,3.0,3.00
+sample_327,"private UniqueEntityLoader getAppropriateLoader(LockOptions lockOptions, SessionImplementor session) {
+		if ( queryLoader != null ) {
+			// if the user specified a custom query loader we need to that
+			// regardless of any other consideration
+			return queryLoader;
+		}
+		else if ( isAffectedByEnabledFilters( session ) ) {
+			// because filters affect the rows returned (because they add
+			// restrictions) these need to be next in precedence
+			return createEntityLoader(lockOptions, session.getLoadQueryInfluencers() );
+		}
+		else if ( session.getLoadQueryInfluencers().getInternalFetchProfile() != null && LockMode.UPGRADE.greaterThan( lockOptions.getLockMode() ) ) {
+			// Next, we consider whether an 'internal' fetch profile has been set.
+			// This indicates a special fetch profile Hibernate needs applied
+			// (for its merge loading process e.g.).
+			return ( UniqueEntityLoader ) getLoaders().get( session.getLoadQueryInfluencers().getInternalFetchProfile() );
+		}
+		else if ( isAffectedByEnabledFetchProfiles( session ) ) {
+			// If the session has associated influencers we need to adjust the
+			// SQL query used for loading based on those influencers
+			return createEntityLoader(lockOptions, session.getLoadQueryInfluencers() );
+		}
+		else if ( isAffectedByEntityGraph( session ) ) {
+			return createEntityLoader( lockOptions, session.getLoadQueryInfluencers() );
+		}
+		else if ( lockOptions.getTimeOut() != LockOptions.WAIT_FOREVER ) {
+			return createEntityLoader( lockOptions, session.getLoadQueryInfluencers() );
+		}
+		else {
+			return ( UniqueEntityLoader ) getLoaders().get( lockOptions.getLockMode() );
+		}
+	}",results/code_renders_merged/images\sample_327.png,3.888888888888889,3.25,3.25
+sample_413,"protected AnnotationInstance parserPrimaryKeyJoinColumnList(List<JaxbPrimaryKeyJoinColumn> primaryKeyJoinColumnList, AnnotationTarget target) {
+		if ( MockHelper.isNotEmpty( primaryKeyJoinColumnList ) ) {
+			if ( primaryKeyJoinColumnList.size() == 1 ) {
+				return parserPrimaryKeyJoinColumn( primaryKeyJoinColumnList.get( 0 ), target );
+			}
+			else {
+				return create(
+						PRIMARY_KEY_JOIN_COLUMNS,
+						target,
+						nestedPrimaryKeyJoinColumnList( ""value"", primaryKeyJoinColumnList, null )
+				);
+			}
+		}
+
+		return null;
+
+	}",results/code_renders_merged/images\sample_413.png,3.7777777777777777,3.2,3.20
+sample_9,"		selenium.open(""/web/guest/home/"");
+		loadRequiredJavaScriptModules();
+
+		for (int second = 0;; second++) {
+			if (second >= 90) {
+				fail(""timeout"");
+			}
+
+			try {
+				if (selenium.isElementPresent(""link=Site Name"")) {
+					break;
+				}
+			}
+			catch (Exception e) {
+			}
+
+			Thread.sleep(1000);
+		}
+
+		selenium.clickAt(""link=Site Name"", RuntimeVariables.replace(""Site Name""));
+		selenium.waitForPageToLoad(""30000"");
+		loadRequiredJavaScriptModules();
+		selenium.clickAt(""link=Web Content Display Test Page"",
+			RuntimeVariables.replace(""Web Content Display Test Page""));
+		selenium.waitForPageToLoad(""30000"");
+		loadRequiredJavaScriptModules();
+		assertTrue(selenium.isPartialText(""//a[@id='_145_addApplication']"",
+				""More""));
+		selenium.clickAt(""//a[@id='_145_addApplication']"",
+			RuntimeVariables.replace(""More""));
+
+		for (int second = 0;; second++) {
+			if (second >= 90) {
+				fail(""timeout"");
+			}
+
+			try {
+				if (selenium.isElementPresent(
+							""//div[@title='Web Content Display']/p/a"")) {
+					break;
+				}
+			}
+			catch (Exception e) {
+			}
+
+			Thread.sleep(1000);
+		}
+
+		selenium.clickAt(""//div[@title='Web Content Display']/p/a"",
+			RuntimeVariables.replace(""Web Content Display""));
+",results/code_renders_merged/images\sample_9.png,3.324110671936759,3.2,3.20
+sample_247,"private void considerExplicitFieldAndPropertyAccess() {
+		for ( XProperty property : fieldAccessMap.values() ) {
+			Access access = property.getAnnotation( Access.class );
+			if ( access == null ) {
+				continue;
+			}
+
+			// see ""2.3.2 Explicit Access Type"" of JPA 2 spec
+			// the access type for this property is explicitly set to AccessType.FIELD, hence we have to
+			// use field access for this property even if the default access type for the class is AccessType.PROPERTY
+			AccessType accessType = AccessType.getAccessStrategy( access.value() );
+            if (accessType == AccessType.FIELD) {
+				propertyAccessMap.put(property.getName(), property);
+			}
+            else {
+				LOG.debug( ""Placing @Access(AccessType.FIELD) on a field does not have any effect."" );
+			}
+		}
+
+		for ( XProperty property : propertyAccessMap.values() ) {
+			Access access = property.getAnnotation( Access.class );
+			if ( access == null ) {
+				continue;
+			}
+
+			AccessType accessType = AccessType.getAccessStrategy( access.value() );
+
+			// see ""2.3.2 Explicit Access Type"" of JPA 2 spec
+			// the access type for this property is explicitly set to AccessType.PROPERTY, hence we have to
+			// return use method access even if the default class access type is AccessType.FIELD
+            if (accessType == AccessType.PROPERTY) {
+				fieldAccessMap.put(property.getName(), property);
+			}
+            else {
+				LOG.debug( ""Placing @Access(AccessType.PROPERTY) on a field does not have any effect."" );
+			}
+		}
+	}",results/code_renders_merged/images\sample_247.png,3.7777777777777777,,"ERROR: Error code: 429 - {'error': {'message': 'Rate limit reached for gpt-4o-mini in organization org-jaOIPwIrhEUxsOLqlq6vpjph on tokens per min (TPM): Limit 200000, Used 200000, Requested 1484. Please try again in 445ms. Visit https://platform.openai.com/account/rate-limits to learn more.', 'type': 'tokens', 'param': None, 'code': 'rate_limit_exceeded'}}"
+sample_196,"      
+      out.writeObject(device.getDriver().getClass().getName());
+      out.writeObject(device.getName());
+      
+      device.writeData(out);
+",results/code_renders_merged/images\sample_196.png,3.487603305785124,3.0,3.00
+sample_231,"public void propertyChange(PropertyChangeEvent evt) {
+        // the project changed
+        if (evt.getPropertyName()
+            .equals(ProjectManager.CURRENT_PROJECT_PROPERTY_NAME)) {
+            Project p = (Project) evt.getNewValue();
+            if (p != null) {
+                titleHandler.buildTitle(p.getName(), null);
+                //Designer.TheDesigner.getToDoList().removeAllElements();
+                Designer.setCritiquingRoot(p);
+                // update all panes
+                TargetManager.getInstance().setTarget(p.getInitialTarget());
+            }
+        }
+    }",results/code_renders_merged/images\sample_231.png,4.0,3.25,3.25
+sample_192,"    public Component getListCellRendererComponent(JList list, Object value, int index, boolean isSelected, boolean cellHasFocus) {
+
+        JLabel label = (JLabel) super.getListCellRendererComponent(list, value, index, isSelected, cellHasFocus);
+        
+        String str;
+        
+        if (value instanceof DeviceIf) {
+            DeviceIf device = (DeviceIf)value; 
+",results/code_renders_merged/images\sample_192.png,2.8595041322314048,,"ERROR: Error code: 429 - {'error': {'message': 'Rate limit reached for gpt-4o-mini in organization org-jaOIPwIrhEUxsOLqlq6vpjph on tokens per min (TPM): Limit 200000, Used 199944, Requested 1201. Please try again in 343ms. Visit https://platform.openai.com/account/rate-limits to learn more.', 'type': 'tokens', 'param': None, 'code': 'rate_limit_exceeded'}}"
+sample_239,"/**
+	 * Constructs a Oracle8iDialect
+	 */
+	public Oracle8iDialect() {
+		super();
+		registerCharacterTypeMappings();
+		registerNumericTypeMappings();
+		registerDateTimeTypeMappings();
+		registerLargeObjectTypeMappings();
+		registerReverseHibernateTypeMappings();
+		registerFunctions();
+		registerDefaultProperties();
+	}",results/code_renders_merged/images\sample_239.png,4.0,4.0,4.00
+sample_419,"@Test
+	public void testChildIdColumnName() {
+		Assert.assertEquals(
+				""other_id"",
+				((Column) getCfg()
+						.getClassMapping(
+								""org.hibernate.envers.test.integration.inheritance.joined.primarykeyjoin.ChildPrimaryKeyJoinEntity_AUD""
+						)
+						.getKey().getColumnIterator().next()).getName()
+		);
+	}",results/code_renders_merged/images\sample_419.png,3.6666666666666665,3.2,3.20
+sample_228,"protected synchronized String evalToString(
+            Object self,
+            String expr,
+            String sep)
+    	throws ExpansionException {
+
+        _scratchBindings.put(""self"", self);
+        java.util.List values = eval(_scratchBindings, expr);
+        _strBuf.setLength(0);
+        Iterator iter = values.iterator();
+        while (iter.hasNext()) {
+            Object v = iter.next();
+            if (Model.getFacade().isAModelElement(v)) {
+                v = Model.getFacade().getName(v);
+                if ("""".equals(v)) {
+                    v = Translator.localize(""misc.name.anon"");
+                }
+            }
+            if (Model.getFacade().isAExpression(v)) {
+                v = Model.getFacade().getBody(v);
+                if ("""".equals(v)) {
+                    v = ""(unspecified)"";
+                }
+            }
+            if (!"""".equals(v)) {
+                _strBuf.append(v);
+                if (iter.hasNext()) {
+                    _strBuf.append(sep);
+                }
+            }
+        }
+        return _strBuf.toString();
+    }",results/code_renders_merged/images\sample_228.png,3.111111111111111,3.2,3.20
+sample_55,"		throws InstanceNotFoundException, MBeanRegistrationException {
+
+		synchronized (_objectNameCache) {
+			ObjectName objectName = _objectNameCache.get(objectNameCacheKey);
+
+			if (objectName == null) {
+				_mBeanServer.unregisterMBean(defaultObjectName);
+			}
+			else {
+				_objectNameCache.remove(objectNameCacheKey);
+",results/code_renders_merged/images\sample_55.png,3.401639344262295,3.0,3.00
+sample_354,"@Test
+	@TestForIssue( jiraKey = ""HHH-4685"" )
+	public void testOneToManyEmbeddableBiDirectionalDotNotationInMappedBy() throws Exception {
+		// Section 11.1.26
+		// The ManyToOne annotation may be used within an embeddable class to specify a relationship from the embeddable
+		// class to an entity class. If the relationship is bidirectional, the non-owning OneToMany entity side must use the
+		// mappedBy element of the OneToMany annotation to specify the relationship field or property of the embeddable field
+		// or property on the owning side of the relationship. The dot (""."") notation syntax must be used in the mappedBy
+		// element to indicate the relationship attribute within the embedded attribute. The value of each identifier used
+		// with the dot notation is the name of the respective embedded field or property.
+		Session s;
+		s = openSession();
+		s.getTransaction().begin();
+		Employee e = new Employee();
+		JobInfo job = new JobInfo();
+		job.setJobDescription( ""Sushi Chef"" );
+		ProgramManager pm = new ProgramManager();
+		Collection<Employee> employees = new ArrayList<Employee>();
+		employees.add(e);
+		pm.setManages( employees );
+		job.setPm(pm);
+		e.setJobInfo( job );
+		s.persist( e );
+		s.getTransaction().commit();
+		s.close();
+
+		s = openSession();
+		s.getTransaction().begin();
+		e = (Employee) s.get( e.getClass(), e.getId() );
+		assertEquals( ""same job in both directions"", 
+			e.getJobInfo().getJobDescription(),
+			e.getJobInfo().getPm().getManages().iterator().next().getJobInfo().getJobDescription()  );
+		s.getTransaction().commit();
+		s.close();
+	}",results/code_renders_merged/images\sample_354.png,3.7777777777777777,,"ERROR: Error code: 429 - {'error': {'message': 'Rate limit reached for gpt-4o-mini in organization org-jaOIPwIrhEUxsOLqlq6vpjph on tokens per min (TPM): Limit 200000, Used 199853, Requested 1504. Please try again in 407ms. Visit https://platform.openai.com/account/rate-limits to learn more.', 'type': 'tokens', 'param': None, 'code': 'rate_limit_exceeded'}}"
+sample_56,"				selenium.clickAt(""link=Control Panel"",
+					RuntimeVariables.replace(""Control Panel""));
+				selenium.waitForPageToLoad(""30000"");
+				loadRequiredJavaScriptModules();
+				selenium.clickAt(""link=Sites"", RuntimeVariables.replace(""Sites""));
+				selenium.waitForPageToLoad(""30000"");
+				loadRequiredJavaScriptModules();
+				selenium.type(""//input[@id='_134_name']"",
+					RuntimeVariables.replace(""Community""));
+				selenium.clickAt(""//input[@value='Search']"",
+					RuntimeVariables.replace(""Search""));
+				selenium.waitForPageToLoad(""30000"");
+				loadRequiredJavaScriptModules();
+
+				boolean community1Present = selenium.isElementPresent(
+						""//span[@title='Actions']/ul/li/strong/a/span"");
+
+				if (!community1Present) {
+					label = 2;
+
+					continue;
+				}
+
+				selenium.clickAt(""//span[@title='Actions']/ul/li/strong/a/span"",
+					RuntimeVariables.replace(""Actions""));
+
+				for (int second = 0;; second++) {
+					if (second >= 90) {
+						fail(""timeout"");
+					}
+",results/code_renders_merged/images\sample_56.png,2.676348547717842,3.2,3.20
+sample_297,"@Test
+	@TestForIssue( jiraKey = ""HHH-2045"" )
+	@RequiresDialect( H2Dialect.class )
+	public void testEmptyInList() {
+		Session session = openSession();
+		session.beginTransaction();
+		Human human = new Human();
+		human.setName( new Name( ""Lukasz"", null, ""Antoniak"" ) );
+		human.setNickName( ""NONE"" );
+		session.save( human );
+		session.getTransaction().commit();
+		session.close();
+
+		session = openSession();
+		session.beginTransaction();
+		List results = session.createQuery( ""from Human h where h.nickName in ()"" ).list();
+		assertEquals( 0, results.size() );
+		session.getTransaction().commit();
+		session.close();
+
+		session = openSession();
+		session.beginTransaction();
+		session.delete( human );
+		session.getTransaction().commit();
+		session.close();
+	}",results/code_renders_merged/images\sample_297.png,4.444444444444445,3.2,3.20
+sample_271,"/**
+     * Saves the given actions in the configuration file
+     * 
+     * @param newActions
+     *            the actions array
+     */
+    public static void saveShortcuts(Action[] newActions) {
+        for (int i = 0; i < newActions.length; i++) {
+            Action oldAction = (Action) shortcutHash
+                    .get(newActions[i].getKey());
+            if (newActions[i].getCurrentShortcut() == null
+                    && newActions[i].getDefaultShortcut() != null) {
+                // if a default action was voided then we have to save it
+                Configuration.setString(Configuration.makeKey(oldAction
+                        .getKey()), """");
+            } else if (newActions[i].getCurrentShortcut() != null
+                    && !newActions[i].getCurrentShortcut().equals(
+                            newActions[i].getDefaultShortcut())) {
+                // if a not-default current shortcut was added, then we have to
+                // save it
+                Configuration.setString(Configuration.makeKey(oldAction
+                        .getKey()), KeyEventUtils.formatKeyStroke(newActions[i]
+                        .getCurrentShortcut()));
+            } else {
+                // if the actual is not going to be saved, then try to remove it
+                // (as it could have been cancelled)
+                Configuration.removeKey(Configuration.makeKey(oldAction
+                        .getKey()));
+            }
+        }
+    }",results/code_renders_merged/images\sample_271.png,3.4444444444444446,,"ERROR: Error code: 429 - {'error': {'message': 'Rate limit reached for gpt-4o-mini in organization org-jaOIPwIrhEUxsOLqlq6vpjph on tokens per min (TPM): Limit 200000, Used 200000, Requested 1476. Please try again in 442ms. Visit https://platform.openai.com/account/rate-limits to learn more.', 'type': 'tokens', 'param': None, 'code': 'rate_limit_exceeded'}}"
+sample_79,"					PropsKeys.XUGGLER_ENABLED, PropsValues.XUGGLER_ENABLED) ||
+				_hasAudio(fileVersion)) {
+
+				return;
+			}
+
+			if (_isGeneratePreview(fileVersion)) {
+				File file = null;
+
+				if (fileVersion instanceof LiferayFileVersion) {
+					try {
+						LiferayFileVersion liferayFileVersion =
+							(LiferayFileVersion)fileVersion;
+
+						file = liferayFileVersion.getFile(false);
+					}
+					catch (UnsupportedOperationException uoe) {
+					}
+				}
+
+				if (file == null) {
+					InputStream inputStream = fileVersion.getContentStream(
+						false);
+
+					FileUtil.write(audioTempFile, inputStream);
+
+					file = audioTempFile;
+				}
+
+				try {
+					_generateAudioXuggler(fileVersion, file, previewTempFile);
+				}
+				catch (Exception e) {
+					_log.error(e, e);
+				}
+			}
+		}
+		catch (NoSuchFileEntryException nsfee) {
+		}
+		finally {
+			_fileVersionIds.remove(fileVersion.getFileVersionId());
+
+			FileUtil.delete(audioTempFile);
+			FileUtil.delete(previewTempFile);
+		}
+	}
+
+	private void _generateAudioXuggler(
+			FileVersion fileVersion, File srcFile, File destFile)
+		throws Exception {
+",results/code_renders_merged/images\sample_79.png,2.818713450292398,3.2,3.20
+sample_410,"protected void resetRegionUsageState(CacheAccessListener localListener, CacheAccessListener remoteListener) {
+		String stdName = StandardQueryCache.class.getName();
+		String acctName = Account.class.getName();
+
+		localListener.getSawRegionModification( stdName );
+		localListener.getSawRegionModification( acctName );
+
+		localListener.getSawRegionAccess( stdName );
+		localListener.getSawRegionAccess( acctName );
+
+		remoteListener.getSawRegionModification( stdName );
+		remoteListener.getSawRegionModification( acctName );
+
+		remoteListener.getSawRegionAccess( stdName );
+		remoteListener.getSawRegionAccess( acctName );
+
+		log.info( ""Region usage state cleared"" );
+	}",results/code_renders_merged/images\sample_410.png,3.7777777777777777,3.5,3.50
+sample_116,"
+				boolean advancedVisible = selenium.isVisible(
+						""link=Advanced \u00bb"");
+
+				if (!advancedVisible) {
+					label = 3;
+
+					continue;
+				}
+
+				selenium.clickAt(""link=Advanced \u00bb"",
+					RuntimeVariables.replace(""Advanced""));
+
+			case 3:
+
+				for (int second = 0;; second++) {
+					if (second >= 90) {
+						fail(""timeout"");
+					}
+
+					try {
+						if (selenium.isVisible(""//select[@id='_125_status']"")) {
+							break;
+						}
+					}
+					catch (Exception e) {
+					}
+
+					Thread.sleep(1000);
+				}
+",results/code_renders_merged/images\sample_116.png,3.1020408163265305,,"ERROR: Error code: 429 - {'error': {'message': 'Rate limit reached for gpt-4o-mini in organization org-jaOIPwIrhEUxsOLqlq6vpjph on tokens per min (TPM): Limit 200000, Used 200000, Requested 1237. Please try again in 371ms. Visit https://platform.openai.com/account/rate-limits to learn more.', 'type': 'tokens', 'param': None, 'code': 'rate_limit_exceeded'}}"
+sample_208,"	@Override
+	public String getMessage() {
+		StringBuilder builder= new StringBuilder();
+		if (fMessage != null)
+			builder.append(fMessage);
+		builder.append(""arrays first differed at element "");
+",results/code_renders_merged/images\sample_208.png,3.231404958677686,3.0,3.00
+sample_194,"
+        classNames = classNameSet.iterator();
+
+        while (classNames.hasNext()) {
+            className = (String) classNames.next();
+            methods   = iterateRoutineMethods(className, andAliases);
+",results/code_renders_merged/images\sample_194.png,3.809917355371901,3.2,3.20
+sample_338,"/**
+     * The constructor.
+     */
+    public TabChecklist() {
+	super(""tab.checklist"");
+
+	tableModel = new TableModelChecklist(this);
+	table.setModel(tableModel);
+
+	Font labelFont = LookAndFeelMgr.getInstance().getStandardFont();
+	table.setFont(labelFont);
+
+	table.setIntercellSpacing(new Dimension(0, 1));
+	table.setShowVerticalLines(false);
+	table.getSelectionModel().addListSelectionListener(this);
+	table.setAutoResizeMode(JTable.AUTO_RESIZE_LAST_COLUMN);
+
+	TableColumn checkCol = table.getColumnModel().getColumn(0);
+	TableColumn descCol = table.getColumnModel().getColumn(1);
+	checkCol.setMinWidth(20);
+	checkCol.setMaxWidth(30);
+	checkCol.setWidth(30);
+	descCol.setPreferredWidth(900);
+	table.setAutoResizeMode(JTable.AUTO_RESIZE_LAST_COLUMN);
+	table.sizeColumnsToFit(-1);
+
+	JScrollPane sp = new JScrollPane(table);
+
+	setLayout(new BorderLayout());
+	add(new JLabel(Translator.localize(""tab.checklist.warning"")),
+	    BorderLayout.NORTH);
+	add(sp, BorderLayout.CENTER);
+	
+	addComponentListener(this);
+    }",results/code_renders_merged/images\sample_338.png,3.888888888888889,3.4,3.40
+sample_184,"
+            while (classNames.hasNext()) {
+                clsName         = (String) classNames.next();
+                clsCat          = ns.getCatalogName(clsName);
+                clsSchem        = ns.getSchemaName(clsName);
+",results/code_renders_merged/images\sample_184.png,3.5950413223140494,3.0,3.00
+sample_218,"			Description description= Description.createSuiteDescription(name);
+			int n= ts.testCount();
+			for (int i= 0; i < n; i++)
+				description.addChild(makeDescription(ts.testAt(i)));
+",results/code_renders_merged/images\sample_218.png,3.008264462809917,,"ERROR: Error code: 429 - {'error': {'message': 'Rate limit reached for gpt-4o-mini in organization org-jaOIPwIrhEUxsOLqlq6vpjph on tokens per min (TPM): Limit 200000, Used 200000, Requested 1154. Please try again in 346ms. Visit https://platform.openai.com/account/rate-limits to learn more.', 'type': 'tokens', 'param': None, 'code': 'rate_limit_exceeded'}}"
+sample_39,"		}
+		catch (Exception e) {
+			_log.error(e, e);
+
+			throw new RemoteException(e.getMessage());
+		}
+	}
+
+	public static void testCounterIncrement_Rollback()
+		throws RemoteException {
+		try {
+			PortalServiceUtil.testCounterIncrement_Rollback();
+		}
+		catch (Exception e) {
+			_log.error(e, e);
+
+			throw new RemoteException(e.getMessage());
+		}
+	}
+
+	public static void testDeleteClassName() throws RemoteException {
+		try {
+			PortalServiceUtil.testDeleteClassName();
+		}
+		catch (Exception e) {
+			_log.error(e, e);
+
+			throw new RemoteException(e.getMessage());
+		}
+	}
+",results/code_renders_merged/images\sample_39.png,3.207792207792208,3.0,3.00
+sample_168,"	/**
+	 * Constructs a comparison failure.
+	 * @param message the identifying message or null
+	 * @param expected the expected string value
+	 * @param actual the actual string value
+	 */
+	public ComparisonFailure (String message, String expected, String actual) {
+		super (message);
+		fExpected= expected;
+		fActual= actual;
+",results/code_renders_merged/images\sample_168.png,3.933884297520661,4.0,4.00
+sample_262,"/**
+     * Tests the equality of this object against an arbitrary Object.
+     * <P>
+     * This method will return true ONLY if the object is a Second object
+     * representing the same second as this instance.
+     *
+     * @param obj  the object to compare (<code>null</code> permitted).
+     *
+     * @return <code>true</code> if second and minute of this and the object
+     *         are the same.
+     */
+    @Override
+    public boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if (!(obj instanceof Second)) {
+            return false;
+        }
+        Second that = (Second) obj;
+        if (this.second != that.second) {
+            return false;
+        }
+        if (this.minute != that.minute) {
+            return false;
+        }
+        if (this.hour != that.hour) {
+            return false;
+        }
+        if (!this.day.equals(that.day)) {
+            return false;
+        }
+        return true;
+    }",results/code_renders_merged/images\sample_262.png,4.666666666666667,4.0,4.00
+sample_75,"/**
+ * @author Brian Wing Shun Chan
+ */
+public class DBUpgradeTags528TestSuite extends BaseTestSuite {
+
+	public static Test suite() {
+		TestSuite testSuite = new TestSuite();
+
+		testSuite.addTest(LoginTests.suite());
+		testSuite.addTest(TagsTestPlan.suite());
+",results/code_renders_merged/images\sample_75.png,3.82122905027933,4.0,4.00
+sample_76,"		find.append(""\\s*</array>.*"");
+		value.append(""\n\t\t\t"");
+		
+		String match = ""(?s)(<key>"" + key + ""</key>\\s*<array>)(.*?)(</array>)"";
+		
+		setValue(find.toString(),match,value.toString());
+	}
+	
+	private boolean 
+	isValuePresent(
+		String match )
+	
+		throws IOException
+	{
+		String fileContent = getFileContent();
+		
+		//System.out.println(""Searching for:\n"" + match);
+		return fileContent.matches(match);
+	}
+	
+
+	/**
+	 * 
+	 * @param find the regex expression to find if the value is already present
+	 * @param match the regex expression that will match for the replace, it needs to capture 3 groups, the 2nd one being replaced by value
+	 * @param value the value that replaces the 2nd match group
+	 */
+	private void 
+	setValue(
+		String find,
+		String match,
+		String value)
+	
+		throws IOException
+	{
+		String fileContent = getFileContent();
+		
+		if( !isValuePresent(find)) {
+			//System.out.println(""Changing "" +plistFile);
+			fileContent = fileContent.replaceFirst(match, ""$1""+value + ""$3"");
+			setFileContent(fileContent);
+			touchFile();
+		}
+	}
+	
+	private String 
+	getFileContent()
+		throws IOException
+	{
+		FileReader fr = null;
+",results/code_renders_merged/images\sample_76.png,3.3154761904761907,3.2,3.20
+sample_416,"public AbstractRowReader(ReaderCollector readerCollector) {
+		this.entityReferenceInitializers = readerCollector.getEntityReferenceInitializers() != null
+				? new ArrayList<EntityReferenceInitializer>( readerCollector.getEntityReferenceInitializers() )
+				: Collections.<EntityReferenceInitializer>emptyList();
+		this.arrayReferenceInitializers = readerCollector.getArrayReferenceInitializers() != null
+				? new ArrayList<CollectionReferenceInitializer>( readerCollector.getArrayReferenceInitializers() )
+				: Collections.<CollectionReferenceInitializer>emptyList();
+		this.collectionReferenceInitializers = readerCollector.getNonArrayCollectionReferenceInitializers() != null
+				? new ArrayList<CollectionReferenceInitializer>( readerCollector.getNonArrayCollectionReferenceInitializers() )
+				: Collections.<CollectionReferenceInitializer>emptyList();
+	}",results/code_renders_merged/images\sample_416.png,2.555555555555556,3.0,3.00
+sample_33,"/**
+ * Copyright (c) 2000-2012 Liferay, Inc. All rights reserved.
+ *
+ * This library is free software; you can redistribute it and/or modify it under
+ * the terms of the GNU Lesser General Public License as published by the Free
+ * Software Foundation; either version 2.1 of the License, or (at your option)
+ * any later version.
+ *
+ * This library is distributed in the hope that it will be useful, but WITHOUT
+ * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
+ * FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more
+ * details.
+ */
+
+package com.liferay.portal.workflow.kaleo.runtime.util;
+
+import com.liferay.portal.kernel.json.JSONFactoryUtil;
+import com.liferay.portal.kernel.json.JSONObject;
+import com.liferay.portal.service.ServiceContext;
+import com.liferay.portal.workflow.kaleo.model.KaleoInstanceToken;
+import com.liferay.portal.workflow.kaleo.model.KaleoTaskInstanceToken;
+import com.liferay.portal.workflow.kaleo.runtime.ExecutionContext;
+import com.liferay.portal.workflow.kaleo.service.KaleoInstanceTokenLocalServiceUtil;
+import com.liferay.portal.workflow.kaleo.service.KaleoTaskInstanceTokenLocalServiceUtil;
+import com.liferay.portal.workflow.kaleo.util.WorkflowContextUtil;
+
+import java.io.Serializable;
+
+import java.util.Map;
+",results/code_renders_merged/images\sample_33.png,3.879377431906615,,"ERROR: Error code: 429 - {'error': {'message': 'Rate limit reached for gpt-4o-mini in organization org-jaOIPwIrhEUxsOLqlq6vpjph on tokens per min (TPM): Limit 200000, Used 200000, Requested 1433. Please try again in 429ms. Visit https://platform.openai.com/account/rate-limits to learn more.', 'type': 'tokens', 'param': None, 'code': 'rate_limit_exceeded'}}"
+sample_113,"	public java.util.List<com.liferay.portlet.polls.model.PollsVote> getQuestionVotes(
+		long questionId, int start, int end)
+		throws com.liferay.portal.kernel.exception.SystemException {
+		return _pollsVoteLocalService.getQuestionVotes(questionId, start, end);
+	}
+
+	public int getQuestionVotesCount(long questionId)
+		throws com.liferay.portal.kernel.exception.SystemException {
+		return _pollsVoteLocalService.getQuestionVotesCount(questionId);
+	}
+",results/code_renders_merged/images\sample_113.png,3.1372549019607843,3.5,3.50
+sample_376,"protected Object[] getUmlActions() {
+        Object[] actions = {
+            getActionPackage(),
+            getActionClass(),
+            null,
+            getAssociationActions(),
+            getAggregationActions(),
+            getCompositionActions(),
+            getActionAssociationEnd(),
+            getActionGeneralization(),
+            null,
+            getActionInterface(),
+            getActionRealization(),
+            null,
+            getDependencyActions(),
+            null,
+            getActionAttribute(),
+            getActionOperation(),
+            getActionAssociationClass(),
+            null,
+            getDataTypeActions(),
+        };
+
+        return actions;
+    }",results/code_renders_merged/images\sample_376.png,3.2222222222222223,3.2,3.20
+sample_148,"	public void filter(Filter filter) throws NoTestsRemainException {
+		for (Iterator<Runner> iter= fRunners.iterator(); iter.hasNext();) {
+			Runner runner= iter.next();
+			if (filter.shouldRun(runner.getDescription()))
+				filter.apply(runner);
+			else
+				iter.remove();
+",results/code_renders_merged/images\sample_148.png,2.8677685950413223,4.0,4.00
+sample_294,"public boolean equalsFoo(Foo other) {
+		if ( _bytes!=other._bytes ) {
+			if ( _bytes==null || other._bytes==null ) return false;
+			if ( _bytes.length!=other._bytes.length ) return false;
+			for ( int i=0; i< _bytes.length; i++) {
+				if ( _bytes[i] != other._bytes[i] ) return false;
+			}
+		}
+
+		return ( this._bool == other._bool )
+		&& ( ( this._boolean == other._boolean ) || ( this._boolean.equals(other._boolean) ) )
+		&& ( ( this._byte == other._byte ) || ( this._byte.equals(other._byte) ) )
+		//&& ( ( this._date == other._date ) || ( this._date.getDate() == other._date.getDate() && this._date.getMonth() == other._date.getMonth() && this._date.getYear() == other._date.getYear() ) )
+		&& ( ( this._double == other._double ) || ( this._double.equals(other._double) ) )
+		&& ( ( this._float == other._float ) || ( this._float.equals(other._float) ) )
+		&& ( this._int == other._int )
+		&& ( ( this._integer == other._integer ) || ( this._integer.equals(other._integer) ) )
+		&& ( ( this._long == other._long ) || ( this._long.equals(other._long) ) )
+		&& ( this._null == other._null )
+		&& ( ( this._short == other._short ) || ( this._short.equals(other._short) ) )
+		&& ( ( this._string == other._string) || ( this._string.equals(other._string) ) )
+		//&& ( ( this._timestamp==other._timestamp) || ( this._timestamp.getDate() == other._timestamp.getDate() && this._timestamp.getYear() == other._timestamp.getYear() && this._timestamp.getMonth() == other._timestamp.getMonth() ) )
+		&& ( this._zero == other._zero )
+		&& ( ( this._foo == other._foo ) || ( this._foo.getKey().equals( other._foo.getKey() ) ) )
+		&& ( ( this.blob == other.blob ) || ( this.blob.equals(other.blob) ) )
+		&& ( this.yesno == other.yesno )
+		&& ( ( this.binary == other.binary ) || java.util.Arrays.equals(this.binary, other.binary) )
+		&& ( this.key.equals(other.key) )
+		&& ( this.theLocale.equals(other.theLocale) )
+		&& ( ( this.custom == other.custom ) || ( this.custom[0].equals(other.custom[0]) && this.custom[1].equals(other.custom[1]) ) );
+
+	}",results/code_renders_merged/images\sample_294.png,1.8888888888888888,3.2,3.20
+sample_368,"public static Iterable<AttributeDefinition> getCompositeCollectionIndexSubAttributes(CompositeCollectionElementDefinition compositionElementDefinition){
+		final QueryableCollection collectionPersister =
+				(QueryableCollection) compositionElementDefinition.getCollectionDefinition().getCollectionPersister();
+		return getSingularSubAttributes(
+				compositionElementDefinition.getSource(),
+				(OuterJoinLoadable) collectionPersister.getOwnerEntityPersister(),
+				(CompositeType) collectionPersister.getIndexType(),
+				collectionPersister.getTableName(),
+				collectionPersister.getIndexColumnNames()
+		);
+	}",results/code_renders_merged/images\sample_368.png,3.0,,"ERROR: Error code: 429 - {'error': {'message': 'Rate limit reached for gpt-4o-mini in organization org-jaOIPwIrhEUxsOLqlq6vpjph on tokens per min (TPM): Limit 200000, Used 200000, Requested 1261. Please try again in 378ms. Visit https://platform.openai.com/account/rate-limits to learn more.', 'type': 'tokens', 'param': None, 'code': 'rate_limit_exceeded'}}"
+sample_15,"		return (Address)message.get(_ADDRESS);
+	}
+
+	public static ClusterLink getClusterLink() {
+		if ((_clusterLink == null) || !_clusterLink.isEnabled()) {
+			if (_log.isWarnEnabled()) {
+				_log.warn(""ClusterLinkUtil has not been initialized"");
+			}
+
+			return null;
+		}
+
+		return _clusterLink;
+	}
+
+	public static List<Address> getLocalTransportAddresses() {
+		if ((_clusterLink == null) || !_clusterLink.isEnabled()) {
+			if (_log.isWarnEnabled()) {
+				_log.warn(""ClusterLinkUtil has not been initialized"");
+			}
+
+			return Collections.emptyList();
+		}
+
+		return _clusterLink.getLocalTransportAddresses();
+	}
+
+	public static List<Address> getTransportAddresses(Priority priority) {
+		if ((_clusterLink == null) || !_clusterLink.isEnabled()) {
+			if (_log.isWarnEnabled()) {
+				_log.warn(""ClusterLinkUtil has not been initialized"");
+			}
+
+			return Collections.emptyList();
+		}
+
+		return _clusterLink.getTransportAddresses(priority);
+	}
+
+	public static boolean isForwardMessage(Message message) {
+		return message.getBoolean(CLUSTER_FORWARD_MESSAGE);
+	}
+
+	public static void sendMulticastMessage(
+		Message message, Priority priority) {
+
+		if ((_clusterLink == null) || !_clusterLink.isEnabled()) {
+			if (_log.isWarnEnabled()) {
+				_log.warn(""ClusterLinkUtil has not been initialized"");
+			}
+",results/code_renders_merged/images\sample_15.png,3.129032258064516,3.2,3.20
+sample_78,"import org.eclipse.sapphire.modeling.annotations.Type;
+import org.eclipse.sapphire.modeling.annotations.ValidFileSystemResourceType;
+import org.eclipse.sapphire.modeling.xml.annotations.XmlBinding;
+
+/**
+ * @author Gregory Amerson
+ */
+@GenerateImpl
+public interface IPortalPropertiesFile extends IModelElement
+{
+",results/code_renders_merged/images\sample_78.png,3.560693641618497,,"ERROR: Error code: 429 - {'error': {'message': 'Rate limit reached for gpt-4o-mini in organization org-jaOIPwIrhEUxsOLqlq6vpjph on tokens per min (TPM): Limit 200000, Used 199736, Requested 1186. Please try again in 276ms. Visit https://platform.openai.com/account/rate-limits to learn more.', 'type': 'tokens', 'param': None, 'code': 'rate_limit_exceeded'}}"
+sample_317,"@Test
+	public void testJoinWithFetchJoinListCriteria() throws Exception {
+		CriteriaExecutor criteriaExecutor = new CriteriaExecutor() {
+			protected Criteria getCriteria(Session s) {
+				return s.createCriteria( Student.class, ""s"" )
+						.createAlias( ""s.preferredCourse"", ""pc"", Criteria.LEFT_JOIN  )
+						.setFetchMode( ""enrolments"", FetchMode.JOIN )
+						.addOrder( Order.asc( ""s.studentNumber"") );
+			}
+		};
+		ResultChecker checker = new ResultChecker() {
+			public void check(Object results) {
+				List resultList = ( List ) results;
+				assertEquals( 2, resultList.size() );
+				assertEquals( yogiExpected, resultList.get( 0 ) );
+				// The following fails for criteria due to HHH-3524
+				//assertEquals( yogiExpected.getPreferredCourse(), ( ( Student ) resultList.get( 0 ) ).getPreferredCourse() );
+				assertEquals( yogiExpected.getPreferredCourse().getCourseCode(),
+						( ( Student ) resultList.get( 0 ) ).getPreferredCourse().getCourseCode() );
+				assertEquals( shermanExpected, resultList.get( 1 ) );
+				assertNull( ( ( Student ) resultList.get( 1 ) ).getPreferredCourse() );
+				if ( areDynamicNonLazyAssociationsChecked() ) {
+					assertTrue( Hibernate.isInitialized( ( ( Student ) resultList.get( 0 ) ).getEnrolments() ) );
+					assertEquals( yogiExpected.getEnrolments(), ( ( Student ) resultList.get( 0 ) ).getEnrolments() );
+					assertTrue( Hibernate.isInitialized( ( ( Student ) resultList.get( 1 ) ).getEnrolments() ) );
+					assertEquals( shermanExpected.getEnrolments(), ( ( ( Student ) resultList.get( 1 ) ).getEnrolments() ) );
+				}
+			}
+		};
+		runTest( null, criteriaExecutor, checker, false );
+	}",results/code_renders_merged/images\sample_317.png,2.7777777777777777,3.2,3.20
+sample_0,"		long logoId = 0;
+
+		Group group = null;
+
+		try {
+			group = getGroup();
+
+			if (!group.isStagingGroup()) {
+				return logoId;
+			}
+		}
+		catch (Exception e) {
+			return logoId;
+		}
+
+		Group liveGroup = group.getLiveGroup();
+
+		LayoutSet liveLayoutSet = null;
+
+		if (isPrivateLayout()) {
+			liveLayoutSet = liveGroup.getPrivateLayoutSet();
+		}
+		else {
+			liveLayoutSet = liveGroup.getPublicLayoutSet();
+		}
+
+		return liveLayoutSet.getLogoId();
+	}
+
+	@Override
+	public String getSettings() {
+		if (_settingsProperties == null) {
+			return super.getSettings();
+		}
+		else {
+			return _settingsProperties.toString();
+		}
+	}
+
+	public UnicodeProperties getSettingsProperties() {
+		if (_settingsProperties == null) {
+			_settingsProperties = new UnicodeProperties(true);
+
+			try {
+				_settingsProperties.load(super.getSettings());
+			}
+			catch (IOException ioe) {
+				_log.error(ioe, ioe);
+			}
+		}
+",results/code_renders_merged/images\sample_0.png,3.541832669322709,3.6,3.60
+sample_19,"	public void testCreate() throws Exception {
+		long pk = nextLong();
+
+		SCProductVersion scProductVersion = _persistence.create(pk);
+
+		assertNotNull(scProductVersion);
+
+		assertEquals(scProductVersion.getPrimaryKey(), pk);
+	}
+
+	public void testRemove() throws Exception {
+		SCProductVersion newSCProductVersion = addSCProductVersion();
+
+		_persistence.remove(newSCProductVersion);
+
+		SCProductVersion existingSCProductVersion = _persistence.fetchByPrimaryKey(newSCProductVersion.getPrimaryKey());
+
+		assertNull(existingSCProductVersion);
+	}
+
+	public void testUpdateNew() throws Exception {
+		addSCProductVersion();
+	}
+
+	public void testUpdateExisting() throws Exception {
+		long pk = nextLong();
+
+		SCProductVersion newSCProductVersion = _persistence.create(pk);
+
+		newSCProductVersion.setCompanyId(nextLong());
+
+		newSCProductVersion.setUserId(nextLong());
+
+		newSCProductVersion.setUserName(randomString());
+
+		newSCProductVersion.setCreateDate(nextDate());
+
+		newSCProductVersion.setModifiedDate(nextDate());
+
+		newSCProductVersion.setProductEntryId(nextLong());
+
+		newSCProductVersion.setVersion(randomString());
+
+		newSCProductVersion.setChangeLog(randomString());
+
+		newSCProductVersion.setDownloadPageURL(randomString());
+
+		newSCProductVersion.setDirectDownloadURL(randomString());
+
+		newSCProductVersion.setRepoStoreArtifact(randomBoolean());
+",results/code_renders_merged/images\sample_19.png,3.2231404958677685,,"ERROR: Error code: 429 - {'error': {'message': 'Rate limit reached for gpt-4o-mini in organization org-jaOIPwIrhEUxsOLqlq6vpjph on tokens per min (TPM): Limit 200000, Used 200000, Requested 1446. Please try again in 433ms. Visit https://platform.openai.com/account/rate-limits to learn more.', 'type': 'tokens', 'param': None, 'code': 'rate_limit_exceeded'}}"
+sample_390,"private Element createMiddleEntityXml(String auditMiddleTableName, String auditMiddleEntityName, String where) {
+		final String schema = mainGenerator.getSchema(
+				propertyAuditingData.getJoinTable().schema(),
+				propertyValue.getCollectionTable()
+		);
+		final String catalog = mainGenerator.getCatalog(
+				propertyAuditingData.getJoinTable().catalog(),
+				propertyValue.getCollectionTable()
+		);
+
+		final Element middleEntityXml = MetadataTools.createEntity(
+				xmlMappingData.newAdditionalMapping(),
+				new AuditTableData( auditMiddleEntityName, auditMiddleTableName, schema, catalog ), null, null
+		);
+		final Element middleEntityXmlId = middleEntityXml.addElement( ""composite-id"" );
+
+		// If there is a where clause on the relation, adding it to the middle entity.
+		if ( where != null ) {
+			middleEntityXml.addAttribute( ""where"", where );
+		}
+
+		middleEntityXmlId.addAttribute( ""name"", mainGenerator.getVerEntCfg().getOriginalIdPropName() );
+
+		// Adding the revision number as a foreign key to the revision info entity to the composite id of the
+		// middle table.
+		mainGenerator.addRevisionInfoRelation( middleEntityXmlId );
+
+		// Adding the revision type property to the entity xml.
+		mainGenerator.addRevisionType(
+				isEmbeddableElementType() ? middleEntityXmlId : middleEntityXml,
+				middleEntityXml
+		);
+
+		// All other properties should also be part of the primary key of the middle entity.
+		return middleEntityXmlId;
+	}",results/code_renders_merged/images\sample_390.png,3.111111111111111,3.2,3.20
+sample_278,"public static void main(String[] args) {
+		CustomVersionOneStrategy strategy = new CustomVersionOneStrategy();
+
+		for ( int i = 0; i < 1000; i++ ) {
+			System.out.println( ""Generation # "" + i + "" ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"" );
+			byte[] loBits = new byte[8];
+
+			long sysTime = System.currentTimeMillis();
+			short hiTime = (short) ( System.currentTimeMillis() >>> 32 );
+			int loTime = (int) sysTime;
+			System.arraycopy( BytesHelper.fromShort( hiTime ), 0, loBits, 0, 2 );
+			System.arraycopy( BytesHelper.fromInt( loTime ), 0, loBits, 2, 4 );
+			System.arraycopy( Helper.getCountBytes(), 0, loBits, 6, 2 );
+
+			System.out.println( ""    before bit setting ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"" );
+			System.out.println( ""       loBits[0] : "" + BytesHelper.toBinaryString( loBits[0] ) );
+			System.out.println( ""             lsb : "" + BytesHelper.toBinaryString( BytesHelper.asLong( loBits ) ) );
+			System.out.println( ""    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"" );
+
+			loBits[0] &= 0x3f;
+			loBits[0] |= ((byte)2 << (byte)6);
+
+			System.out.println( ""    after bit setting ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"" );
+			System.out.println( ""       loBits[0] : "" + BytesHelper.toBinaryString( loBits[0] ) );
+			long leastSignificantBits = BytesHelper.asLong( loBits );
+			System.out.println( ""             lsb : "" + BytesHelper.toBinaryString( leastSignificantBits ) );
+			System.out.println( ""    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"" );
+
+
+			UUID uuid = new UUID( strategy.mostSignificantBits, leastSignificantBits );
+			System.out.println( ""  uuid : "" + uuid.toString() );
+			System.out.println( ""  variant : "" + uuid.variant() );
+			System.out.println( ""  version : "" + uuid.version() );
+			if ( uuid.variant() != 2 ) {
+				throw new RuntimeException( ""bad variant"" );
+			}
+			System.out.println( ""~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"" );
+		}
+	}",results/code_renders_merged/images\sample_278.png,3.555555555555556,3.2,3.20
+sample_280,"public boolean equals(Object o) {
+        if (this == o) return true;
+        if (!(o instanceof Person)) return false;
+
+        Person person = (Person) o;
+
+        if (id != person.id) return false;
+        if (name != null ? !name.equals(person.name) : person.name != null) return false;
+        if (surname != null ? !surname.equals(person.surname) : person.surname != null) return false;
+
+        return true;
+    }",results/code_renders_merged/images\sample_280.png,3.888888888888889,,"ERROR: Error code: 429 - {'error': {'message': 'Rate limit reached for gpt-4o-mini in organization org-jaOIPwIrhEUxsOLqlq6vpjph on tokens per min (TPM): Limit 200000, Used 200000, Requested 1213. Please try again in 363ms. Visit https://platform.openai.com/account/rate-limits to learn more.', 'type': 'tokens', 'param': None, 'code': 'rate_limit_exceeded'}}"
+sample_277,"/**
+	 * Test default optimizer selection for sequence backed generators
+	 * based on the configured increment size; both in the case of the
+	 * dialect supporting pooled sequences (pooled) and not (hilo)
+	 */
+	@Test
+	public void testDefaultOptimizerBasedOnIncrementBackedBySequence() {
+		Properties props = buildGeneratorPropertiesBase();
+		props.setProperty( SequenceStyleGenerator.INCREMENT_PARAM, ""10"" );
+
+		// for dialects which do not support pooled sequences, we default to pooled+table
+		Dialect dialect = new SequenceDialect();
+		SequenceStyleGenerator generator = new SequenceStyleGenerator();
+		generator.configure( StandardBasicTypes.LONG, props, dialect );
+		assertClassAssignability( TableStructure.class, generator.getDatabaseStructure().getClass() );
+		assertClassAssignability( PooledOptimizer.class, generator.getOptimizer().getClass() );
+		assertEquals( SequenceStyleGenerator.DEF_SEQUENCE_NAME, generator.getDatabaseStructure().getName() );
+
+		// for dialects which do support pooled sequences, we default to pooled+sequence
+		dialect = new PooledSequenceDialect();
+		generator = new SequenceStyleGenerator();
+		generator.configure( StandardBasicTypes.LONG, props, dialect );
+		assertClassAssignability( SequenceStructure.class, generator.getDatabaseStructure().getClass() );
+		assertClassAssignability( PooledOptimizer.class, generator.getOptimizer().getClass() );
+		assertEquals( SequenceStyleGenerator.DEF_SEQUENCE_NAME, generator.getDatabaseStructure().getName() );
+	}",results/code_renders_merged/images\sample_277.png,3.555555555555556,3.2,3.20
+sample_77,"   			return true;
+   		}
+   	}
+      return false;
+   }
+
+	@Test
+   public void testGetValueAt()
+   {
+   	for (int rowIdx = 0; rowIdx < classUnderTest.getRowCount(); rowIdx++) {
+   		for (int colIdx = 0; colIdx < classUnderTest.getColumnCount(); colIdx++) {
+   			assertNotNull(classUnderTest.getValueAt(rowIdx, colIdx));
+   		}
+   	}
+   }
+
+	@Test
+   public void testGetValueAt_InvalidColumn()
+   {
+		try {
+			classUnderTest.getValueAt(0, classUnderTest.getColumnCount());
+			fail(""Expected an exception for call to getValue with a column that is one higher that the "" +
+					""highest column index allowed by this table model"");
+		} catch (IndexOutOfBoundsException e) {
+			// This is acceptable
+		} catch (IllegalArgumentException e) {
+			// This is acceptable
+		}
+		
+   }
+",results/code_renders_merged/images\sample_77.png,3.269461077844311,3.2,3.20
+sample_82,"		calendarImpl.setCalendarId(getCalendarId());
+		calendarImpl.setGroupId(getGroupId());
+		calendarImpl.setCompanyId(getCompanyId());
+		calendarImpl.setUserId(getUserId());
+		calendarImpl.setUserName(getUserName());
+		calendarImpl.setCreateDate(getCreateDate());
+		calendarImpl.setModifiedDate(getModifiedDate());
+		calendarImpl.setResourceBlockId(getResourceBlockId());
+		calendarImpl.setCalendarResourceId(getCalendarResourceId());
+		calendarImpl.setName(getName());
+		calendarImpl.setDescription(getDescription());
+		calendarImpl.setColor(getColor());
+		calendarImpl.setDefaultCalendar(getDefaultCalendar());
+
+		calendarImpl.resetOriginalValues();
+
+		return calendarImpl;
+	}
+
+	public int compareTo(Calendar calendar) {
+		int value = 0;
+
+		value = getName().compareTo(calendar.getName());
+
+		if (value != 0) {
+			return value;
+		}
+
+		return 0;
+	}
+",results/code_renders_merged/images\sample_82.png,3.3067484662576687,4.0,4.00
+sample_357,"@Test
+	public void testWithEJB3NamingStrategy() throws Exception {
+		SessionFactory  sf = null;
+		try {
+			AnnotationConfiguration config = new AnnotationConfiguration();
+			config.setNamingStrategy(EJB3NamingStrategy.INSTANCE);
+			config.addAnnotatedClass(A.class);
+			config.addAnnotatedClass(AddressEntry.class);
+			sf = config.buildSessionFactory( serviceRegistry );
+			Mappings mappings = config.createMappings();
+			boolean foundIt = false;
+
+			for ( Iterator iter = mappings.iterateTables(); iter.hasNext();  ) {
+				Table table = (Table) iter.next();
+                log.info(""testWithEJB3NamingStrategy table = "" + table.getName());
+				if ( table.getName().equalsIgnoreCase(""A_ADDRESS"")) {
+					foundIt = true;
+				}
+				// make sure we use A_ADDRESS instead of AEC_address
+				assertFalse(""got table name mapped to: AEC_address (should be A_ADDRESS) which violates JPA-2 spec section 11.1.8 ([OWNING_ENTITY_NAME]_[COLLECTION_ATTRIBUTE_NAME])"",table.getName().equalsIgnoreCase(""AEC_address""));
+			}
+			assertTrue(""table not mapped to A_ADDRESS which violates JPA-2 spec section 11.1.8"",foundIt);
+		}
+		catch( Exception e ) {
+			StringWriter writer = new StringWriter();
+			e.printStackTrace(new PrintWriter(writer));
+            log.debug(writer.toString());
+			fail(e.getMessage());
+		} finally {
+			if( sf != null ){
+				sf.close();
+			}
+		}
+	}",results/code_renders_merged/images\sample_357.png,3.0,3.2,3.20
+sample_104,"		while (label >= 1) {
+			switch (label) {
+			case 1:
+				selenium.open(""/web/guest/home/"");
+				loadRequiredJavaScriptModules();
+
+				for (int second = 0;; second++) {
+					if (second >= 90) {
+						fail(""timeout"");
+					}
+
+					try {
+						if (selenium.isElementPresent(""link=Control Panel"")) {
+							break;
+						}
+					}
+					catch (Exception e) {
+					}
+
+					Thread.sleep(1000);
+				}
+
+				selenium.clickAt(""link=Control Panel"",
+					RuntimeVariables.replace(""Control Panel""));
+				selenium.waitForPageToLoad(""30000"");
+				loadRequiredJavaScriptModules();
+				selenium.clickAt(""link=Web Content"",
+					RuntimeVariables.replace(""Web Content""));
+				selenium.waitForPageToLoad(""30000"");
+				loadRequiredJavaScriptModules();
+
+				boolean webContent1Present = selenium.isElementPresent(
+						""_15_rowIds"");
+
+				if (!webContent1Present) {
+					label = 2;
+
+					continue;
+				}
+
+				selenium.clickAt(""//input[@name='_15_allRowIds']"",
+					RuntimeVariables.replace(""""));
+				selenium.click(RuntimeVariables.replace(
+						""//input[@value='Delete']""));
+				selenium.waitForPageToLoad(""30000"");
+				loadRequiredJavaScriptModules();
+				assertTrue(selenium.getConfirmation()
+								   .matches(""^Are you sure you want to delete the selected web content[\\s\\S]$""));
+
+			case 2:
+",results/code_renders_merged/images\sample_104.png,3.016042780748663,,"ERROR: Error code: 429 - {'error': {'message': 'Rate limit reached for gpt-4o-mini in organization org-jaOIPwIrhEUxsOLqlq6vpjph on tokens per min (TPM): Limit 200000, Used 200000, Requested 1428. Please try again in 428ms. Visit https://platform.openai.com/account/rate-limits to learn more.', 'type': 'tokens', 'param': None, 'code': 'rate_limit_exceeded'}}"
+sample_25,"	getLeecherCount();
+	
+		/**
+		 * Gives access to the number of peers that have failed NAT checks, 0 if NAT checking
+		 * is disabled.
+		 * @return
+		 */
+	
+	public int
+	getBadNATCount();
+",results/code_renders_merged/images\sample_25.png,3.475806451612903,4.0,4.00
+sample_380,"@Test
+    public void throwTimeoutExceptionOnSecondCallAlthoughFirstCallThrowsException()
+            throws Throwable {
+        thrown.expectMessage(""test timed out after 100 milliseconds"");
+        try {
+            evaluateWithException(new RuntimeException());
+        } catch (Throwable expected) {
+        }
+        evaluateWithWaitDuration(TIMEOUT + 50);
+    }",results/code_renders_merged/images\sample_380.png,4.333333333333333,3.2,3.20
+sample_172,"
+    panel.add(UiUtilities.createHelpTextArea(mLocalizer.msg(""help"",""No endtime defined"")), cc.xy(1,1));
+    
+    mTimePanel = new TimeDateChooserPanel(date);
+    panel.add(mTimePanel, cc.xy(1,3));
+",results/code_renders_merged/images\sample_172.png,2.644628099173554,3.0,3.00
+sample_367,"private void pushHibernateTypeInformationDownIfNeeded(
+			HibernateTypeDescriptor hibernateTypeDescriptor,
+			Value value,
+			Type resolvedHibernateType) {
+		if ( resolvedHibernateType == null ) {
+			return;
+		}
+		if ( hibernateTypeDescriptor.getResolvedTypeMapping() == null ) {
+			hibernateTypeDescriptor.setResolvedTypeMapping( resolvedHibernateType );
+		}
+
+		// java type information ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+		if ( hibernateTypeDescriptor.getJavaTypeName() == null ) {
+			hibernateTypeDescriptor.setJavaTypeName( resolvedHibernateType.getReturnedClass().getName() );
+		}
+
+	   // todo : this can be made a lot smarter, but for now this will suffice.  currently we only handle single value bindings
+
+	   if ( SimpleValue.class.isInstance( value ) ) {
+		   SimpleValue simpleValue = ( SimpleValue ) value;
+		   if ( simpleValue.getDatatype() == null ) {
+			   simpleValue.setDatatype(
+					   new Datatype(
+							   resolvedHibernateType.sqlTypes( metadata )[0],
+							   resolvedHibernateType.getName(),
+							   resolvedHibernateType.getReturnedClass()
+					   )
+			   );
+		   }
+	   }
+	}",results/code_renders_merged/images\sample_367.png,3.4444444444444446,3.2,3.20
+sample_266,"public void toDoItemsRemoved(ToDoListEvent tde) {
+	LOG.debug(""toDoItemRemoved"");
+        Vector items = tde.getToDoItems();
+        int nItems = items.size();
+        
+	ToDoList list = Designer.theDesigner().getToDoList(); //source?
+	Object[] path = new Object[2];
+	path[0] = Designer.theDesigner().getToDoList();
+
+
+	Enumeration elems = list.getPosters().elements();
+ 	while (elems.hasMoreElements()) {
+	    Poster p = (Poster) elems.nextElement();
+            boolean anyInPoster = false;
+            for (int i = 0; i < nItems; i++) {
+                ToDoItem item = (ToDoItem) items.elementAt(i);
+                Poster post = item.getPoster();
+                if (post == p) { 
+                    anyInPoster = true;
+                    break;
+                }
+            }
+            if (!anyInPoster) { 
+                continue;
+            }
+	    path[1] = p;
+	    fireTreeStructureChanged(path);
+	}
+    }",results/code_renders_merged/images\sample_266.png,3.333333333333333,3.2,3.20
+sample_42,"				if (selenium.isVisible(
+							""link=Web Content Display Permissions Page"")) {
+					break;
+				}
+			}
+			catch (Exception e) {
+			}
+
+			Thread.sleep(1000);
+		}
+",results/code_renders_merged/images\sample_42.png,2.7782608695652176,,"ERROR: Error code: 429 - {'error': {'message': 'Rate limit reached for gpt-4o-mini in organization org-jaOIPwIrhEUxsOLqlq6vpjph on tokens per min (TPM): Limit 200000, Used 200000, Requested 1149. Please try again in 344ms. Visit https://platform.openai.com/account/rate-limits to learn more.', 'type': 'tokens', 'param': None, 'code': 'rate_limit_exceeded'}}"
+sample_173,"		try {
+			suiteMethod= klass.getMethod(""suite"");
+			if (! Modifier.isStatic(suiteMethod.getModifiers())) {
+				throw new Exception(klass.getName() + "".suite() must be static"");
+			}
+			suite= (Test) suiteMethod.invoke(null); // static method
+",results/code_renders_merged/images\sample_173.png,2.727272727272727,3.2,3.20
+sample_371,"@Override
+	protected XMLEvent internalNextEvent() throws XMLStreamException {
+		//If there is an iterator to read from reset was called, use the iterator
+		//until it runs out of events.
+		if (this.bufferReader != null) {
+			final XMLEvent event = this.bufferReader.next();
+
+			//If nothing left in the iterator, remove the reference and fall through to direct reading
+			if (!this.bufferReader.hasNext()) {
+				this.bufferReader = null;
+			}
+
+			return event;
+		}
+
+		//Get the next event from the underlying reader
+		final XMLEvent event = this.getParent().nextEvent();
+
+		//if buffering add the event
+		if (this.eventLimit != 0) {
+			this.eventBuffer.offer(event);
+
+			//If limited buffer size and buffer is too big trim the buffer.
+			if (this.eventLimit > 0 && this.eventBuffer.size() > this.eventLimit) {
+				this.eventBuffer.poll();
+			}
+		}
+
+		return event;
+	}",results/code_renders_merged/images\sample_371.png,4.555555555555555,4.0,4.00
+sample_124,"    /**
+     * Constructor, with a argument reference to the PUBLIC User Object which
+     * is null if this is the SYS or PUBLIC user.
+     *
+     * The dependency upon a GranteeManager is undesirable.  Hopefully we
+     * can get rid of this dependency with an IOC or Listener re-design.
+     */
+    Grantee(String name, Grantee inGrantee,
+            GranteeManager man) throws HsqlException {
+
+        rightsMap      = new IntValueHashMap();
+        granteeName    = name;
+        granteeManager = man;}
+",results/code_renders_merged/images\sample_124.png,4.033057851239669,,"ERROR: Error code: 429 - {'error': {'message': 'Rate limit reached for gpt-4o-mini in organization org-jaOIPwIrhEUxsOLqlq6vpjph on tokens per min (TPM): Limit 200000, Used 200000, Requested 1235. Please try again in 370ms. Visit https://platform.openai.com/account/rate-limits to learn more.', 'type': 'tokens', 'param': None, 'code': 'rate_limit_exceeded'}}"
+sample_340,"public List getInEdges(Object port) {
+	Vector res = new Vector(); //wasteful!
+	if (Model.getFacade().isAClassifierRole(port)) {
+	    Object cr = port;
+	    Collection ends = Model.getFacade().getAssociationEnds(cr);
+	    if (ends == null) {
+                return res; // empty Vector
+            }
+	    Iterator iter = ends.iterator();
+	    while (iter.hasNext()) {
+		Object aer = iter.next();
+		res.addElement(Model.getFacade().getAssociation(aer));
+	    }
+	}
+	return res;
+    }
+",results/code_renders_merged/images\sample_340.png,3.888888888888889,3.2,3.20
+sample_296,"@Override
+	protected void prepareTest() throws Exception {
+	    Session s = openSession();
+	    Transaction t = s.beginTransaction();
+	    Child child_1_1 = new Child( ""achild1-1"");
+	    Child child_1_2 = new Child( ""ychild1-2"");
+	    Child child_1_3 = new Child( ""dchild1-3"");
+	    Child child_2_1 = new Child( ""bchild2-1"");
+	    Child child_2_2 = new Child( ""cchild2-2"");
+	    Child child_2_3 = new Child( ""zchild2-3"");
+	
+	    s.save( child_1_1 );
+	    s.save( child_2_1 );
+	    s.save( child_1_2 );
+	    s.save( child_2_2 );
+	    s.save( child_1_3 );
+	    s.save( child_2_3 );
+	
+	    s.flush();
+	
+	    Parent p1 = new Parent( ""parent1"" );
+	    p1.addChild( child_1_1 );
+	    p1.addChild( child_1_2 );
+	    p1.addChild( child_1_3 );
+	    s.save( p1 );
+	
+	    Parent p2 = new Parent( ""parent2"" );
+	    p2.addChild( child_2_1 );
+	    p2.addChild( child_2_2 );
+	    p2.addChild( child_2_3 );
+	    s.save( p2 );
+	
+	    t.commit();
+	    s.close();
+	}",results/code_renders_merged/images\sample_296.png,4.444444444444445,3.2,3.20
+sample_272,"protected void scanAnnotatedMembers(Map<Class<? extends Annotation>, List<FrameworkMethod>> methodsForAnnotations, Map<Class<? extends Annotation>, List<FrameworkField>> fieldsForAnnotations) {
+        for (Class<?> eachClass : getSuperClasses(fClass)) {
+            for (Method eachMethod : MethodSorter.getDeclaredMethods(eachClass)) {
+                addToAnnotationLists(new FrameworkMethod(eachMethod), methodsForAnnotations);
+            }
+            // ensuring fields are sorted to make sure that entries are inserted
+            // and read from fieldForAnnotations in a deterministic order
+            for (Field eachField : getSortedDeclaredFields(eachClass)) {
+                addToAnnotationLists(new FrameworkField(eachField), fieldsForAnnotations);
+            }
+        }
+    }",results/code_renders_merged/images\sample_272.png,4.0,3.5,3.50
+sample_22,"package net.sourceforge.squirrel_sql.client.gui.db;
+
+import javax.swing.JFrame;
+
+import net.sourceforge.squirrel_sql.client.ApplicationArguments;
+import net.sourceforge.squirrel_sql.client.gui.db.aliasproperties.ConnectionPropertiesPanel;
+
+public class ConnectionPropertiesPanelTestUI {
+
+	
+	
+    /**
+     * @param args
+     */
+    public static void main(String[] args) {
+        ApplicationArguments.initialize(new String[] {});
+        
+        
+        final JFrame frame = new JFrame(""Test ConnectionPropertiesPanel"");
+
+        SQLAliasConnectionProperties props = new SQLAliasConnectionProperties();
+        
+        ConnectionPropertiesPanel panel = new ConnectionPropertiesPanel(props);
+        
+        frame.getContentPane().add(panel);
+        frame.setSize(500,300);
+        frame.setVisible(true);
+        
+        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+",results/code_renders_merged/images\sample_22.png,3.865079365079365,3.5,3.50
+sample_46,"public class PluginGlobalPreferencesTab implements IGlobalPreferencesPanel {
+
+    protected PluginQueryTokenizerPreferencesPanel _prefs = null;
+
+    private JScrollPane _myscrolledPanel;
+
+    private String _title = null;
+    
+    private String _hint = null;
+    
+    public PluginGlobalPreferencesTab(PluginQueryTokenizerPreferencesPanel prefsPanel) {
+        _myscrolledPanel = new JScrollPane(prefsPanel);
+        _prefs = prefsPanel;
+    }
+
+    public void initialize(IApplication app) {
+        /* Do Nothing */
+    }
+
+    public void uninitialize(IApplication app) {
+        /* Do Nothing */
+    }
+
+    public void applyChanges() {
+        if (_prefs != null) {
+            _prefs.applyChanges();
+        }
+    }
+
+    /*
+     * (non-Javadoc)
+     * 
+     * @see net.sourceforge.squirrel_sql.client.util.IOptionPanel#getTitle()
+     */
+    public String getTitle() {
+        return _title;
+    }
+
+    public void setTitle(String title) {
+        this._title = title;
+    }
+    
+    /*
+     * (non-Javadoc)
+     * 
+     * @see net.sourceforge.squirrel_sql.client.util.IOptionPanel#getHint()
+     */
+    public String getHint() {
+        return _hint;
+    }
+",results/code_renders_merged/images\sample_46.png,3.653508771929825,,"ERROR: Error code: 429 - {'error': {'message': 'Rate limit reached for gpt-4o-mini in organization org-jaOIPwIrhEUxsOLqlq6vpjph on tokens per min (TPM): Limit 200000, Used 200000, Requested 1399. Please try again in 419ms. Visit https://platform.openai.com/account/rate-limits to learn more.', 'type': 'tokens', 'param': None, 'code': 'rate_limit_exceeded'}}"
+sample_284,"public String toString() {
+		StringBuilder buf = new StringBuilder()
+				.append(""SecondLevelCacheStatistics"")
+				.append(""[hitCount="").append(this.hitCount)
+				.append("",missCount="").append(this.missCount)
+				.append("",putCount="").append(this.putCount);
+		//not sure if this would ever be null but wanted to be careful
+		if (region != null) {
+			buf.append("",elementCountInMemory="").append(this.getElementCountInMemory())
+					.append("",elementCountOnDisk="").append(this.getElementCountOnDisk())
+					.append("",sizeInMemory="").append(this.getSizeInMemory());
+		}
+		buf.append(']');
+		return buf.toString();
+	}",results/code_renders_merged/images\sample_284.png,3.888888888888889,4.0,4.00
+sample_93,"			selenium.getValue(""//input[@value='New Message']""));
+		selenium.clickAt(""//input[@value='New Message']"",
+			RuntimeVariables.replace(""New Message""));
+
+		for (int second = 0;; second++) {
+			if (second >= 90) {
+				fail(""timeout"");
+			}
+
+			try {
+				if (selenium.isVisible(""//span[2]/span/button"")) {
+					break;
+				}
+			}
+			catch (Exception e) {
+			}
+
+			Thread.sleep(1000);
+		}
+
+		selenium.clickAt(""//span[2]/span/button"",
+			RuntimeVariables.replace(""Dropdown""));
+		assertEquals(RuntimeVariables.replace(
+				""socialofficefriendfn socialofficefriendmn socialofficefriendln""),
+			selenium.getText(""//div[8]/div/div/ul/li[1]""));
+		selenium.clickAt(""//div[8]/div/div/ul/li[1]"",
+			RuntimeVariables.replace(
+				""socialofficefriendfn socialofficefriendmn socialofficefriendln""));
+		assertEquals(""socialofficefriendfn socialofficefriendmn socialofficefriendln <socialofficefriendsn>,"",
+			selenium.getValue(""//span/input""));
+		assertTrue(selenium.isVisible(""//span[1]/span/span/input""));
+		selenium.type(""//span[1]/span/span/input"",
+			RuntimeVariables.replace(""Message3 Subject""));
+		assertTrue(selenium.isVisible(""//textarea""));
+		selenium.type(""//textarea"", RuntimeVariables.replace(""Message3 Body""));
+		selenium.clickAt(""//input[@value='Send']"",
+			RuntimeVariables.replace(""Send""));
+
+		for (int second = 0;; second++) {
+			if (second >= 90) {
+				fail(""timeout"");
+			}
+
+			try {
+				if (selenium.isVisible(""//div[@class='portlet-msg-success']"")) {
+					break;
+				}
+			}
+			catch (Exception e) {
+			}
+",results/code_renders_merged/images\sample_93.png,2.763313609467456,3.2,3.20
+sample_407,"@Test
+	public void testObtainEntityNameAssociationWithEntityNameAndNotAuditedModeInNewSession() {
+		//force a new session and AR
+		forceNewSession();
+
+		loadDataOnSessionAndAuditReader();
+
+		checkEntities();
+
+		checkEntityNames();
+
+	}",results/code_renders_merged/images\sample_407.png,4.444444444444445,,"ERROR: Error code: 429 - {'error': {'message': 'Rate limit reached for gpt-4o-mini in organization org-jaOIPwIrhEUxsOLqlq6vpjph on tokens per min (TPM): Limit 200000, Used 200000, Requested 1167. Please try again in 350ms. Visit https://platform.openai.com/account/rate-limits to learn more.', 'type': 'tokens', 'param': None, 'code': 'rate_limit_exceeded'}}"
+sample_409,"@Test
+	@Priority(10)
+	public void initData() {
+		EntityManager em = getEntityManager();
+
+		// Revision 1
+		em.getTransaction().begin();
+		PropertyOverrideEntity propertyEntity = new PropertyOverrideEntity( ""data 1"", 1, ""data 2"" );
+		em.persist( propertyEntity );
+		em.getTransaction().commit();
+		propertyEntityId = propertyEntity.getId();
+
+		// Revision 2
+		em.getTransaction().begin();
+		TransitiveOverrideEntity transitiveEntity = new TransitiveOverrideEntity( ""data 1"", 1, ""data 2"", 2, ""data 3"" );
+		em.persist( transitiveEntity );
+		em.getTransaction().commit();
+		transitiveEntityId = transitiveEntity.getId();
+
+		// Revision 3
+		em.getTransaction().begin();
+		AuditedSpecialEntity auditedEntity = new AuditedSpecialEntity( ""data 1"", 1, ""data 2"" );
+		em.persist( auditedEntity );
+		em.getTransaction().commit();
+		auditedEntityId = auditedEntity.getId();
+
+		propertyTable = getCfg().getClassMapping(
+				""org.hibernate.envers.test.integration.superclass.auditoverride.PropertyOverrideEntity_AUD""
+		).getTable();
+		transitiveTable = getCfg().getClassMapping(
+				""org.hibernate.envers.test.integration.superclass.auditoverride.TransitiveOverrideEntity_AUD""
+		).getTable();
+		auditedTable = getCfg().getClassMapping(
+				""org.hibernate.envers.test.integration.superclass.auditoverride.AuditedSpecialEntity_AUD""
+		).getTable();
+	}",results/code_renders_merged/images\sample_409.png,3.555555555555556,3.2,3.20
+sample_57,"	
+	public long
+	getInterval();
+	
+	public long
+	getMinInterval();
+	
+	public int
+	getTimeUntilNextUpdate();
+",results/code_renders_merged/images\sample_57.png,3.724,4.0,4.00
+sample_412,"@Test
+	public void testOrphanDelete() {
+		Session session = openSession();
+		Transaction t = session.beginTransaction();
+		Product prod = new Product( ""Widget"" );
+		Part part = new Part( ""Widge"", ""part if a Widget"" );
+		MapKey mapKey = new MapKey( ""Top"" );
+		prod.getParts().put( mapKey, part );
+		Part part2 = new Part( ""Get"", ""another part if a Widget"" );
+		prod.getParts().put( new MapKey( ""Bottom"" ), part2 );
+		session.persist( prod );
+		t.commit();
+		session.close();
+
+		sessionFactory().getCache().evictEntityRegion(Product.class);
+		sessionFactory().getCache().evictEntityRegion(Part.class);
+
+		session = openSession();
+		t = session.beginTransaction();
+		prod = (Product) session.get(Product.class, ""Widget"");
+		assertTrue( Hibernate.isInitialized( prod.getParts() ) );
+		part = (Part) session.get(Part.class, ""Widge"");
+		prod.getParts().remove(mapKey);
+		t.commit();
+		session.close();
+
+		sessionFactory().getCache().evictEntityRegion( Product.class );
+		sessionFactory().getCache().evictEntityRegion(Part.class);
+
+		session = openSession();
+		t = session.beginTransaction();
+		prod = (Product) session.get(Product.class, ""Widget"");
+		assertTrue( Hibernate.isInitialized( prod.getParts() ) );
+		assertNull( prod.getParts().get(new MapKey(""Top"")));
+		assertNotNull( session.get(Part.class, ""Get"") );
+		session.delete( session.get(Product.class, ""Widget"") );
+		t.commit();
+		session.close();
+	}",results/code_renders_merged/images\sample_412.png,3.111111111111111,3.2,3.20
+sample_24,"/**
+ * Copyright (c) 2000-2012 Liferay, Inc. All rights reserved.
+ *
+ * This library is free software; you can redistribute it and/or modify it under
+ * the terms of the GNU Lesser General Public License as published by the Free
+ * Software Foundation; either version 2.1 of the License, or (at your option)
+ * any later version.
+ *
+ * This library is distributed in the hope that it will be useful, but WITHOUT
+ * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
+ * FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more
+ * details.
+ */
+
+package com.liferay.portal.sharepoint.methods;
+
+import com.liferay.portal.sharepoint.ResponseElement;
+import com.liferay.portal.sharepoint.SharepointRequest;
+import com.liferay.portal.sharepoint.SharepointStorage;
+
+import java.util.ArrayList;
+import java.util.List;
+
+/**
+ * @author Bruno Farache
+ */
+public class UncheckoutDocumentMethodImpl extends BaseMethodImpl {
+
+	public String getMethodName() {
+		return _METHOD_NAME;
+	}
+
+	@Override
+	public String getRootPath(SharepointRequest sharepointRequest) {
+		return sharepointRequest.getParameterValue(""document_name"");
+	}
+
+	@Override
+	protected List<ResponseElement> getElements(
+			SharepointRequest sharepointRequest)
+		throws Exception {
+
+		List<ResponseElement> elements = new ArrayList<ResponseElement>();
+
+		SharepointStorage storage = sharepointRequest.getSharepointStorage();
+
+		elements.add(storage.getDocumentTree(sharepointRequest));
+
+		return elements;
+	}
+",results/code_renders_merged/images\sample_24.png,3.661157024793389,3.8,3.80
+sample_17,"		Category category );
+		
+  /**
+   * A category has been removed from the CategoryManager
+   * @param category Category that was removed
+   */  
+	public void
+	categoryRemoved(
+		Category category );
+",results/code_renders_merged/images\sample_17.png,3.054621848739496,,"ERROR: Error code: 429 - {'error': {'message': 'Rate limit reached for gpt-4o-mini in organization org-jaOIPwIrhEUxsOLqlq6vpjph on tokens per min (TPM): Limit 200000, Used 200000, Requested 1158. Please try again in 347ms. Visit https://platform.openai.com/account/rate-limits to learn more.', 'type': 'tokens', 'param': None, 'code': 'rate_limit_exceeded'}}"
+sample_66,"		selenium.clickAt(""link=Control Panel"",
+			RuntimeVariables.replace(""Control Panel""));
+		selenium.waitForPageToLoad(""30000"");
+		loadRequiredJavaScriptModules();
+		selenium.clickAt(""link=Users and Organizations"",
+			RuntimeVariables.replace(""Users and Organizations""));
+		selenium.waitForPageToLoad(""30000"");
+		loadRequiredJavaScriptModules();
+		selenium.type(""//input[@id='_125_keywords']"",
+			RuntimeVariables.replace(""selen01""));
+		selenium.clickAt(""//input[@value='Search']"",
+			RuntimeVariables.replace(""Search""));
+		selenium.waitForPageToLoad(""30000"");
+		loadRequiredJavaScriptModules();
+		selenium.clickAt(""//td[2]/a"", RuntimeVariables.replace(""User Name""));
+		selenium.waitForPageToLoad(""30000"");
+		loadRequiredJavaScriptModules();
+
+		for (int second = 0;; second++) {
+			if (second >= 90) {
+				fail(""timeout"");
+			}
+
+			try {
+				if (selenium.isVisible(""//a[@id='_125_phoneNumbersLink']"")) {
+					break;
+				}
+			}
+			catch (Exception e) {
+			}
+",results/code_renders_merged/images\sample_66.png,2.764705882352941,3.2,3.20
+sample_131,"
+		if ( clas == null )
+			throw new ClassNotFoundException(
+				""Class: "" + value+ "" not found in namespace"");
+
+		asClass = clas;
+		return asClass;
+",results/code_renders_merged/images\sample_131.png,3.644628099173554,3.0,3.00
+sample_31,"			_instance._disconnect();
+		}
+	}
+
+	public static void send(String to, String msg) {
+		_instance._send(to, msg);
+	}
+
+	public void update(Observable obs, Object obj) {
+		_connecting = false;
+",results/code_renders_merged/images\sample_31.png,3.70566037735849,3.0,3.00
+sample_84,"	{
+		DHTNATPuncher puncher = plugin.getDHT().getNATPuncher();
+		
+		if ( puncher == null ){
+			
+			return( null );
+		}
+		
+		return( puncher.punch( ""Tunnel"", contact, null, null ));
+	}
+",results/code_renders_merged/images\sample_84.png,3.338888888888889,4.0,4.00
+sample_289,"@SkipForDialect(value = AbstractHANADialect.class, comment = ""HANA currently requires specifying table name by 'FOR UPDATE of t1.c1' if there are more than one tables/views/subqueries in the FROM clause"")
+	@Test
+	public void testRefresh() throws Exception {
+		final Session s = openSession();
+		s.beginTransaction();
+		Foo foo = new Foo();
+		s.save( foo );
+		s.flush();
+		s.doWork(
+				new AbstractWork() {
+					@Override
+					public void execute(Connection connection) throws SQLException {
+						final String sql = ""update "" + getDialect().openQuote() + ""foos"" + getDialect().closeQuote() + "" set long_ = -3"";
+						Statement st = connection.createStatement();
+						st.executeUpdate( sql );
+					}
+				}
+		);
+		s.refresh(foo);
+		assertEquals( Long.valueOf( -3l ), foo.getLong() );
+		assertEquals( LockMode.READ, s.getCurrentLockMode( foo ) );
+		s.refresh(foo, LockMode.UPGRADE);
+		if ( getDialect().supportsOuterJoinForUpdate() ) {
+			assertEquals( LockMode.UPGRADE, s.getCurrentLockMode( foo ) );
+		}
+		s.delete(foo);
+		s.getTransaction().commit();
+		s.close();
+	}",results/code_renders_merged/images\sample_289.png,3.0,3.2,3.20
+sample_408,"@Test
+	@Priority(10)
+	public void initData() {
+		EntityManager em = getEntityManager();
+
+		EmbeddableListEntity1 ele1 = new EmbeddableListEntity1();
+
+		// Revision 1 (ele1: initially 1 element in both collections)
+		em.getTransaction().begin();
+		ele1.getComponentList().add( c3_1 );
+		em.persist( ele1 );
+		em.getTransaction().commit();
+
+		// Revision (still 1) (ele1: removing non-existing element)
+		em.getTransaction().begin();
+		ele1 = em.find( EmbeddableListEntity1.class, ele1.getId() );
+		ele1.getComponentList().remove( c3_2 );
+		em.getTransaction().commit();
+
+		// Revision 2 (ele1: adding one element)
+		em.getTransaction().begin();
+		ele1 = em.find( EmbeddableListEntity1.class, ele1.getId() );
+		ele1.getComponentList().add( c3_2 );
+		em.getTransaction().commit();
+
+		// Revision 3 (ele1: adding one existing element)
+		em.getTransaction().begin();
+		ele1 = em.find( EmbeddableListEntity1.class, ele1.getId() );
+		ele1.getComponentList().add( c3_1 );
+		em.getTransaction().commit();
+
+		// Revision 4 (ele1: removing one existing element)
+		em.getTransaction().begin();
+		ele1 = em.find( EmbeddableListEntity1.class, ele1.getId() );
+		ele1.getComponentList().remove( c3_2 );
+		em.getTransaction().commit();
+
+		ele1_id = ele1.getId();
+
+		em.close();
+	}",results/code_renders_merged/images\sample_408.png,3.888888888888889,3.4,3.40
+sample_334,"/**
+     * Tests this instance for equality with an arbitrary object.
+     *
+     * @param obj  the object (<code>null</code> permitted).
+     *
+     * @return A boolean.
+     */
+    @Override
+    public boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if (!(obj instanceof OHLC)) {
+            return false;
+        }
+        OHLC that = (OHLC) obj;
+        if (this.open != that.open) {
+            return false;
+        }
+        if (this.close != that.close) {
+            return false;
+        }
+        if (this.high != that.high) {
+            return false;
+        }
+        if (this.low != that.low) {
+            return false;
+        }
+        return true;
+    }",results/code_renders_merged/images\sample_334.png,4.666666666666667,4.0,4.00
+sample_153,"		/**
+		 * @param contextLength the maximum length for <code>expected</code> and <code>actual</code>. When contextLength 
+		 * is exceeded, the Strings are shortened
+		 * @param expected the expected string value
+		 * @param actual the actual string value
+		 */
+		public ComparisonCompactor(int contextLength, String expected, String actual) {
+			fContextLength= contextLength;
+			fExpected= expected;
+			fActual= actual;
+",results/code_renders_merged/images\sample_153.png,4.016528925619835,,"ERROR: Error code: 429 - {'error': {'message': 'Rate limit reached for gpt-4o-mini in organization org-jaOIPwIrhEUxsOLqlq6vpjph on tokens per min (TPM): Limit 200000, Used 200000, Requested 1214. Please try again in 364ms. Visit https://platform.openai.com/account/rate-limits to learn more.', 'type': 'tokens', 'param': None, 'code': 'rate_limit_exceeded'}}"
+sample_246,"@Test
+	public void testSqlTrimFunction() {
+		String fragment = ""trim( col )"";
+		String template = Template.renderWhereStringTemplate( fragment, Template.TEMPLATE, DIALECT, FUNCTION_REGISTRY );
+		assertEquals( ""trim("" + Template.TEMPLATE + "".col)"", template );
+
+		fragment = ""trim( from col )"";
+		template = Template.renderWhereStringTemplate( fragment, Template.TEMPLATE, DIALECT, FUNCTION_REGISTRY );
+		assertEquals( ""trim(from "" + Template.TEMPLATE + "".col)"", template );
+
+		fragment = ""trim( both from col )"";
+		template = Template.renderWhereStringTemplate( fragment, Template.TEMPLATE, DIALECT, FUNCTION_REGISTRY );
+		assertEquals( ""trim(both from "" + Template.TEMPLATE + "".col)"", template );
+
+		fragment = ""trim( leading from col )"";
+		template = Template.renderWhereStringTemplate( fragment, Template.TEMPLATE, DIALECT, FUNCTION_REGISTRY );
+		assertEquals( ""trim(leading from "" + Template.TEMPLATE + "".col)"", template );
+
+		fragment = ""trim( TRAILING from col )"";
+		template = Template.renderWhereStringTemplate( fragment, Template.TEMPLATE, DIALECT, FUNCTION_REGISTRY );
+		assertEquals( ""trim(TRAILING from "" + Template.TEMPLATE + "".col)"", template );
+
+		fragment = ""trim( 'b' from col )"";
+		template = Template.renderWhereStringTemplate( fragment, Template.TEMPLATE, DIALECT, FUNCTION_REGISTRY );
+		assertEquals( ""trim('b' from "" + Template.TEMPLATE + "".col)"", template );
+
+		fragment = ""trim( both 'b' from col )"";
+		template = Template.renderWhereStringTemplate( fragment, Template.TEMPLATE, DIALECT, FUNCTION_REGISTRY );
+		assertEquals( ""trim(both 'b' from "" + Template.TEMPLATE + "".col)"", template );
+	}",results/code_renders_merged/images\sample_246.png,3.2222222222222223,4.0,4.00
+sample_204,"        /* fredt - in FK constraints column lists for iColMain and iColRef have
+           identical sets to visible columns of iMain and iRef respectively
+           but the order of columns can be different and must be preserved
+         */
+        core.mainColArray = mainCols;
+        core.colLen       = core.mainColArray.length;
+        core.refColArray  = refCols;
+",results/code_renders_merged/images\sample_204.png,3.9421487603305785,3.0,3.00
+sample_210,"    public boolean displayTileCursor(Tile tile, int canvasX, int canvasY) {
+        if (currentMode == ViewMode.VIEW_TERRAIN_MODE) {
+
+            Position selectedTilePos = gui.getSelectedTile();
+            if (selectedTilePos == null)
+                return false;
+
+            if (selectedTilePos.getX() == tile.getX() && selectedTilePos.getY() == tile.getY()) {
+                TerrainCursor cursor = gui.getCursor();
+",results/code_renders_merged/images\sample_210.png,3.355371900826446,3.2,3.20
+sample_5,"		createGroup(model, ""websites"", parameter_group);
+
+		
+		return model;
+	}
+	
+	private static BasicPluginConfigModel createInstallationConfigGroup(final JythonPlugin plugin, final JythonPluginCore core, final JythonPluginInitialiser jpi, final BasicPluginConfigModel parent, final boolean init_ok) {
+		BasicPluginConfigModel model = core.plugin_interface.getUIManager().createBasicPluginConfigModel(parent.getSection(), ""azjython.install"");
+		addJythonStatusParameter(init_ok, core, model, false);
+		
+		// Things to disable upon installing Jython.
+		final List disable_on_install = new ArrayList();
+
+		// We reuse this multiple times to store parameters in a group.
+		ArrayList parameter_group = new ArrayList();
+		
+		LabelParameter lp = model.addLabelParameter2(""azjython.config.auto_config.info"");
+		final ActionParameter start_param = model.addActionParameter2(""azjython.blank"", ""azjython.config.auto_config.start"");
+		final ActionParameter stop_param = model.addActionParameter2(""azjython.blank"", ""azjython.config.auto_config.stop"");
+		start_param.setEnabled(!init_ok);
+		stop_param.setEnabled(false);
+				
+		parameter_group.add(lp);
+		parameter_group.add(start_param);
+		parameter_group.add(stop_param);
+		disable_on_install.add(start_param);
+		disable_on_install.add(stop_param);
+		createGroup(model, ""auto_config"", parameter_group);
+				
+		final DirectoryParameter dm = model.addDirectoryParameter2(""jython.path"", ""azjython.config.jythonpath"", """");
+		disable_on_install.add(dm);
+		parameter_group.add(dm);
+					
+		ActionParameter am = model.addActionParameter2(""azjython.config.install"", ""azjython.config.install.action"");
+		disable_on_install.add(am);
+		parameter_group.add(am);
+		
+		final ParameterListener auto_install_listener = new ParameterListener() {
+			public void parameterChanged(Parameter p) {
+				boolean installed = jpi.installJython(true);
+				if (installed) {
+					for (int i=0; i < disable_on_install.size(); i++) {
+						((Parameter)disable_on_install.get(i)).setEnabled(false);
+					}
+				}
+			}
+		};
+		
+		am.addListener(auto_install_listener);
+		am.setEnabled(!init_ok);
+",results/code_renders_merged/images\sample_5.png,2.936651583710407,3.2,3.20
+sample_45,"			try {
+				if (selenium.isVisible(""link=Sign Out"")) {
+					break;
+				}
+			}
+			catch (Exception e) {
+			}
+
+			Thread.sleep(1000);
+		}
+
+		selenium.clickAt(""link=Sign Out"", RuntimeVariables.replace(""Sign Out""));
+		selenium.waitForPageToLoad(""30000"");
+		loadRequiredJavaScriptModules();
+
+		for (int second = 0;; second++) {
+			if (second >= 90) {
+				fail(""timeout"");
+			}
+
+			try {
+				if (selenium.isVisible(""//input[@value='Sign In']"")) {
+					break;
+				}
+			}
+			catch (Exception e) {
+			}
+
+			Thread.sleep(1000);
+		}
+",results/code_renders_merged/images\sample_45.png,3.439655172413793,3.2,3.20
+sample_281,"private void readAndSetAddress(Scanner scanner, Person p) {
+        Address old = p.getAddress();
+
+        String input = scanner.nextLine();
+        if (""NULL"".equals(input)) {
+            p.setAddress(null);
+            if (old != null) {
+                old.getPersons().remove(p);
+            }
+        } else if ("""".equals(input)) {
+        } else {
+            try {
+                Integer id = Integer.valueOf(input);
+
+                Address a = entityManager.find(Address.class, id);
+
+                if (a == null) {
+                    System.err.println(""Unknown address id, setting to NULL."");
+                    p.setAddress(null);
+                    if (old != null) {
+                        old.getPersons().remove(p);
+                    }
+                } else {
+                    p.setAddress(a);
+
+                    a.getPersons().add(p);
+
+                    if (old != null) {
+                        old.getPersons().remove(p);
+                    }
+                }
+            } catch (NumberFormatException e) {
+                System.err.println(""Invalid address id, setting to NULL."");
+                p.setAddress(null);
+                if (old != null) {
+                    old.getPersons().remove(p);
+                }
+            }
+        }
+    }",results/code_renders_merged/images\sample_281.png,3.888888888888889,3.2,3.20
+sample_403,"@Override
+	public void startingCollectionElements(CollectionElementDefinition elementDefinition) {
+		final Type elementType = elementDefinition.getType();
+		log.tracef(
+				""%s Starting collection element graph : %s"",
+				StringHelper.repeat( "">>"", fetchSourceStack.size() ),
+				elementDefinition.getCollectionDefinition().getCollectionPersister().getRole()
+		);
+
+		final CollectionReference collectionReference = currentCollection();
+		final CollectionFetchableElement elementGraph = collectionReference.getElementGraph();
+
+		if ( elementType.isAssociationType() || elementType.isComponentType() ) {
+			if ( elementGraph == null ) {
+				throw new IllegalStateException(
+						""CollectionReference did not return an expected element graph : "" +
+								elementDefinition.getCollectionDefinition().getCollectionPersister().getRole()
+				);
+			}
+			if ( !elementType.isAnyType() ) {
+				pushToStack( (ExpandingFetchSource) elementGraph );
+			}
+		}
+		else {
+			if ( elementGraph != null ) {
+				throw new IllegalStateException(
+						""CollectionReference returned an unexpected element graph : "" +
+								elementDefinition.getCollectionDefinition().getCollectionPersister().getRole()
+				);
+			}
+		}
+	}",results/code_renders_merged/images\sample_403.png,3.555555555555556,,"ERROR: Error code: 429 - {'error': {'message': 'Rate limit reached for gpt-4o-mini in organization org-jaOIPwIrhEUxsOLqlq6vpjph on tokens per min (TPM): Limit 200000, Used 200000, Requested 1408. Please try again in 422ms. Visit https://platform.openai.com/account/rate-limits to learn more.', 'type': 'tokens', 'param': None, 'code': 'rate_limit_exceeded'}}"
+sample_362,"@Test
+	public void testCascadeBasedBuild() {
+		EntityPersister ep = (EntityPersister) sessionFactory().getClassMetadata(Message.class);
+		CascadeStyleLoadPlanBuildingAssociationVisitationStrategy strategy = new CascadeStyleLoadPlanBuildingAssociationVisitationStrategy(
+				CascadingActions.MERGE,
+				sessionFactory(),
+				LoadQueryInfluencers.NONE,
+				LockMode.NONE
+		);
+		LoadPlan plan = MetamodelDrivenLoadPlanBuilder.buildRootEntityLoadPlan( strategy, ep );
+		assertFalse( plan.hasAnyScalarReturns() );
+		assertEquals( 1, plan.getReturns().size() );
+		Return rtn = plan.getReturns().get( 0 );
+		EntityReturn entityReturn = ExtraAssertions.assertTyping( EntityReturn.class, rtn );
+		assertNotNull( entityReturn.getFetches() );
+		assertEquals( 1, entityReturn.getFetches().length );
+		Fetch fetch = entityReturn.getFetches()[0];
+		EntityFetch entityFetch = ExtraAssertions.assertTyping( EntityFetch.class, fetch );
+		assertNotNull( entityFetch.getFetches() );
+		assertEquals( 0, entityFetch.getFetches().length );
+
+		LoadPlanTreePrinter.INSTANCE.logTree( plan, new AliasResolutionContextImpl( sessionFactory() ) );
+	}",results/code_renders_merged/images\sample_362.png,3.111111111111111,,"ERROR: Error code: 429 - {'error': {'message': 'Rate limit reached for gpt-4o-mini in organization org-jaOIPwIrhEUxsOLqlq6vpjph on tokens per min (TPM): Limit 200000, Used 200000, Requested 1388. Please try again in 416ms. Visit https://platform.openai.com/account/rate-limits to learn more.', 'type': 'tokens', 'param': None, 'code': 'rate_limit_exceeded'}}"

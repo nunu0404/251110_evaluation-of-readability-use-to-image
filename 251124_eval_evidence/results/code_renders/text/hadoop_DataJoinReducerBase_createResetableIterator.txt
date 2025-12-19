@@ -1,0 +1,11 @@
+/**
+ * The subclass can provide a different implementation on ResetableIterator.
+ * This is necessary if the number of values in a reduce call is very high.
+ * 
+ * The default provided here uses ArrayListBackedIterator
+ * 
+ * @return an Object of ResetableIterator.
+ */
+protected ResetableIterator createResetableIterator() {
+  return new ArrayListBackedIterator();
+}

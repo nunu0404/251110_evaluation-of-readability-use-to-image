@@ -1,0 +1,10 @@
+/**
+ * Post event.
+ *
+ * @param event job event
+ */
+public void post(final JobEvent event) {
+    if (isRegistered && !EXECUTOR_SERVICE.isShutdown()) {
+        eventBus.post(event);
+    }
+}

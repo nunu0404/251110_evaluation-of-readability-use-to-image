@@ -1,0 +1,8 @@
+/**
+ * Get the isDirectory value.
+ *
+ * @return the isDirectory value
+ */
+public Boolean isDirectory() {
+    return isDirectory;
+}

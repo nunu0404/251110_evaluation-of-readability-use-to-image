@@ -1,0 +1,7 @@
+/**
+ * Gets the Unicode char code (code point) for this event.
+ *
+ * @return the Unicode char code
+ */
+public int m0() {return getNativeEvent().getCharCode();
+    }

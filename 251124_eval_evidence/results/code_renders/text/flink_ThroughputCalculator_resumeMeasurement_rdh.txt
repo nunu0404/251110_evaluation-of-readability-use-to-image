@@ -1,0 +1,8 @@
+/**
+ * Mark when the time should be included to the throughput calculation.
+ */
+public void resumeMeasurement() {
+    if (measurementStartTime == NOT_TRACKED) {
+        measurementStartTime = clock.absoluteTimeMillis();
+    }
+}

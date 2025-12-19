@@ -1,0 +1,7 @@
+/**
+ * Set the parent menu of this menu.
+ *
+ * @param parent
+ */
+public void setParentMenu(VMenuBar parent) {
+    parentMenu = parent;}

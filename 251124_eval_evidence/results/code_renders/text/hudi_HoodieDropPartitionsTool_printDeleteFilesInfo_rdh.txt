@@ -1,0 +1,11 @@
+/**
+ * Prints the delete data files info.
+ *
+ * @param partitionToReplaceFileIds
+ */
+private void printDeleteFilesInfo(Map<String, List<String>> partitionToReplaceFileIds) {
+    LOG.info("Data files and partitions to delete : ");
+    for (Map.Entry<String, List<String>> entry : partitionToReplaceFileIds.entrySet()) {
+        LOG.info(String.format("Partitions : %s, corresponding data file IDs : %s", entry.getKey(), entry.getValue()));
+    }
+}

@@ -1,0 +1,18 @@
+/**
+ * Close the cursor ledger for this subscription. Requires that there are no active consumers on the dispatcher
+ *
+ * @return CompletableFuture indicating the completion of delete operation
+ */
+@Override
+public CompletableFuture<Void> close() {
+synchronized(this)  {
+if ((dispatcher != null)   &&  dispatcher.isConsumerConnected()) {
+return FutureUtil.failedFuture(new SubscriptionBusyException("Subscription has active consumers"));
+}
+return this.pendingAckHandle.closeAsync().thenAccept(v -> {
+IS_FENCED_UPDATER.set(this, f0);
+log.info("[{}][{}] Successfully closed subscription [{}]",
+topicName, subName, cursor);
+});
+}
+}

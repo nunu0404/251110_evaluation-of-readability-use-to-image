@@ -1,0 +1,10 @@
+/**
+ * Get the value of metadata by the specified name
+ *
+ * @param name the specified name
+ * @return the value of metadata if found, or <code>defaultValue</code>
+ * @since 2.7.8
+ */
+default String getMetadata(String name, String defaultValue) {
+    return getMetadata().getOrDefault(name, defaultValue);
+}

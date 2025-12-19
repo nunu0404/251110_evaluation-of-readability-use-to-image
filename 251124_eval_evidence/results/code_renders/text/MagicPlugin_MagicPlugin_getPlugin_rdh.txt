@@ -1,0 +1,5 @@
+    /* API Implementation */
+    @Override
+    public Plugin getPlugin() {
+        return this;
+}

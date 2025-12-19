@@ -1,0 +1,9 @@
+/**
+ * Retriggers a remote subpartition request.
+ */void retriggerSubpartitionRequest() throws IOException {
+    checkPartitionRequestQueueInitialized();if (increaseBackoff()) {
+        partitionRequestClient.requestSubpartition(partitionId, consumedSubpartitionIndex, this, 0);
+    } else {
+        failPartitionRequest();
+    }
+}

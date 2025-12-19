@@ -1,0 +1,10 @@
+/**
+ * Get a group_concat(expr) expression
+ *
+ * @param expr
+ * 		expression to be aggregated
+ * @return group_concat(expr)
+ */
+public static StringExpression groupConcat(Expression<String> expr) {
+    return Expressions.stringOperation(SQLOps.GROUP_CONCAT, expr);
+}

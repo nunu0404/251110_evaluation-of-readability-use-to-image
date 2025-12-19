@@ -1,0 +1,9 @@
+/**
+ * Check if plan resources are less than expected reservation resources.
+ */
+private boolean arePlanResourcesLessThanReservations(
+    ResourceCalculator rescCalculator, Resource clusterResources,
+    Resource planResources, Resource reservedResources) {
+  return Resources.greaterThan(rescCalculator, clusterResources,
+      reservedResources, planResources);
+}

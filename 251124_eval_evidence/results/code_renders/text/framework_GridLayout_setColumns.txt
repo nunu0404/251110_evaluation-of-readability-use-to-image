@@ -1,0 +1,41 @@
+/**
+ * Sets the number of columns in the grid. The column count can not be
+ * reduced if there are any areas that would be outside of the shrunk grid.
+ *
+ * @param columns
+ *            the new number of columns in the grid.
+ */
+public void setColumns(int columns) {
+
+    // The the param
+    if (columns < 1) {
+        throw new IllegalArgumentException(
+                "The number of columns and rows in the grid must be at least 1");
+    }
+
+    // In case of no change
+    if (getColumns() == columns) {
+        return;
+    }
+
+    // Checks for overlaps
+    if (getColumns() > columns) {
+        for (Entry<Connector, ChildComponentData> entry : getState().childData
+                .entrySet()) {
+            if (entry.getValue().column2 >= columns) {
+                throw new OutOfBoundsException(new Area(entry.getValue(),
+                        (Component) entry.getKey()));
+            }
+        }
+    }
+
+    // Forget expands for removed columns
+    if (columns < getColumns()) {
+        for (int i = columns; i < getColumns(); i++) {
+            columnExpandRatio.remove(i);
+            getState().explicitColRatios.remove(i);
+        }
+    }
+
+    getState().columns = columns;
+}

@@ -1,0 +1,10 @@
+/**
+ * Sets the message of the notification. Set to null for no message. If both
+ * caption and message is null, the notification is disabled;
+ *
+ * @param communicationErrorMessage
+ *            the message
+ */
+public void setCommunicationErrorMessage(String communicationErrorMessage) {
+    this.communicationErrorMessage = communicationErrorMessage;
+}

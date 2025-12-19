@@ -1,0 +1,4 @@
+/** @return One of the {@link IterativeCondition conditions} combined in this condition. */
+public IterativeCondition<T> getLeft() {
+    return getNestedConditions()[0];
+}

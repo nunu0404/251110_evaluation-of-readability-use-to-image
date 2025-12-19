@@ -1,0 +1,14 @@
+/**
+ * Indexes which contain the suffix _PRF and a digit are to be ignored:
+ * this allows performance testing of new index to verify their effect,
+ * without breaking the schema checking.
+ *
+ * eg. Schedule_PRF1
+ *
+ * @param indexName
+ * 		The name of an index
+ * @return Whether it should be ignored
+ */
+public static boolean shouldIgnoreIndex(String indexName) {
+    return indexName.toUpperCase().matches(".*_PRF\\d+$");
+}

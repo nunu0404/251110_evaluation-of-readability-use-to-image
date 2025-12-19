@@ -1,0 +1,8 @@
+/**
+ * Sets the mob threshold of the family.
+ * @param threshold The mob threshold.
+ * @return this (for chained invocation)
+ */
+public ModifyableColumnFamilyDescriptor setMobThreshold(long threshold) {
+  return setValue(MOB_THRESHOLD_BYTES, String.valueOf(threshold));
+}

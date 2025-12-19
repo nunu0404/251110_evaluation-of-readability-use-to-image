@@ -1,0 +1,27 @@
+/**
+ * Re run the procedure after every timeout to write new WAL entries so we don't hold back old
+ * WALs.
+ *
+ * @return false, so procedure framework doesn't mark this procedure as failure.
+ */
+@Override
+protected synchronized boolean setTimeoutFailure(final MasterProcedureEnv env) {
+    synchronized(event) {
+            if (LOG.isDebugEnabled())
+                LOG.debug("Timeout failure "
+                + this.event);
+
+            if (!event.isReady()) {
+                // Maybe unlock() awakened the event.
+                setState(ProcedureState.RUNNABLE);
+                if (LOG.isDebugEnabled())
+
+
+                    LOG.debug("Calling wake on " + this.event);
+
+                event.wake(env.getProcedureScheduler());
+            }
+        }
+        return false;// false: do not mark the procedure as failed.
+
+    }

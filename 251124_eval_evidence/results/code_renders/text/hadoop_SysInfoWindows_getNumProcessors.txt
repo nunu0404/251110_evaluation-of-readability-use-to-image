@@ -1,0 +1,6 @@
+/** {@inheritDoc} */
+@Override
+public synchronized int getNumProcessors() {
+  refreshIfNeeded();
+  return numProcessors;
+}

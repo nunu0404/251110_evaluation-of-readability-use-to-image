@@ -1,0 +1,6 @@
+/**
+ * Set the task attempt diagnostic-info
+ */
+public void putDiagnosticInfo(String msg) {
+    diagnosticInfo = msg;
+}

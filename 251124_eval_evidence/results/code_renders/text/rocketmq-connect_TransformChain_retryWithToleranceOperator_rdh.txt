@@ -1,0 +1,6 @@
+    /**
+     * set retryWithToleranceOperator
+     */
+    public void retryWithToleranceOperator(RetryWithToleranceOperator retryWithToleranceOperator) {
+    this.retryWithToleranceOperator =   retryWithToleranceOperator;
+}

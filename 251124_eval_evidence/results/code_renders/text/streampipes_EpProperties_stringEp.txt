@@ -1,0 +1,13 @@
+/**
+ * Creates a new primitive property of type string and the provided domain property. In addition, the value range
+ * of the property is restricted to the defined {@link org.apache.streampipes.model.schema.Enumeration}
+ *
+ * @param runtimeName      The field identifier of the event property at runtime.
+ * @param domainProperties The semantics of the list property as a list of URIs. Use one of the vocabularies
+ *                         provided in
+ *                         {@link org.apache.streampipes.vocabulary} or create your own domain-specific vocabulary.
+ * @return {@link org.apache.streampipes.model.schema.EventPropertyPrimitive}
+ */
+public static EventPropertyPrimitive stringEp(Label label, String runtimeName, List<URI> domainProperties) {
+  return ep(label, XSD.STRING.toString(), runtimeName, domainProperties);
+}

@@ -1,0 +1,12 @@
+/**
+ * Drops a view in a given fully qualified path.
+ *
+ * @param objectIdentifier
+ * 		The fully qualified path of the view to drop.
+ * @param ignoreIfNotExists
+ * 		If false exception will be thrown if the view to drop does not
+ * 		exist.
+ */
+public void dropView(ObjectIdentifier objectIdentifier, boolean   ignoreIfNotExists) {
+dropTableInternal(objectIdentifier, ignoreIfNotExists, false);
+}

@@ -1,0 +1,7 @@
+/**
+ * Register the specified listener to receive ZooKeeper events.
+ * @param listener the listener to register
+ */
+public void registerListener(ZKListener listener) {
+  listeners.add(listener);
+}

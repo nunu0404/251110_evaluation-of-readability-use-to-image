@@ -1,0 +1,20 @@
+/**
+ * Writes the given string as a response with headers to prevent caching and
+ * using the given content type.
+ *
+ * @param response
+ * 		The response reference
+ * @param contentType
+ * 		The content type of the response
+ * @param responseString
+ * 		The actual response
+ * @throws IOException
+ * 		If an error occurred while writing the response
+ * @since 8.3.2
+ */
+public void writeUncachedStringResponse(VaadinResponse response, String contentType,  String responseString) throws IOException {
+// Response might contain sensitive information, so prevent all forms of
+// caching
+response.setNoCacheHeaders();
+writeStringResponse(response, contentType, responseString);
+}

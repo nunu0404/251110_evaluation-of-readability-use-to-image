@@ -1,0 +1,7 @@
+/**
+ *
+ * @return Whether this path finder has steps to apply, based on the available steps and those already applied.
+ */
+public boolean hasStepsToApply() {
+    return !stepsToApply.isEmpty();
+}

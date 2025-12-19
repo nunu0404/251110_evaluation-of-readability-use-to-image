@@ -1,0 +1,4 @@
+/** Returns the Bloom filter error rate in the given configuration */
+public static float getErrorRate(Configuration conf) {
+  return conf.getFloat(IO_STOREFILE_BLOOM_ERROR_RATE, (float) 0.01);
+}

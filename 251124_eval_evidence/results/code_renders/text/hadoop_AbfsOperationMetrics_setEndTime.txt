@@ -1,0 +1,7 @@
+/**
+ *
+ * @param endTime sets the end time.
+ */
+void setEndTime(final long endTime) {
+  this.endTime = endTime;
+}

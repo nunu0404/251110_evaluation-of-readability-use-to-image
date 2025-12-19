@@ -1,0 +1,7 @@
+/**
+ * Acquires a resource blocking if necessary until one becomes available.
+ */
+@Override
+public T acquire() {
+  return this.acquireHelper(true);
+}

@@ -1,0 +1,12 @@
+/**
+ * Hides the given highlight.
+ *
+ * @param highlight
+ *            Highlight to hide
+ */
+static void hide(Element highlight) {
+    if (highlight != null && highlight.getParentElement() != null) {
+        highlight.getParentElement().removeChild(highlight);
+        highlights.remove(highlight);
+    }
+}

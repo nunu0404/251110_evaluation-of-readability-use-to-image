@@ -1,0 +1,40 @@
+                /**
+                 * It tries to filter out brokers which own namespace with same anti-affinity-group as given namespace. If all the
+                 * domains own namespace with same anti-affinity group then it will try to keep brokers with domain that has least
+                 * number of namespaces. It also tries to keep brokers which has least number of namespace with in domain.
+                 * eg.
+                 * <pre>
+                 * Before:
+                 * Domain-count  BrokersBase-count
+                 * ____________  ____________
+                 * d1-3          b1-2,b2-1
+                 * d2-3          b3-2,b4-1
+                 * d3-4          b5-2,b6-2
+                 *
+                 * After filtering: "candidates" brokers
+                 * Domain-count  BrokersBase-count
+                 * ____________  ____________
+                 * d1-3          b2-1
+                 * d2-3          b4-1
+                 *
+                 * "candidate" broker to own anti-affinity-namespace = b2 or b4
+                 *
+                 * </pre>
+                 *
+                 * @param pulsar
+                 * @param assignedBundleName
+                 * @param candidates
+                 * @param brokerToNamespaceToBundleRange
+                 */
+                public static void filterAntiAffinityGroupOwnedBrokers(final PulsarService pulsar, final String assignedBundleName, final Set<String> candidates, final ConcurrentOpenHashMap<String, ConcurrentOpenHashMap<String, ConcurrentOpenHashSet<String>>> brokerToNamespaceToBundleRange, Map<String, String> brokerToDomainMap) {
+                if (candidates.isEmpty()) {
+                    return;
+                }
+
+                final String namespaceName = getNamespaceNameFromBundleName(assignedBundleName);
+                try {
+                    final Map<String, Integer> brokerToAntiAffinityNamespaceCount = getAntiAffinityNamespaceOwnedBrokers(pulsar, namespaceName, brokerToNamespaceToBundleRange).get(30, TimeUnit.SECONDS);filterAntiAffinityGroupOwnedBrokers(pulsar, candidates, brokerToDomainMap, brokerToAntiAffinityNamespaceCount);
+                } catch (Exception e) {
+                    LOG.error("Failed to filter anti-affinity group namespace {}", e.getMessage());
+                }
+            }

@@ -1,0 +1,21 @@
+/**
+ * Test connector source restart from a savepoint.
+ *
+ * <p>This test will create 4 splits in the external system first, write test data to all
+ * splits, and consume back via a Flink job. Then stop the job with savepoint, restart the job
+ * from the checkpoint. After the job has been running, add some extra data to the source and
+ * compare the result.
+ *
+ * <p>The number and order of records in each split consumed by Flink need to be identical to
+ * the test data written into the external system to pass this test. There's no requirement for
+ * record order across splits.
+ */
+@TestTemplate
+@DisplayName("Test source restarting from a savepoint")
+public void testSavepoint(
+        TestEnvironment testEnv,
+        DataStreamSourceExternalContext<T> externalContext,
+        CheckpointingMode semantic)
+        throws Exception {
+    restartFromSavepoint(testEnv, externalContext, semantic, 4, 4, 4);
+}

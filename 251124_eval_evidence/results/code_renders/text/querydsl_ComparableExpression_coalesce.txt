@@ -1,0 +1,15 @@
+/**
+ * Create a {@code coalesce(this, args...)} expression
+ *
+ * @param args additional arguments
+ * @return coalesce
+ */
+@Override
+@SuppressWarnings({"unchecked"})
+public ComparableExpression<T> coalesce(T... args) {
+    Coalesce<T> coalesce = new Coalesce<T>(getType(), mixin);
+    for (T arg : args) {
+        coalesce.add(arg);
+    }
+    return coalesce.getValue();
+}

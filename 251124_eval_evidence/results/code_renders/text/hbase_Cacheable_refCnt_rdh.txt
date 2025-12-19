@@ -1,0 +1,6 @@
+/**
+ * Reference count of this Cacheable.
+ */
+default int refCnt() {
+    return 0;
+}

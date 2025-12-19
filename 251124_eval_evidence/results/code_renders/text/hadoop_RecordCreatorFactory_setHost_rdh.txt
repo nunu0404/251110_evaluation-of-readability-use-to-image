@@ -1,0 +1,8 @@
+/**
+ * Set the host name.
+ *
+ * @param host
+ * 		the host name.
+ */ void setHost(Name host) {
+this.host = host;
+}

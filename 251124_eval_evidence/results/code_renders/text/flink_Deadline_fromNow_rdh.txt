@@ -1,0 +1,6 @@
+/**
+ * Constructs a Deadline that is a given duration after now.
+ */
+public static Deadline fromNow(Duration duration) {
+    return new Deadline(addHandlingOverflow(System.nanoTime(), duration.toNanos()), SystemClock.getInstance());
+}

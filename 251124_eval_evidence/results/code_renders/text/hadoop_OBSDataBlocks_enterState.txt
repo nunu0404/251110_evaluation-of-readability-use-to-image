@@ -1,0 +1,14 @@
+/**
+ * Atomically enter a state, verifying current state.
+ *
+ * @param current current state. null means "no check"
+ * @param next    next state
+ * @throws IllegalStateException if the current state is not as expected
+ */
+protected final synchronized void enterState(final DestState current,
+    final DestState next)
+    throws IllegalStateException {
+  verifyState(current);
+  LOG.debug("{}: entering state {}", this, next);
+  state = next;
+}

@@ -1,0 +1,20 @@
+/**
+ * Convert IOStatistics to a string form.
+ * @param statistics A statistics instance.
+ * @return string value or the empty string if null
+ */
+public static String ioStatisticsToString(
+    @Nullable final IOStatistics statistics) {
+  if (statistics != null) {
+    StringBuilder sb = new StringBuilder();
+    mapToString(sb, "counters", statistics.counters(), " ");
+    mapToString(sb, "gauges", statistics.gauges(), " ");
+    mapToString(sb, "minimums", statistics.minimums(), " ");
+    mapToString(sb, "maximums", statistics.maximums(), " ");
+    mapToString(sb, "means", statistics.meanStatistics(), " ");
+
+    return sb.toString();
+  } else {
+    return "";
+  }
+}

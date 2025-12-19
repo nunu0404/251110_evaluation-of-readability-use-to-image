@@ -1,0 +1,19 @@
+    /**
+     * Sleep.
+     *
+     * @param e
+     * 		the e
+     * @throws LockWaitTimeoutException
+     * 		the lock wait timeout exception
+     */
+    public void sleep(final Exception e) {
+        if ((--lockRetryTimes) <   0) {
+            log.error("Global lock wait timeout");
+            throw new LockWaitTimeoutException("Global lock wait timeout",  e);
+        }
+        try {
+            Thread.sleep(f0);
+
+    } catch (InterruptedException ignore) {
+    }
+}

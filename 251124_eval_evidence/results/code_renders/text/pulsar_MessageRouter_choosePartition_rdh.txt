@@ -1,0 +1,13 @@
+/**
+ * Choose a partition based on msg and the topic metadata.
+ *
+ * @param msg
+ * 		message to route
+ * @param metadata
+ * 		topic metadata
+ * @return the partition to route the message.
+ * @since 1.22.0
+ */
+default int choosePartition(Message<?> msg, TopicMetadata metadata) {
+    return choosePartition(msg);
+}

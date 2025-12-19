@@ -1,0 +1,10 @@
+/**
+ * Removes a header click listener.
+ *
+ * @param listener
+ *            The listener to remove.
+ */
+public void removeHeaderClickListener(HeaderClickListener listener) {
+    removeListener(TableConstants.HEADER_CLICK_EVENT_ID,
+            HeaderClickEvent.class, listener);
+}

@@ -1,0 +1,4284 @@
+id,human_score,layout_score,semantic_score,change_ratio,rewrite_proxy_score,combined_score,layout_raw,semantic_raw,rewrite_raw
+sample_145,2.0991735537190084,2.0,4.0,0.7861771058315334,1.0691144708423328,2.343498920086393,"{
+    ""layout_score"": 2,
+    ""notes"": [
+        ""Inconsistent indentation levels"",
+        ""Long line length affecting readability"",
+        ""Lack of blank lines for separation"",
+        ""Trailing spaces present""
+    ]
+}","{
+  ""semantic_score"": 4,
+  ""summary"": [
+    ""The method checks if a given path node's tile has a settlement owned by the current player."",
+    ""It ensures that the settlement is not the same as the one currently in use."",
+    ""If conditions are met, it creates a new choice item with the settlement's name and the number of turns.""
+  ],
+  ""uncertainty"": ""The context of 'player' and 'inSettlement' is not defined, which may affect understanding.""
+}","```java
+public boolean isValidDestination(Unit unit, PathNode pathNode) {
+    Settlement settlement = pathNode.getTile().getSettlement();
+    
+    if (settlement != null && settlement.getOwner() == player && settlement != inSettlement) {
+        int turns = pathNode.getTurns();
+        String choiceLabel = String.format(""%s (%d)"", settlement.toString(), turns);
+        destinations.add(new ChoiceItem(choiceLabel, settlement));
+        return true;
+    }
+    
+    return false;
+}
+```"
+sample_335,3.333333333333333,3.0,3.0,0.5966386554621849,2.0168067226890756,2.6657142857142855,"{
+  ""layout_score"": 3,
+  ""notes"": [
+    ""Inconsistent indentation levels."",
+    ""Excessive blank lines present."",
+    ""Line length is acceptable but could be improved."",
+    ""Trailing spaces found at the end of some lines.""
+  ]
+}","{
+  ""semantic_score"": 3,
+  ""summary"": [
+    ""The method 'caseSList' processes a list of statements."",
+    ""It uses a loop to repeatedly call the 'statement()' method as long as the next token is a member of a specific token set."",
+    ""The loop breaks when the next token does not belong to the token set.""
+  ],
+  ""uncertainty"": ""The purpose of '_tokenSet_6' and the specific conditions for 'LA(1)' are not clear without additional context.""
+}","```java
+public final void processStatementList() throws RecognitionException, TokenStreamException {
+    while (isTokenInSet(LA(1))) {
+        processStatement();
+    }
+}
+
+private boolean isTokenInSet(int token) {
+    return _tokenSet_6.member(token);
+}
+
+private void processStatement() throws RecognitionException, TokenStreamException {
+    statement();
+}
+```"
+sample_175,2.71900826446281,2.0,4.0,0.1497175141242938,4.251412429378531,3.425480225988701,"{
+    ""layout_score"": 2,
+    ""notes"": [
+        ""Inconsistent indentation (mixed spaces/tabs)"",
+        ""Line length exceeds typical readability limits"",
+        ""Missing closing braces for if statements"",
+        ""Lack of blank lines for separation"",
+        ""Trailing spaces present""
+    ]
+}","{
+  ""semantic_score"": 4,
+  ""summary"": [
+    ""Checks if 'missionChip' is null before proceeding."",
+    ""Retrieves the default graphics configuration from the local graphics environment."",
+    ""Loads a mission chip with specified parameters."",
+    ""Assigns 'missionChip' based on the color if 'expertMission' is true.""
+  ],
+  ""uncertainty"": ""The purpose of 'loadMissionChip' and the structure of 'expertMissionChips' are not clear.""
+}","```java
+if (missionChip == null) {
+    GraphicsConfiguration graphicsConfig = GraphicsEnvironment.getLocalGraphicsEnvironment()
+            .getDefaultScreenDevice()
+            .getDefaultConfiguration();
+    
+    loadMissionChip(graphicsConfig, color, expertMission);
+
+    if (expertMission) {
+        missionChip = expertMissionChips.get(color);
+    }
+}
+```"
+sample_370,4.777777777777778,3.0,4.0,0.29729729729729726,3.5135135135135136,3.504594594594595,"{
+  ""layout_score"": 3,
+  ""notes"": [
+    ""Inconsistent indentation (tabs vs spaces)"",
+    ""Line length is acceptable but could be improved for readability"",
+    ""Trailing spaces present in catch block"",
+    ""No blank lines for separation""
+  ]
+}","{
+  ""semantic_score"": 4,
+  ""summary"": [
+    ""The method 'release' is designed to close a 'reader' resource."",
+    ""It first checks if the 'reader' is null and returns early if it is."",
+    ""If the 'reader' is not null, it attempts to close it and ignores any IOException that may occur.""
+  ],
+  ""uncertainty"": ""The purpose of ignoring IOException is unclear; it may lead to silent failures.""
+}","```java
+@Override
+public void release() {
+    if (reader == null) {
+        return;
+    }
+    
+    try {
+        reader.close();
+    } catch (IOException e) {
+        // Ignored
+    }
+}
+```"
+sample_417,3.0,3.0,4.0,0.31071913161465403,3.44640434192673,3.4817774762550884,"{
+  ""layout_score"": 3,
+  ""notes"": [
+    ""Inconsistent indentation levels (mix of tabs/spaces)"",
+    ""Long lines that exceed typical length limits"",
+    ""Trailing spaces present in some lines"",
+    ""Lack of blank lines to separate logical sections"",
+    ""Alignment of parameters in method calls is inconsistent""
+  ]
+}","{
+  ""semantic_score"": 4,
+  ""summary"": [
+    ""The method resolves entity keys from a ResultSet based on bidirectional entity references and fetches."",
+    ""It processes bidirectional references first, followed by different types of fetches (EntityFetch and CompositeFetch)."",
+    ""For each reference or fetch, it retrieves an initializer and hydrates the entity state using the ResultSet and context.""
+  ],
+  ""uncertainty"": ""The specific behavior of 'hydrateEntityState' and the structure of 'FetchSource' and 'EntityReferenceInitializer' are not clear from the provided code.""
+}","```java
+private void resolveEntityKey(
+        ResultSet resultSet,
+        ResultSetProcessingContextImpl context,
+        FetchSource fetchSource,
+        Map<EntityReference, EntityReferenceInitializer> initializerByEntityReference) throws SQLException {
+    
+    // Resolve bidirectional entity references first
+    for (BidirectionalEntityReference bidirectionalRef : fetchSource.getBidirectionalEntityReferences()) {
+        EntityReferenceInitializer targetInitializer = initializerByEntityReference.get(
+                bidirectionalRef.getTargetEntityReference()
+        );
+        resolveEntityKey(resultSet, context, targetInitializer, initializerByEntityReference);
+        targetInitializer.hydrateEntityState(resultSet, context);
+    }
+
+    for (Fetch fetch : fetchSource.getFetches()) {
+        if (fetch instanceof EntityFetch) {
+            EntityFetch entityFetch = (EntityFetch) fetch;
+            EntityReferenceInitializer entityInitializer = initializerByEntityReference.get(entityFetch);
+            if (entityInitializer != null) {
+                resolveEntityKey(resultSet, context, entityInitializer, initializerByEntityReference);
+                entityInitializer.hydrateEntityState(resultSet, context);
+            }
+        } else if (fetch instanceof CompositeFetch) {
+            resolveEntityKey(resultSet, context, (CompositeFetch) fetch, initializerByEntityReference);
+        }
+    }
+}
+```"
+sample_73,3.510204081632653,2.0,2.0,0.691089108910891,1.5445544554455448,1.8451485148514855,"{
+  ""layout_score"": 2,
+  ""notes"": [
+    ""Inconsistent indentation levels"",
+    ""Excessive blank lines"",
+    ""Line length variation is not optimal"",
+    ""Lack of alignment in method parameters""
+  ]
+}","{
+  ""semantic_score"": 2,
+  ""summary"": [
+    ""The code appears to handle exceptions but does not provide any specific error handling logic."",
+    ""It includes a sleep function that pauses execution for 1000 milliseconds."",
+    ""It performs a click action on a web element identified by an XPath expression.""
+  ],
+  ""uncertainty"": ""The purpose of the exception handling and the context of the click action are unclear.""
+}","```java
+try {
+    // Code logic here
+} catch (Exception exception) {
+    // Handle exception if needed
+}
+
+Thread.sleep(1000);
+
+String knowledgeBaseArticleLocator = ""//div[@title='Knowledge Base Article']/p/a"";
+String addButtonLabel = RuntimeVariables.replace(""Add"");
+selenium.clickAt(knowledgeBaseArticleLocator, addButtonLabel);
+```"
+sample_132,3.5371900826446283,3.0,4.0,0.24904214559386972,3.7547892720306515,3.586628352490422,"{
+  ""layout_score"": 3,
+  ""notes"": [
+    ""Inconsistent indentation levels"",
+    ""Line lengths are acceptable but could be more uniform"",
+    ""Trailing spaces present on some lines"",
+    ""Blank lines are used but could be more effectively spaced""
+  ]
+}","{
+  ""semantic_score"": 4,
+  ""summary"": [
+    ""A button panel is created and a cancel button is added to it."",
+    ""The default button for the root pane is set to 'ok'."",
+    ""The button panel is added to the southern region of a layout.""
+  ],
+  ""uncertainty"": ""No context is provided for the purpose of the buttons or the panel.""
+}","```java
+btPanel.add(cancelButton);
+getRootPane().setDefaultButton(okButton);
+panel.add(btPanel, BorderLayout.SOUTH);
+```"
+sample_137,3.7355371900826446,3.0,3.0,0.2638297872340426,3.680851063829787,3.2314893617021276,"{
+  ""layout_score"": 3,
+  ""notes"": [
+    ""Inconsistent indentation levels"",
+    ""Line length is acceptable but could be improved"",
+    ""Trailing spaces present on some lines"",
+    ""Blank lines are used but could be more consistent"",
+    ""Alignment of variable declarations could be improved""
+  ]
+}","{
+  ""semantic_score"": 3,
+  ""summary"": [
+    ""Initializes a vector to hold devices."",
+    ""Creates an instance of DeviceFileHandling for reading device data."",
+    ""Iterates through a specified number of times to read class names from input.""
+  ],
+  ""uncertainty"": ""The purpose of 'num' and the structure of 'in' are not clear.""
+}","```java
+        Vector<DeviceIf> deviceList = new Vector<>();
+
+        DeviceFileHandling deviceFileHandler = new DeviceFileHandling();
+
+        for (int index = 0; index < num; index++) {
+            String className = (String) in.readObject();
+```"
+sample_30,3.2519083969465647,3.0,4.0,0.18480138169257343,4.075993091537133,3.695837651122625,"{
+  ""layout_score"": 3,
+  ""notes"": [
+    ""Inconsistent indentation (tabs vs spaces)"",
+    ""Line length varies significantly, some lines are too long"",
+    ""Trailing spaces present in some lines"",
+    ""Blank lines are used but could be more consistent"",
+    ""Alignment of method parameters is inconsistent""
+  ]
+}","{
+  ""semantic_score"": 4,
+  ""summary"": [
+    ""Checks for null 'name' and throws an IllegalArgumentException if true."",
+    ""Adds a new event using the provided name and value."",
+    ""Sets the portlet mode after validating it against allowed modes and checking for a redirect location.""
+  ],
+  ""uncertainty"": ""The context of '_redirectLocation' and '_portletRequestImpl' is not clear, which may affect understanding of the control flow.""
+}","```java
+if (name == null) {
+    throw new IllegalArgumentException(""Name cannot be null"");
+}
+
+_events.add(new EventImpl(name.getLocalPart(), name, value));
+}
+
+public void setEvent(String eventName, Serializable eventValue) {
+    if (eventName == null) {
+        throw new IllegalArgumentException(""Event name cannot be null"");
+    }
+
+    setEvent(new QName(getDefaultNamespace(), eventName), eventValue);
+}
+
+public void setPortletMode(PortletMode newPortletMode) throws PortletModeException {
+    if (_redirectLocation != null) {
+        throw new IllegalStateException(""Redirect location is already set"");
+    }
+
+    if (!_portletRequestImpl.isPortletModeAllowed(newPortletMode)) {
+        throw new PortletModeException(newPortletMode.toString(), newPortletMode);
+    }
+
+    try {
+        _portletMode = PortalUtil.updatePortletMode(
+            _portletName, _user, _layout, newPortletMode,
+            _portletRequestImpl.getHttpServletRequest());
+```"
+sample_72,2.5851063829787235,2.0,3.0,0.1579993375289831,4.210003312355084,3.0814011262007286,"{
+  ""layout_score"": 2,
+  ""notes"": [
+    ""Inconsistent indentation levels"",
+    ""Long lines exceed typical length limits"",
+    ""Excessive blank lines between code blocks"",
+    ""Lack of alignment in method calls"",
+    ""Trailing spaces present in some lines""
+  ]
+}","{
+  ""semantic_score"": 3,
+  ""summary"": [
+    ""The code attempts to wait for a specific UI element to become visible, with a timeout of 90 seconds."",
+    ""It asserts that the text of a specific element matches 'Basic Document' before clicking it."",
+    ""The code then uploads a document by filling out a form with a file path, title, and description, and finally clicks the 'Publish' button."",
+    ""It waits for a success message to appear, indicating the document was published.""
+  ],
+  ""uncertainty"": ""The use of 'RuntimeVariables.replace' is unclear without context on its purpose or implementation.""
+}","```java
+RuntimeVariables.replace(""Add"");
+
+for (int timeoutCounter = 0; ; timeoutCounter++) {
+    if (timeoutCounter >= 90) {
+        fail(""timeout"");
+    }
+
+    try {
+        if (selenium.isVisible(""//div[@class='lfr-component lfr-menu-list']/ul/li[4]/a"")) {
+            break;
+        }
+    } catch (Exception e) {
+        // Ignored
+    }
+
+    Thread.sleep(1000);
+}
+
+assertEquals(RuntimeVariables.replace(""Basic Document""),
+    selenium.getText(""//div[@class='lfr-component lfr-menu-list']/ul/li[4]/a""));
+
+selenium.clickAt(""//div[@class='lfr-component lfr-menu-list']/ul/li[4]/a"",
+    RuntimeVariables.replace(""Basic Document""));
+
+selenium.waitForPageToLoad(""30000"");
+loadRequiredJavaScriptModules();
+
+selenium.type(""//input[@id='_20_file']"",
+    RuntimeVariables.replace(""L:\\portal\\build\\portal-web\\test\\com\\liferay\\portalweb\\portlet\\documentlibrary\\dependencies\\test_document.txt""));
+
+selenium.type(""//input[@id='_20_title']"",
+    RuntimeVariables.replace(""DL Folder Document Title""));
+
+selenium.type(""//textarea[@id='_20_description']"",
+    RuntimeVariables.replace(""DL Folder Document Description""));
+
+selenium.clickAt(""//input[@value='Publish']"",
+    RuntimeVariables.replace(""Publish""));
+
+selenium.waitForPageToLoad(""30000"");
+loadRequiredJavaScriptModules();
+
+for (int timeoutCounter = 0; ; timeoutCounter++) {
+    if (timeoutCounter >= 90) {
+        fail(""timeout"");
+    }
+
+    try {
+        if (selenium.isVisible(""//div[@class='portlet-msg-success']"")) {
+            break;
+        }
+    } catch (Exception e) {
+        // Ignored
+    }
+}
+```"
+sample_70,3.59375,3.0,4.0,0.12,4.4,3.806,"{
+  ""layout_score"": 3,
+  ""notes"": [
+    ""Inconsistent indentation (tabs vs spaces)"",
+    ""Line length is acceptable but could be improved for readability"",
+    ""Trailing spaces present in some lines"",
+    ""Blank lines are used but could be more consistent"",
+    ""No alignment issues noted""
+  ]
+}","{
+  ""semantic_score"": 4,
+  ""summary"": [
+    ""Iterates over a collection of KaleoTimer models."",
+    ""Converts each model to a SOAP model using the toSoapModel method."",
+    ""Returns an array of the converted SOAP models.""
+  ],
+  ""uncertainty"": ""The purpose of the KaleoTimerSoap constructor is unclear as it is empty.""
+}","```java
+for (KaleoTimer timer : models) {
+    soapModels.add(convertToSoapModel(timer));
+}
+
+return soapModels.toArray(new KaleoTimerSoap[soapModels.size()]);
+}
+
+public KaleoTimerSoap() {
+}
+```"
+sample_94,3.1277777777777778,3.0,4.0,0.11688311688311692,4.415584415584416,3.8112987012987016,"{
+  ""layout_score"": 3,
+  ""notes"": [
+    ""Inconsistent indentation levels"",
+    ""Line lengths are acceptable but could be more uniform"",
+    ""No trailing spaces detected"",
+    ""Blank lines are missing for better separation"",
+    ""Alignment of method parameters is inconsistent""
+  ]
+}","{
+  ""semantic_score"": 4,
+  ""summary"": [
+    ""Defines methods for handling portlet requests and responses in a Liferay environment."",
+    ""Includes a method to generate a URL for exporting data."",
+    ""Provides a method to retrieve the title of a URL.""
+  ],
+  ""uncertainty"": ""The context of how these methods are used or their specific implementations is not provided.""
+}","```java
+LiferayPortletRequest liferayPortletRequest,
+LiferayPortletResponse liferayPortletResponse) throws Exception;
+
+public PortletURL createExportURL(
+        LiferayPortletRequest liferayPortletRequest,
+        LiferayPortletResponse liferayPortletResponse) throws Exception;
+
+public String fetchUrlTitle();
+```"
+sample_369,2.888888888888889,3.0,3.0,0.522683293915287,2.386583530423565,2.791438400344012,"{
+  ""layout_score"": 3,
+  ""notes"": [
+    ""Inconsistent indentation (tabs vs spaces)"",
+    ""Long lines exceed typical length limits"",
+    ""Lack of blank lines to separate logical sections"",
+    ""Trailing spaces present in some lines"",
+    ""No alignment of similar statements""
+  ]
+}","{
+  ""semantic_score"": 3,
+  ""summary"": [
+    ""The method processes a list of XML elements to extract and configure annotations related to 'element-collection'."",
+    ""It checks for specific element names and applies various helper methods to gather attributes and settings."",
+    ""Annotations are created and added to the provided annotation list based on the processed elements.""
+  ],
+  ""uncertainty"": ""The purpose of some helper methods and the overall context of how this method fits into the larger application is not clear.""
+}","```java
+/**
+ * As per sections 12.2.3.23.9, 12.2.4.8.9, and 12.2.5.3.6 of the JPA 2.0
+ * specification, the element-collection subelement completely overrides the
+ * mapping for the specified field or property. Thus, any methods which
+ * might in some contexts merge with annotations must not do so in this
+ * context.
+ */
+private void processElementCollection(List<Annotation> annotations, XMLContext.Default defaults) {
+    for (Element element : elementsForProperty) {
+        if (""element-collection"".equals(element.getName())) {
+            AnnotationDescriptor annotationDescriptor = new AnnotationDescriptor(ElementCollection.class);
+            addTargetClass(element, annotationDescriptor, ""target-class"", defaults);
+            extractFetchType(annotationDescriptor, element);
+            extractOrderBy(annotations, element);
+            extractOrderColumn(annotations, element);
+            extractMapKey(annotations, element);
+            extractMapKeyClass(annotations, element, defaults);
+            extractMapKeyTemporal(annotations, element);
+            extractMapKeyEnumerated(annotations, element);
+            extractMapKeyColumn(annotations, element);
+            buildMapKeyJoinColumns(annotations, element);
+            
+            Annotation columnAnnotation = getColumn(element.element(""column""), false, element);
+            addIfNotNull(annotations, columnAnnotation);
+            
+            extractTemporal(annotations, element);
+            extractEnumerated(annotations, element);
+            extractLob(annotations, element);
+            
+            List<AttributeOverride> attributeOverrides = new ArrayList<>();
+            attributeOverrides.addAll(buildAttributeOverrides(element, ""map-key-attribute-override""));
+            attributeOverrides.addAll(buildAttributeOverrides(element, ""attribute-override""));
+            
+            Annotation mergedAttributes = mergeAttributeOverrides(defaults, attributeOverrides, false);
+            addIfNotNull(annotations, mergedAttributes);
+            
+            Annotation associationOverrides = getAssociationOverrides(element, defaults, false);
+            addIfNotNull(annotations, associationOverrides);
+            
+            extractCollectionTable(annotations, element, defaults);
+            annotations.add(AnnotationFactory.create(annotationDescriptor));
+            extractAccessType(annotations, element);
+        }
+    }
+}
+```"
+sample_90,3.7096774193548394,4.0,4.0,0.06413994169096215,4.679300291545189,4.230962099125365,"{
+  ""layout_score"": 4,
+  ""notes"": [
+    ""Consistent indentation throughout the code."",
+    ""Line length is reasonable and does not exceed typical limits."",
+    ""No trailing spaces detected."",
+    ""Blank lines are used appropriately for separation."",
+    ""Alignment is consistent, but could improve with additional blank lines for readability.""
+  ]
+}","{
+  ""semantic_score"": 4,
+  ""summary"": [
+    ""The code is a test case for adding a front page in a web application."",
+    ""It extends a base test case class and uses Selenium for browser automation."",
+    ""The test opens the home page of a guest user.""
+  ],
+  ""uncertainty"": ""The purpose of 'loadRequiredJavaScriptModules()' is not clear without additional context.""
+}","```java
+import com.liferay.portalweb.portal.BaseTestCase;
+import com.liferay.portalweb.portal.util.RuntimeVariables;
+
+/**
+ * @author Brian Wing Shun Chan
+ */
+public class AddFrontPageTest extends BaseTestCase {
+    public void testAddFrontPage() throws Exception {
+        selenium.open(""/web/guest/home/"");
+        loadRequiredJavaScriptModules();
+    }
+}
+```"
+sample_327,3.888888888888889,3.0,4.0,0.7455851541454654,1.2720742292726728,2.7425052379527086,"{
+  ""layout_score"": 3,
+  ""notes"": [
+    ""Inconsistent indentation levels (tabs vs spaces)"",
+    ""Long lines exceed typical length limits, affecting readability"",
+    ""Lack of blank lines between logical sections of code"",
+    ""Trailing spaces present in some lines"",
+    ""Comments are not aligned with code blocks""
+  ]
+}","{
+  ""semantic_score"": 4,
+  ""summary"": [
+    ""The function determines the appropriate entity loader based on various conditions."",
+    ""It checks for a custom query loader, enabled filters, internal fetch profiles, and entity graphs."",
+    ""The function prioritizes conditions in a clear order, returning different loaders based on the session state and lock options.""
+  ],
+  ""uncertainty"": ""The specific behavior of methods like 'isAffectedByEnabledFilters' and 'createEntityLoader' is not clear without additional context.""
+}","```java
+private UniqueEntityLoader getLoaderBasedOnOptions(LockOptions lockOptions, SessionImplementor session) {
+    if (queryLoader != null) {
+        // Use the custom query loader specified by the user
+        return queryLoader;
+    } 
+    
+    if (isAffectedByEnabledFilters(session)) {
+        // Filters affect the rows returned, so they take precedence
+        return createEntityLoader(lockOptions, session.getLoadQueryInfluencers());
+    } 
+    
+    if (hasInternalFetchProfile(session) && isLockModeUpgrade(lockOptions)) {
+        // Check for an internal fetch profile for special loading needs
+        return (UniqueEntityLoader) getLoaders().get(session.getLoadQueryInfluencers().getInternalFetchProfile());
+    } 
+    
+    if (isAffectedByEnabledFetchProfiles(session)) {
+        // Adjust the SQL query based on session influencers
+        return createEntityLoader(lockOptions, session.getLoadQueryInfluencers());
+    } 
+    
+    if (isAffectedByEntityGraph(session)) {
+        return createEntityLoader(lockOptions, session.getLoadQueryInfluencers());
+    } 
+    
+    if (isTimeoutSet(lockOptions)) {
+        return createEntityLoader(lockOptions, session.getLoadQueryInfluencers());
+    } 
+    
+    return (UniqueEntityLoader) getLoaders().get(lockOptions.getLockMode());
+}
+
+private boolean hasInternalFetchProfile(SessionImplementor session) {
+    return session.getLoadQueryInfluencers().getInternalFetchProfile() != null;
+}
+
+private boolean isLockModeUpgrade(LockOptions lockOptions) {
+    return LockMode.UPGRADE.greaterThan(lockOptions.getLockMode());
+}
+
+private boolean isTimeoutSet(LockOptions lockOptions) {
+    return lockOptions.getTimeOut() != LockOptions.WAIT_FOREVER;
+}
+```"
+sample_413,3.7777777777777777,3.0,4.0,0.3535528596187175,3.2322357019064123,3.4089601386481805,"{
+  ""layout_score"": 3,
+  ""notes"": [
+    ""Inconsistent indentation; mixed use of tabs/spaces may be present."",
+    ""Line length is acceptable but could be improved for readability."",
+    ""Trailing spaces found at the end of some lines."",
+    ""Blank lines are absent; could improve separation of logical blocks."",
+    ""Alignment of parameters in the 'create' method could be improved.""
+  ]
+}","{
+  ""semantic_score"": 4,
+  ""summary"": [
+    ""The method processes a list of primary key join columns."",
+    ""If the list is not empty and contains one item, it parses that item."",
+    ""If the list contains multiple items, it creates a new structure with those items."",
+    ""Returns null if the list is empty.""
+  ],
+  ""uncertainty"": ""The purpose of 'nestedPrimaryKeyJoinColumnList' and 'create' is not clear without additional context.""
+}","```java
+protected AnnotationInstance parsePrimaryKeyJoinColumnList(
+        List<JaxbPrimaryKeyJoinColumn> primaryKeyJoinColumns, 
+        AnnotationTarget target) {
+    
+    if (MockHelper.isNotEmpty(primaryKeyJoinColumns)) {
+        if (primaryKeyJoinColumns.size() == 1) {
+            return parsePrimaryKeyJoinColumn(primaryKeyJoinColumns.get(0), target);
+        } else {
+            return create(
+                    PRIMARY_KEY_JOIN_COLUMNS,
+                    target,
+                    nestedPrimaryKeyJoinColumnList(""value"", primaryKeyJoinColumns, null)
+            );
+        }
+    }
+
+    return null;
+}
+```"
+sample_9,3.324110671936759,3.0,3.0,0.4364471669218989,2.8177641653905057,2.938039816232772,"{
+  ""layout_score"": 3,
+  ""notes"": [
+    ""Inconsistent indentation levels (tabs vs spaces)"",
+    ""Long lines exceed typical length limits"",
+    ""Excessive blank lines between code blocks"",
+    ""Misalignment in method calls and parameters"",
+    ""Trailing spaces present in some lines""
+  ]
+}","{
+  ""semantic_score"": 3,
+  ""summary"": [
+    ""The code opens a web page and waits for a specific element to be present before proceeding."",
+    ""It clicks on a link to navigate to a test page and waits for the page to load."",
+    ""It checks for the presence of a specific text and clicks on an application link."",
+    ""It again waits for another element to be present before clicking on it.""
+  ],
+  ""uncertainty"": ""The use of 'RuntimeVariables.replace' is unclear without context on its purpose.""
+}","```java
+selenium.open(""/web/guest/home/"");
+loadRequiredJavaScriptModules();
+
+final int TIMEOUT_SECONDS = 90;
+final int SLEEP_INTERVAL_MS = 1000;
+
+waitForElementPresence(""link=Site Name"", TIMEOUT_SECONDS, SLEEP_INTERVAL_MS);
+
+selenium.clickAt(""link=Site Name"", RuntimeVariables.replace(""Site Name""));
+selenium.waitForPageToLoad(""30000"");
+loadRequiredJavaScriptModules();
+
+selenium.clickAt(""link=Web Content Display Test Page"", 
+    RuntimeVariables.replace(""Web Content Display Test Page""));
+selenium.waitForPageToLoad(""30000"");
+loadRequiredJavaScriptModules();
+
+assertTrue(selenium.isPartialText(""//a[@id='_145_addApplication']"", ""More""));
+selenium.clickAt(""//a[@id='_145_addApplication']"", RuntimeVariables.replace(""More""));
+
+waitForElementPresence(""//div[@title='Web Content Display']/p/a"", TIMEOUT_SECONDS, SLEEP_INTERVAL_MS);
+
+selenium.clickAt(""//div[@title='Web Content Display']/p/a"", 
+    RuntimeVariables.replace(""Web Content Display""));
+
+private void waitForElementPresence(String locator, int timeoutSeconds, int sleepIntervalMs) {
+    for (int elapsedSeconds = 0; ; elapsedSeconds++) {
+        if (elapsedSeconds >= timeoutSeconds) {
+            fail(""timeout"");
+        }
+
+        try {
+            if (selenium.isElementPresent(locator)) {
+                break;
+            }
+        } catch (Exception e) {
+            // Ignored
+        }
+
+        Thread.sleep(sleepIntervalMs);
+    }
+}
+```"
+sample_247,3.7777777777777777,4.0,4.0,0.8155304411228582,0.9223477943857089,2.953598250091141,"{
+  ""layout_score"": 4,
+  ""notes"": [
+    ""Consistent indentation throughout the code."",
+    ""Line lengths are mostly reasonable, but some lines could be shortened for better readability."",
+    ""No trailing spaces detected."",
+    ""Blank lines are used effectively to separate logical sections."",
+    ""Alignment of code blocks is consistent.""
+  ]
+}","{
+  ""semantic_score"": 4,
+  ""summary"": [
+    ""The method processes properties from two maps: fieldAccessMap and propertyAccessMap."",
+    ""It checks for the presence of an @Access annotation on each property to determine its access type."",
+    ""Depending on the access type (FIELD or PROPERTY), it updates the corresponding access map."",
+    ""Debug logs are generated for cases where the access type annotation has no effect.""
+  ],
+  ""uncertainty"": ""The purpose of the overall class and how these access maps are used is not clear from this method alone.""
+}","```java
+private void evaluateFieldAndPropertyAccess() {
+    updateFieldAccess();
+    updatePropertyAccess();
+}
+
+private void updateFieldAccess() {
+    for (XProperty property : fieldAccessMap.values()) {
+        Access accessAnnotation = property.getAnnotation(Access.class);
+        if (accessAnnotation == null) {
+            continue;
+        }
+
+        AccessType accessType = AccessType.getAccessStrategy(accessAnnotation.value());
+        if (accessType == AccessType.FIELD) {
+            propertyAccessMap.put(property.getName(), property);
+        } else {
+            LOG.debug(""Placing @Access(AccessType.FIELD) on a field has no effect."");
+        }
+    }
+}
+
+private void updatePropertyAccess() {
+    for (XProperty property : propertyAccessMap.values()) {
+        Access accessAnnotation = property.getAnnotation(Access.class);
+        if (accessAnnotation == null) {
+            continue;
+        }
+
+        AccessType accessType = AccessType.getAccessStrategy(accessAnnotation.value());
+        if (accessType == AccessType.PROPERTY) {
+            fieldAccessMap.put(property.getName(), property);
+        } else {
+            LOG.debug(""Placing @Access(AccessType.PROPERTY) on a field has no effect."");
+        }
+    }
+}
+```"
+sample_196,3.487603305785124,4.0,4.0,0.6182336182336182,1.908831908831909,3.2890028490028493,"{
+  ""layout_score"": 4,
+  ""notes"": [
+    ""Consistent indentation"",
+    ""Line length is acceptable"",
+    ""No trailing spaces"",
+    ""Blank lines used appropriately"",
+    ""Could improve alignment for better readability""
+  ]
+}","{
+  ""semantic_score"": 4,
+  ""summary"": [
+    ""Writes the class name of the device's driver to the output."",
+    ""Writes the name of the device to the output."",
+    ""Calls a method to write additional data from the device to the output.""
+  ],
+  ""uncertainty"": ""The behavior of 'device.writeData(out)' is not clear without additional context on the device class.""
+}","```java
+String driverClassName = device.getDriver().getClass().getName();
+String deviceName = device.getName();
+
+out.writeObject(driverClassName);
+out.writeObject(deviceName);
+
+device.writeData(out);
+```"
+sample_231,4.0,3.0,4.0,0.5013309671694766,2.4933451641526174,3.15773735581189,"{
+  ""layout_score"": 3,
+  ""notes"": [
+    ""Inconsistent indentation (mix of spaces and tabs)"",
+    ""Line length varies significantly, some lines are too long"",
+    ""Trailing spaces present on some lines"",
+    ""Lack of blank lines to separate logical sections"",
+    ""Alignment of method calls could be improved for better readability""
+  ]
+}","{
+  ""semantic_score"": 4,
+  ""summary"": [
+    ""Handles property change events related to project updates."",
+    ""Checks if the changed property is the current project."",
+    ""Updates the title and sets the critiquing root for the designer."",
+    ""Sets the target for the target manager based on the new project's initial target.""
+  ],
+  ""uncertainty"": ""The commented-out lines may indicate incomplete functionality or debugging, which could lead to confusion.""
+}","```java
+public void propertyChange(PropertyChangeEvent event) {
+    final String currentProjectProperty = ProjectManager.CURRENT_PROJECT_PROPERTY_NAME;
+
+    if (event.getPropertyName().equals(currentProjectProperty)) {
+        Project newProject = (Project) event.getNewValue();
+
+        if (newProject != null) {
+            titleHandler.buildTitle(newProject.getName(), null);
+            Designer.setCritiquingRoot(newProject);
+            TargetManager.getInstance().setTarget(newProject.getInitialTarget());
+        }
+    }
+}
+```"
+sample_192,2.8595041322314048,3.0,4.0,0.19799498746867172,4.010025062656641,3.673408521303258,"{
+  ""layout_score"": 3,
+  ""notes"": [
+    ""Inconsistent indentation (4 spaces vs. 8 spaces)"",
+    ""Line length is acceptable but could be improved for readability"",
+    ""Trailing spaces present in some lines"",
+    ""Lack of blank lines to separate logical sections""
+  ]
+}","{
+  ""semantic_score"": 4,
+  ""summary"": [
+    ""The method customizes the rendering of list cells in a JList component."",
+    ""It casts the result of a superclass method to a JLabel for further customization."",
+    ""It checks if the value is an instance of DeviceIf to handle specific rendering logic.""
+  ],
+  ""uncertainty"": ""The code snippet is incomplete, so the full behavior and rendering logic for DeviceIf is unclear.""
+}","```java
+public Component getListCellRendererComponent(JList<?> list, Object value, int index, boolean isSelected, boolean cellHasFocus) {
+    JLabel label = (JLabel) super.getListCellRendererComponent(list, value, index, isSelected, cellHasFocus);
+    
+    if (value instanceof DeviceIf) {
+        DeviceIf device = (DeviceIf) value;
+        // Additional logic for device can be added here
+    }
+    
+    return label;
+}
+```"
+sample_239,4.0,4.0,4.0,0.3487738419618529,3.2561307901907357,3.74708446866485,"{
+  ""layout_score"": 4,
+  ""notes"": [
+    ""Consistent indentation used throughout the code."",
+    ""Line length is reasonable and consistent."",
+    ""No trailing spaces detected."",
+    ""No blank lines present, which could improve readability."",
+    ""Method calls are aligned and easy to follow.""
+  ]
+}","{
+  ""semantic_score"": 4,
+  ""summary"": [
+    ""The code defines a constructor for the Oracle8iDialect class."",
+    ""It initializes the class by calling several methods to register various type mappings and functions."",
+    ""The method names clearly indicate their purpose, contributing to overall readability.""
+  ],
+  ""uncertainty"": ""The specific implementations of the registered mappings and functions are not provided, which may leave some details unclear.""
+}","```java
+/**
+ * Constructs an Oracle8iDialect
+ */
+public Oracle8iDialect() {
+    super();
+    initializeTypeMappings();
+    registerFunctions();
+    registerDefaultProperties();
+}
+
+private void initializeTypeMappings() {
+    registerCharacterTypeMappings();
+    registerNumericTypeMappings();
+    registerDateTimeTypeMappings();
+    registerLargeObjectTypeMappings();
+    registerReverseHibernateTypeMappings();
+}
+```"
+sample_419,3.6666666666666665,3.0,3.0,0.4023809523809524,2.988095238095238,2.9959523809523807,"{
+  ""layout_score"": 3,
+  ""notes"": [
+    ""Inconsistent indentation levels (tabs vs spaces)"",
+    ""Long line length in method call, could be broken up for readability"",
+    ""No blank lines for separation, making it harder to distinguish logical sections""
+  ]
+}","{
+  ""semantic_score"": 3,
+  ""summary"": [
+    ""The method tests the name of a column in a specific class mapping."",
+    ""It uses assertions to compare the expected column name with the actual column name retrieved."",
+    ""The code involves accessing a configuration object and navigating through its structure to get the column name.""
+  ],
+  ""uncertainty"": ""The purpose of the class and the context of the test are not clear without additional information.""
+}","```java
+@Test
+public void shouldReturnCorrectChildIdColumnName() {
+    String expectedColumnName = ""other_id"";
+    String actualColumnName = getChildIdColumnName();
+
+    Assert.assertEquals(expectedColumnName, actualColumnName);
+}
+
+private String getChildIdColumnName() {
+    return ((Column) getCfg()
+            .getClassMapping(""org.hibernate.envers.test.integration.inheritance.joined.primarykeyjoin.ChildPrimaryKeyJoinEntity_AUD"")
+            .getKey()
+            .getColumnIterator()
+            .next()).getName();
+}
+```"
+sample_228,3.111111111111111,3.0,4.0,0.30406950160036583,3.479652491998171,3.4930818472793783,"{
+  ""layout_score"": 3,
+  ""notes"": [
+    ""Inconsistent indentation levels for method parameters and body."",
+    ""Line lengths vary significantly, some are quite long."",
+    ""Trailing spaces are present in some lines."",
+    ""Lack of blank lines to separate logical sections of code."",
+    ""No alignment of similar statements or blocks.""
+  ]
+}","{
+  ""semantic_score"": 4,
+  ""summary"": [
+    ""The method evaluates an expression and converts the result to a string."",
+    ""It uses a scratch binding to store the context of 'self' and retrieves values based on the expression."",
+    ""The method handles model elements and expressions, providing default names or bodies when necessary."",
+    ""Results are concatenated into a string with a specified separator.""
+  ],
+  ""uncertainty"": ""The purpose of the 'eval' method and the context of 'self' are not clear from this snippet.""
+}","```java
+protected synchronized String evaluateToString(
+        Object context,
+        String expression,
+        String separator) throws ExpansionException {
+
+    _scratchBindings.put(""self"", context);
+    List<Object> values = eval(_scratchBindings, expression);
+    _strBuf.setLength(0);
+    
+    Iterator<Object> iterator = values.iterator();
+    while (iterator.hasNext()) {
+        Object value = iterator.next();
+        
+        if (Model.getFacade().isAModelElement(value)) {
+            value = Model.getFacade().getName(value);
+            if (value.isEmpty()) {
+                value = Translator.localize(""misc.name.anon"");
+            }
+        }
+        
+        if (Model.getFacade().isAExpression(value)) {
+            value = Model.getFacade().getBody(value);
+            if (value.isEmpty()) {
+                value = ""(unspecified)"";
+            }
+        }
+        
+        if (!value.isEmpty()) {
+            _strBuf.append(value);
+            if (iterator.hasNext()) {
+                _strBuf.append(separator);
+            }
+        }
+    }
+    
+    return _strBuf.toString();
+}
+```"
+sample_55,3.401639344262295,3.0,3.0,0.174468085106383,4.127659574468085,3.383404255319149,"{
+  ""layout_score"": 3,
+  ""notes"": [
+    ""Inconsistent indentation (tabs vs spaces)"",
+    ""Line length is acceptable but could be improved for readability"",
+    ""Trailing spaces present on some lines"",
+    ""Lack of blank lines to separate logical blocks"",
+    ""Alignment of braces and statements could be improved""
+  ]
+}","{
+  ""semantic_score"": 3,
+  ""summary"": [
+    ""The code manages a cache of ObjectNames associated with a key."",
+    ""It checks if an ObjectName exists in the cache and unregisters it if not."",
+    ""If the ObjectName is found, it removes the entry from the cache.""
+  ],
+  ""uncertainty"": ""The context of _mBeanServer and defaultObjectName is unclear, which may affect understanding.""
+}","```java
+throws InstanceNotFoundException, MBeanRegistrationException {
+
+    synchronized (_objectNameCache) {
+        ObjectName cachedObjectName = _objectNameCache.get(objectNameCacheKey);
+
+        if (cachedObjectName == null) {
+            _mBeanServer.unregisterMBean(defaultObjectName);
+        } else {
+            _objectNameCache.remove(objectNameCacheKey);
+        }
+    }
+}
+```"
+sample_354,3.7777777777777777,3.0,4.0,0.2707052970441908,3.6464735147790464,3.549800995024876,"{
+  ""layout_score"": 3,
+  ""notes"": [
+    ""Inconsistent indentation (tabs vs spaces)"",
+    ""Long lines exceed typical length limits"",
+    ""Excessive comments may reduce readability"",
+    ""Lack of blank lines between logical sections"",
+    ""Trailing spaces present in some lines""
+  ]
+}","{
+  ""semantic_score"": 4,
+  ""summary"": [
+    ""Tests a bidirectional relationship between Employee and JobInfo using JPA annotations."",
+    ""Demonstrates the use of the mappedBy element in a OneToMany relationship."",
+    ""Validates that the job description is consistent in both directions of the relationship.""
+  ],
+  ""uncertainty"": ""The context of the test (e.g., framework specifics) may not be clear to all readers.""
+}","```java
+@Test
+@TestForIssue(jiraKey = ""HHH-4685"")
+public void testOneToManyEmbeddableBiDirectionalDotNotationInMappedBy() throws Exception {
+    // Section 11.1.26
+    // The ManyToOne annotation may be used within an embeddable class to specify a relationship from the embeddable
+    // class to an entity class. If the relationship is bidirectional, the non-owning OneToMany entity side must use the
+    // mappedBy element of the OneToMany annotation to specify the relationship field or property of the embeddable field
+    // or property on the owning side of the relationship. The dot (""."") notation syntax must be used in the mappedBy
+    // element to indicate the relationship attribute within the embedded attribute. The value of each identifier used
+    // with the dot notation is the name of the respective embedded field or property.
+
+    Session session = openSession();
+    session.getTransaction().begin();
+
+    Employee employee = new Employee();
+    JobInfo jobInfo = new JobInfo();
+    jobInfo.setJobDescription(""Sushi Chef"");
+
+    ProgramManager programManager = new ProgramManager();
+    Collection<Employee> employeeList = new ArrayList<>();
+    employeeList.add(employee);
+    programManager.setManages(employeeList);
+    jobInfo.setPm(programManager);
+    employee.setJobInfo(jobInfo);
+
+    session.persist(employee);
+    session.getTransaction().commit();
+    session.close();
+
+    session = openSession();
+    session.getTransaction().begin();
+
+    employee = (Employee) session.get(Employee.class, employee.getId());
+    assertEquals(""same job in both directions"",
+                 employee.getJobInfo().getJobDescription(),
+                 employee.getJobInfo().getPm().getManages().iterator().next().getJobInfo().getJobDescription());
+
+    session.getTransaction().commit();
+    session.close();
+}
+```"
+sample_56,2.676348547717842,2.0,3.0,0.12156448202959835,4.392177589852008,3.1433403805496827,"{
+  ""layout_score"": 2,
+  ""notes"": [
+    ""Inconsistent indentation levels"",
+    ""Long lines exceed typical length limits"",
+    ""Trailing spaces present"",
+    ""Lack of blank lines for separation"",
+    ""Misalignment in method calls""
+  ]
+}","{
+  ""semantic_score"": 3,
+  ""summary"": [
+    ""The code automates interactions with a web application using Selenium."",
+    ""It navigates to the Control Panel and Sites sections, waits for pages to load, and searches for a community."",
+    ""It checks for the presence of a specific element and attempts to click on it if found.""
+  ],
+  ""uncertainty"": ""The purpose of the 'label' variable and the 'continue' statement is unclear without additional context.""
+}","```java
+selenium.clickAt(""link=Control Panel"", RuntimeVariables.replace(""Control Panel""));
+selenium.waitForPageToLoad(""30000"");
+loadRequiredJavaScriptModules();
+
+selenium.clickAt(""link=Sites"", RuntimeVariables.replace(""Sites""));
+selenium.waitForPageToLoad(""30000"");
+loadRequiredJavaScriptModules();
+
+selenium.type(""//input[@id='_134_name']"", RuntimeVariables.replace(""Community""));
+selenium.clickAt(""//input[@value='Search']"", RuntimeVariables.replace(""Search""));
+selenium.waitForPageToLoad(""30000"");
+loadRequiredJavaScriptModules();
+
+boolean isCommunityPresent = selenium.isElementPresent(""//span[@title='Actions']/ul/li/strong/a/span"");
+
+if (!isCommunityPresent) {
+    label = 2;
+    continue;
+}
+
+selenium.clickAt(""//span[@title='Actions']/ul/li/strong/a/span"", RuntimeVariables.replace(""Actions""));
+
+for (int secondsElapsed = 0; ; secondsElapsed++) {
+    if (secondsElapsed >= 90) {
+        fail(""timeout"");
+    }
+}
+```"
+sample_297,4.444444444444445,3.0,4.0,0.5992063492063492,2.003968253968254,2.9913492063492066,"{
+  ""layout_score"": 3,
+  ""notes"": [
+    ""Inconsistent indentation (tabs vs spaces)"",
+    ""Line length is acceptable but could be improved for readability"",
+    ""No blank lines to separate logical sections of code"",
+    ""Trailing spaces not present, which is good"",
+    ""Lack of alignment in method parameters and calls""
+  ]
+}","{
+  ""semantic_score"": 4,
+  ""summary"": [
+    ""The code tests the behavior of an empty 'IN' clause in a query against a 'Human' entity."",
+    ""A 'Human' object is created and saved to the session with a nickname 'NONE'."",
+    ""The query checks for 'Human' entities with nicknames in an empty list, expecting zero results."",
+    ""The created 'Human' object is deleted after the test.""
+  ],
+  ""uncertainty"": ""The use of 'NONE' as a nickname may require clarification on its significance.""
+}","```java
+@Test
+@TestForIssue(jiraKey = ""HHH-2045"")
+@RequiresDialect(H2Dialect.class)
+public void testEmptyInList() {
+    Human human = createAndSaveHuman(""Lukasz"", null, ""Antoniak"", ""NONE"");
+
+    List<?> results = fetchHumansWithEmptyNickNameList();
+    assertEquals(0, results.size());
+
+    deleteHuman(human);
+}
+
+private Human createAndSaveHuman(String firstName, String middleName, String lastName, String nickName) {
+    Session session = openSession();
+    session.beginTransaction();
+    
+    Human human = new Human();
+    human.setName(new Name(firstName, middleName, lastName));
+    human.setNickName(nickName);
+    
+    session.save(human);
+    session.getTransaction().commit();
+    session.close();
+    
+    return human;
+}
+
+private List<?> fetchHumansWithEmptyNickNameList() {
+    Session session = openSession();
+    session.beginTransaction();
+    
+    List<?> results = session.createQuery(""from Human h where h.nickName in ()"").list();
+    
+    session.getTransaction().commit();
+    session.close();
+    
+    return results;
+}
+
+private void deleteHuman(Human human) {
+    Session session = openSession();
+    session.beginTransaction();
+    
+    session.delete(human);
+    
+    session.getTransaction().commit();
+    session.close();
+}
+```"
+sample_271,3.4444444444444446,3.0,4.0,0.5588121866563825,2.2059390667180874,3.06001928268415,"{
+    ""layout_score"": 3,
+    ""notes"": [
+        ""Inconsistent indentation levels (mix of spaces and tabs)"",
+        ""Long lines exceed typical length limits, reducing readability"",
+        ""Excessive blank lines between comments and code"",
+        ""Trailing spaces present in some lines"",
+        ""Misalignment of comments and code blocks""
+    ]
+}","{
+  ""semantic_score"": 4,
+  ""summary"": [
+    ""The method saves keyboard shortcuts based on the provided actions array."",
+    ""It checks if the current shortcut is null or different from the default shortcut to determine if it should save or remove the shortcut."",
+    ""Uses a configuration utility to set or remove the shortcut in a configuration file.""
+  ],
+  ""uncertainty"": ""The purpose of the 'shortcutHash' and the 'Action' class is not fully clear without additional context.""
+}","```java
+/**
+ * Saves the given actions in the configuration file
+ * 
+ * @param actionsArray the actions array
+ */
+public static void saveShortcuts(Action[] actionsArray) {
+    for (Action action : actionsArray) {
+        Action existingAction = (Action) shortcutHash.get(action.getKey());
+        
+        if (action.getCurrentShortcut() == null && action.getDefaultShortcut() != null) {
+            // Save the default action if it was voided
+            Configuration.setString(Configuration.makeKey(existingAction.getKey()), """");
+        } else if (action.getCurrentShortcut() != null && 
+                   !action.getCurrentShortcut().equals(action.getDefaultShortcut())) {
+            // Save the non-default current shortcut
+            String formattedShortcut = KeyEventUtils.formatKeyStroke(action.getCurrentShortcut());
+            Configuration.setString(Configuration.makeKey(existingAction.getKey()), formattedShortcut);
+        } else {
+            // Remove the action if it is not going to be saved
+            Configuration.removeKey(Configuration.makeKey(existingAction.getKey()));
+        }
+    }
+}
+```"
+sample_79,2.818713450292398,2.0,3.0,0.268141592920354,3.65929203539823,2.8941592920353982,"{
+  ""layout_score"": 2,
+  ""notes"": [
+    ""Inconsistent indentation levels."",
+    ""Long lines that exceed typical length limits."",
+    ""Excessive blank lines between code blocks."",
+    ""Trailing spaces present in some lines."",
+    ""Misalignment of method parameters.""
+  ]
+}","{
+  ""semantic_score"": 3,
+  ""summary"": [
+    ""Checks if Xuggler is enabled or if the file version has audio."",
+    ""Generates a preview if conditions are met, handling file retrieval and temporary file management."",
+    ""Logs errors during audio generation and ensures cleanup of temporary files.""
+  ],
+  ""uncertainty"": ""The purpose of the Xuggler and its relation to audio generation is not clearly defined.""
+}","```java
+if (!isXugglerEnabled() || hasAudio(fileVersion)) {
+    return;
+}
+
+if (shouldGeneratePreview(fileVersion)) {
+    File audioFile = null;
+
+    if (fileVersion instanceof LiferayFileVersion) {
+        try {
+            LiferayFileVersion liferayFileVersion = (LiferayFileVersion) fileVersion;
+            audioFile = liferayFileVersion.getFile(false);
+        } catch (UnsupportedOperationException e) {
+            // Handle exception if needed
+        }
+    }
+
+    if (audioFile == null) {
+        InputStream contentStream = fileVersion.getContentStream(false);
+        FileUtil.write(audioTempFile, contentStream);
+        audioFile = audioTempFile;
+    }
+
+    try {
+        generateAudioXuggler(fileVersion, audioFile, previewTempFile);
+    } catch (Exception e) {
+        _log.error(e, e);
+    }
+} 
+} catch (NoSuchFileEntryException e) {
+    // Handle exception if needed
+} finally {
+    _fileVersionIds.remove(fileVersion.getFileVersionId());
+    FileUtil.delete(audioTempFile);
+    FileUtil.delete(previewTempFile);
+}
+
+private void generateAudioXuggler(FileVersion fileVersion, File srcFile, File destFile) throws Exception {
+    // Implementation here
+}
+```"
+sample_410,3.7777777777777777,4.0,4.0,0.6376917457998539,1.8115412710007306,3.2559240321402485,"{
+  ""layout_score"": 4,
+  ""notes"": [
+    ""Consistent indentation throughout the method"",
+    ""Line lengths are reasonable and consistent"",
+    ""No trailing spaces detected"",
+    ""Blank lines are used appropriately to separate logical sections"",
+    ""Minor improvement could be made in aligning method calls for better readability""
+  ]
+}","{
+  ""semantic_score"": 4,
+  ""summary"": [
+    ""The method resets the usage state of regions for both local and remote cache access listeners."",
+    ""It retrieves modification and access information for two specific classes: StandardQueryCache and Account."",
+    ""The method logs a message indicating that the region usage state has been cleared.""
+  ],
+  ""uncertainty"": ""The purpose of the CacheAccessListener and the specific implications of resetting the region usage state are not fully explained.""
+}","```java
+protected void resetRegionUsageState(CacheAccessListener localListener, CacheAccessListener remoteListener) {
+    String standardQueryCacheName = StandardQueryCache.class.getName();
+    String accountName = Account.class.getName();
+
+    clearRegionUsage(localListener, standardQueryCacheName);
+    clearRegionUsage(localListener, accountName);
+    
+    clearRegionUsage(remoteListener, standardQueryCacheName);
+    clearRegionUsage(remoteListener, accountName);
+
+    log.info(""Region usage state cleared"");
+}
+
+private void clearRegionUsage(CacheAccessListener listener, String regionName) {
+    listener.getSawRegionModification(regionName);
+    listener.getSawRegionAccess(regionName);
+}
+```"
+sample_116,3.1020408163265305,2.0,3.0,0.31739961759082214,3.4130019120458894,2.8104206500956024,"{
+  ""layout_score"": 2,
+  ""notes"": [
+    ""Inconsistent indentation levels"",
+    ""Line lengths vary significantly, making it hard to read"",
+    ""Trailing spaces present in some lines"",
+    ""Blank lines are missing between logical sections"",
+    ""Lack of alignment in method calls and parameters""
+  ]
+}","{
+  ""semantic_score"": 3,
+  ""summary"": [
+    ""Checks if an 'Advanced' link is visible using Selenium."",
+    ""If the link is not visible, it sets a label to 3 and continues the loop."",
+    ""If the link is visible, it clicks on it and enters a waiting loop for a status select element to become visible."",
+    ""The waiting loop has a timeout of 90 seconds, after which it fails the test.""
+  ],
+  ""uncertainty"": ""The purpose of the 'label' variable and its impact on the control flow is unclear.""
+}","```java
+boolean isAdvancedVisible = selenium.isVisible(""link=Advanced \u00bb"");
+
+if (!isAdvancedVisible) {
+    label = 3;
+    continue;
+}
+
+selenium.clickAt(""link=Advanced \u00bb"", RuntimeVariables.replace(""Advanced""));
+
+case 3:
+
+for (int elapsedSeconds = 0; ; elapsedSeconds++) {
+    if (elapsedSeconds >= 90) {
+        fail(""timeout"");
+    }
+
+    try {
+        if (selenium.isVisible(""//select[@id='_125_status']"")) {
+            break;
+        }
+    } catch (Exception e) {
+        // Ignored
+    }
+
+    Thread.sleep(1000);
+}
+```"
+sample_208,3.231404958677686,3.0,4.0,0.296969696969697,3.515151515151515,3.5051515151515154,"{
+  ""layout_score"": 3,
+  ""notes"": [
+    ""Inconsistent spacing around '=' operator"",
+    ""Lack of blank lines for separation"",
+    ""Line length is acceptable but could be improved for readability"",
+    ""No trailing spaces detected""
+  ]
+}","{
+  ""semantic_score"": 4,
+  ""summary"": [
+    ""The method overrides a parent method to return a message."",
+    ""It uses a StringBuilder to construct a message based on the presence of 'fMessage'."",
+    ""If 'fMessage' is not null, it appends it to the builder before adding a specific string.""
+  ],
+  ""uncertainty"": ""The context of 'fMessage' and its purpose is not clear from the code snippet.""
+}","```java
+@Override
+public String getMessage() {
+    StringBuilder messageBuilder = new StringBuilder();
+    
+    if (fMessage != null) {
+        messageBuilder.append(fMessage);
+    }
+    
+    messageBuilder.append(""arrays first differed at element "");
+    
+    return messageBuilder.toString();
+}
+```"
+sample_194,3.809917355371901,3.0,4.0,0.3587443946188341,3.2062780269058293,3.400134529147982,"{
+  ""layout_score"": 3,
+  ""notes"": [
+    ""Inconsistent indentation levels"",
+    ""Line length is acceptable but could be improved for readability"",
+    ""Trailing spaces present in some lines"",
+    ""Lack of blank lines for separation"",
+    ""Alignment of variable assignments is inconsistent""
+  ]
+}","{
+  ""semantic_score"": 4,
+  ""summary"": [
+    ""The code iterates over a set of class names."",
+    ""For each class name, it retrieves associated methods using a function."",
+    ""The use of clear variable names like 'classNames' and 'className' aids understanding.""
+  ],
+  ""uncertainty"": ""The function 'iterateRoutineMethods' is not defined in the provided code, which may affect understanding of its behavior.""
+}","```java
+Iterator<String> classNameIterator = classNameSet.iterator();
+
+while (classNameIterator.hasNext()) {
+    String currentClassName = classNameIterator.next();
+    methods = iterateRoutineMethods(currentClassName, andAliases);
+}
+```"
+sample_338,3.888888888888889,3.0,4.0,0.20512820512820518,3.974358974358974,3.6612820512820514,"{
+  ""layout_score"": 3,
+  ""notes"": [
+    ""Inconsistent indentation levels."",
+    ""Line lengths vary significantly, some are too long."",
+    ""Trailing spaces present in some lines."",
+    ""Blank lines are not used effectively for separation."",
+    ""Alignment of method calls is inconsistent.""
+  ]
+}","{
+  ""semantic_score"": 4,
+  ""summary"": [
+    ""The constructor initializes a checklist tab with a table model."",
+    ""It configures the appearance and behavior of the table, including font and column widths."",
+    ""A warning label is added to the top of the tab, and the table is placed in a scroll pane.""
+  ],
+  ""uncertainty"": ""The purpose of the 'Translator.localize' method is unclear without additional context.""
+}","```java
+/**
+ * The constructor for the TabChecklist class.
+ */
+public TabChecklist() {
+    super(""tab.checklist"");
+
+    tableModel = new TableModelChecklist(this);
+    table.setModel(tableModel);
+
+    Font standardFont = LookAndFeelMgr.getInstance().getStandardFont();
+    table.setFont(standardFont);
+
+    table.setIntercellSpacing(new Dimension(0, 1));
+    table.setShowVerticalLines(false);
+    table.getSelectionModel().addListSelectionListener(this);
+    table.setAutoResizeMode(JTable.AUTO_RESIZE_LAST_COLUMN);
+
+    TableColumn checkColumn = table.getColumnModel().getColumn(0);
+    TableColumn descriptionColumn = table.getColumnModel().getColumn(1);
+    checkColumn.setMinWidth(20);
+    checkColumn.setMaxWidth(30);
+    checkColumn.setWidth(30);
+    descriptionColumn.setPreferredWidth(900);
+    table.sizeColumnsToFit(-1);
+
+    JScrollPane scrollPane = new JScrollPane(table);
+
+    setLayout(new BorderLayout());
+    add(new JLabel(Translator.localize(""tab.checklist.warning"")), BorderLayout.NORTH);
+    add(scrollPane, BorderLayout.CENTER);
+    
+    addComponentListener(this);
+}
+```"
+sample_184,3.5950413223140494,2.0,4.0,0.5833333333333333,2.083333333333334,2.6883333333333335,"{
+  ""layout_score"": 2,
+  ""notes"": [
+    ""Inconsistent indentation (extra spaces at the start)"",
+    ""Variable assignments are misaligned"",
+    ""Line length is acceptable but could be improved for readability"",
+    ""No blank lines for separation""
+  ]
+}","{
+  ""semantic_score"": 4,
+  ""summary"": [
+    ""Iterates through a collection of class names using a while loop."",
+    ""Retrieves the catalog name and schema name for each class name."",
+    ""Uses clear variable names that indicate their purpose.""
+  ],
+  ""uncertainty"": ""The context of 'classNames' and the methods 'getCatalogName' and 'getSchemaName' is not provided, which may affect understanding.""
+}","```java
+while (classNames.hasNext()) {
+    String className = (String) classNames.next();
+    String catalogName = ns.getCatalogName(className);
+    String schemaName = ns.getSchemaName(className);
+}
+```"
+sample_218,3.008264462809917,2.0,4.0,0.3732057416267942,3.133971291866029,3.04555023923445,"{
+  ""layout_score"": 2,
+  ""notes"": [
+    ""Inconsistent indentation levels"",
+    ""Variable line lengths without clear structure"",
+    ""Lack of blank lines for separation"",
+    ""No alignment of similar statements"",
+    ""Trailing spaces present""
+  ]
+}","{
+  ""semantic_score"": 4,
+  ""summary"": [
+    ""Creates a suite description using a given name."",
+    ""Counts the number of tests in a test suite."",
+    ""Iterates through each test and adds its description as a child to the suite description.""
+  ],
+  ""uncertainty"": ""The function 'makeDescription' is not defined in the provided code, which may affect understanding.""
+}","```java
+Description suiteDescription = Description.createSuiteDescription(name);
+int testCount = ts.testCount();
+
+for (int index = 0; index < testCount; index++) {
+    suiteDescription.addChild(makeDescription(ts.testAt(index)));
+}
+```"
+sample_39,3.207792207792208,3.0,4.0,0.43013270882123344,2.849336455893833,3.278774395003903,"{
+  ""layout_score"": 3,
+  ""notes"": [
+    ""Inconsistent indentation levels"",
+    ""Excessive blank lines between methods"",
+    ""Line lengths are acceptable but could be improved for readability"",
+    ""Trailing spaces present in some lines"",
+    ""Lack of alignment in catch blocks""
+  ]
+}","{
+  ""semantic_score"": 4,
+  ""summary"": [
+    ""The code contains multiple methods that handle exceptions during service calls."",
+    ""Each method logs the error and rethrows it as a RemoteException with the original message."",
+    ""Method names clearly indicate their purpose related to testing specific functionalities.""
+  ],
+  ""uncertainty"": ""The context of 'PortalServiceUtil' and its methods is not provided, which may affect understanding.""
+}","```java
+} 
+catch (Exception exception) {
+    _log.error(exception, exception);
+    throw new RemoteException(exception.getMessage());
+}
+
+public static void testCounterIncrementRollback() throws RemoteException {
+    try {
+        PortalServiceUtil.testCounterIncrement_Rollback();
+    } 
+    catch (Exception exception) {
+        _log.error(exception, exception);
+        throw new RemoteException(exception.getMessage());
+    }
+}
+
+public static void testDeleteClassName() throws RemoteException {
+    try {
+        PortalServiceUtil.testDeleteClassName();
+    } 
+    catch (Exception exception) {
+        _log.error(exception, exception);
+        throw new RemoteException(exception.getMessage());
+    }
+}
+```"
+sample_168,3.933884297520661,3.0,4.0,0.1504424778761062,4.2477876106194685,3.7542477876106197,"{
+  ""layout_score"": 3,
+  ""notes"": [
+    ""Inconsistent indentation (tabs vs spaces)"",
+    ""Line length is acceptable but could be improved for readability"",
+    ""Trailing spaces present on some lines"",
+    ""Lack of blank lines for separation between methods and comments"",
+    ""Alignment of parameters in the constructor could be improved""
+  ]
+}","{
+  ""semantic_score"": 4,
+  ""summary"": [
+    ""Defines a class for handling comparison failures."",
+    ""Takes three parameters: a message, an expected value, and an actual value."",
+    ""Inherits from a superclass, presumably for exception handling.""
+  ],
+  ""uncertainty"": ""The superclass and its behavior are not defined in the provided code.""
+}","```java
+/**
+ * Constructs a comparison failure.
+ * @param message the identifying message or null
+ * @param expected the expected string value
+ * @param actual the actual string value
+ */
+public ComparisonFailure(String message, String expected, String actual) {
+    super(message);
+    this.expectedValue = expected;
+    this.actualValue = actual;
+}
+```"
+sample_262,4.666666666666667,3.0,4.0,0.3631609529343405,3.1841952353282976,3.392626380011621,"{
+  ""layout_score"": 3,
+  ""notes"": [
+    ""Inconsistent indentation (4 spaces for comments, 4 for code)"",
+    ""Line length is acceptable but could be improved for readability"",
+    ""No blank lines to separate logical sections of code"",
+    ""No trailing spaces detected"",
+    ""Alignment of comments and code is inconsistent""
+  ]
+}","{
+  ""semantic_score"": 4,
+  ""summary"": [
+    ""The method checks if the current object is equal to another object."",
+    ""It returns true only if the other object is an instance of 'Second' and has the same second, minute, hour, and day."",
+    ""The method uses straightforward control flow with clear comparisons.""
+  ],
+  ""uncertainty"": ""The context of the 'Second' class and the 'day' variable is not provided, which may affect understanding.""
+}","```java
+/**
+ * Tests the equality of this object against an arbitrary Object.
+ * <p>
+ * This method will return true ONLY if the object is a Second object
+ * representing the same second as this instance.
+ *
+ * @param obj the object to compare (<code>null</code> permitted).
+ * @return <code>true</code> if second and minute of this and the object
+ *         are the same.
+ */
+@Override
+public boolean equals(Object obj) {
+    if (obj == this) {
+        return true;
+    }
+    if (!(obj instanceof Second)) {
+        return false;
+    }
+    
+    Second other = (Second) obj;
+    
+    return this.second == other.second &&
+           this.minute == other.minute &&
+           this.hour == other.hour &&
+           this.day.equals(other.day);
+}
+```"
+sample_75,3.82122905027933,4.0,4.0,0.13798977853492334,4.310051107325384,4.105417376490631,"{
+  ""layout_score"": 4,
+  ""notes"": [
+    ""Consistent indentation throughout the code."",
+    ""Line lengths are reasonable and do not exceed typical limits."",
+    ""No trailing spaces detected."",
+    ""Blank lines are used appropriately to separate logical sections."",
+    ""Minor improvement could be made in alignment of method calls for better visual grouping.""
+  ]
+}","{
+  ""semantic_score"": 4,
+  ""summary"": [
+    ""Defines a test suite for database upgrade tags."",
+    ""Extends a base test suite class for common functionality."",
+    ""Adds login and tags test plans to the test suite.""
+  ],
+  ""uncertainty"": ""The purpose of the test suite and the specific tests being run are not detailed.""
+}","```java
+/**
+ * @author Brian Wing Shun Chan
+ */
+public class DBUpgradeTags528TestSuite extends BaseTestSuite {
+
+    public static Test suite() {
+        TestSuite testSuite = new TestSuite();
+
+        testSuite.addTest(LoginTests.suite());
+        testSuite.addTest(TagsTestPlan.suite());
+
+        return testSuite;
+    }
+}
+```"
+sample_76,3.3154761904761907,3.0,3.0,0.2418996893031513,3.7905015534842432,3.2687705281846426,"{
+  ""layout_score"": 3,
+  ""notes"": [
+    ""Inconsistent indentation levels (tabs vs spaces)"",
+    ""Line lengths vary significantly, some are too long"",
+    ""Trailing spaces present in some lines"",
+    ""Blank lines are used but could be more consistent"",
+    ""Method parameters are not aligned for better readability""
+  ]
+}","{
+  ""semantic_score"": 3,
+  ""summary"": [
+    ""The code defines methods to manipulate XML-like structures, specifically arrays within key-value pairs."",
+    ""It uses regular expressions to find and replace content in a file based on specified patterns."",
+    ""The method 'isValuePresent' checks if a certain value is already present in the file content."",
+    ""The 'setValue' method updates the file content if the value is not already present.""
+  ],
+  ""uncertainty"": ""The purpose of the overall class and how 'plistFile' is defined or used is unclear.""
+}","```java
+find.append(""\\s*</array>.*"");
+value.append(""\n\t\t\t"");
+
+String regexPattern = ""(?s)(<key>"" + key + ""</key>\\s*<array>)(.*?)(</array>)"";
+
+setValue(find.toString(), regexPattern, value.toString());
+}
+
+private boolean isValuePresent(String regexPattern) throws IOException {
+    String fileContent = getFileContent();
+    return fileContent.matches(regexPattern);
+}
+
+/**
+ * 
+ * @param findRegex the regex expression to find if the value is already present
+ * @param matchRegex the regex expression that will match for the replace, it needs to capture 3 groups, the 2nd one being replaced by value
+ * @param replacementValue the value that replaces the 2nd match group
+ */
+private void setValue(String findRegex, String matchRegex, String replacementValue) throws IOException {
+    String fileContent = getFileContent();
+
+    if (!isValuePresent(findRegex)) {
+        fileContent = fileContent.replaceFirst(matchRegex, ""$1"" + replacementValue + ""$3"");
+        setFileContent(fileContent);
+        touchFile();
+    }
+}
+
+private String getFileContent() throws IOException {
+    FileReader fileReader = null;
+```"
+sample_416,2.555555555555556,3.0,4.0,0.6508393285371703,1.7458033573141485,2.9035731414868104,"{
+  ""layout_score"": 3,
+  ""notes"": [
+    ""Inconsistent indentation; mixed use of tabs and spaces."",
+    ""Line length is excessive, making it hard to read."",
+    ""No blank lines to separate logical sections."",
+    ""Trailing spaces present in some lines."",
+    ""Alignment of ternary operators is inconsistent.""
+  ]
+}","{
+  ""semantic_score"": 4,
+  ""summary"": [
+    ""The constructor initializes three lists based on the input from a ReaderCollector."",
+    ""Each list corresponds to different types of reference initializers: entity, array, and non-array collections."",
+    ""If the input from ReaderCollector is null, an empty list is assigned to the respective field.""
+  ],
+  ""uncertainty"": ""The specific purpose of the reference initializers and how they are used later in the code is not clear.""
+}","```java
+public AbstractRowReader(ReaderCollector readerCollector) {
+    this.entityReferenceInitializers = initializeEntityReferenceInitializers(readerCollector);
+    this.arrayReferenceInitializers = initializeArrayReferenceInitializers(readerCollector);
+    this.collectionReferenceInitializers = initializeCollectionReferenceInitializers(readerCollector);
+}
+
+private List<EntityReferenceInitializer> initializeEntityReferenceInitializers(ReaderCollector readerCollector) {
+    return Optional.ofNullable(readerCollector.getEntityReferenceInitializers())
+            .map(ArrayList::new)
+            .orElseGet(Collections::emptyList);
+}
+
+private List<CollectionReferenceInitializer> initializeArrayReferenceInitializers(ReaderCollector readerCollector) {
+    return Optional.ofNullable(readerCollector.getArrayReferenceInitializers())
+            .map(ArrayList::new)
+            .orElseGet(Collections::emptyList);
+}
+
+private List<CollectionReferenceInitializer> initializeCollectionReferenceInitializers(ReaderCollector readerCollector) {
+    return Optional.ofNullable(readerCollector.getNonArrayCollectionReferenceInitializers())
+            .map(ArrayList::new)
+            .orElseGet(Collections::emptyList);
+}
+```"
+sample_33,3.879377431906615,4.0,3.0,0.004594180704441064,4.977029096477795,4.00218989280245,"{
+  ""layout_score"": 4,
+  ""notes"": [
+    ""Consistent indentation throughout the code."",
+    ""Line lengths are generally acceptable, but some imports could be shortened."",
+    ""No trailing spaces detected."",
+    ""Blank lines are used effectively to separate sections."",
+    ""Alignment is consistent, but could improve with grouped imports.""
+  ]
+}","{
+  ""semantic_score"": 3,
+  ""summary"": [
+    ""The code is part of a library related to workflow management in Liferay."",
+    ""It imports various classes for handling JSON, service contexts, and workflow tokens."",
+    ""The package structure suggests a focus on runtime utilities for workflow processes.""
+  ],
+  ""uncertainty"": ""The specific functionality of the code is not provided, making it unclear how these imports are utilized.""
+}","```java
+/**
+ * Copyright (c) 2000-2012 Liferay, Inc. All rights reserved.
+ *
+ * This library is free software; you can redistribute it and/or modify it under
+ * the terms of the GNU Lesser General Public License as published by the Free
+ * Software Foundation; either version 2.1 of the License, or (at your option)
+ * any later version.
+ *
+ * This library is distributed in the hope that it will be useful, but WITHOUT
+ * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
+ * FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more
+ * details.
+ */
+
+package com.liferay.portal.workflow.kaleo.runtime.util;
+
+import com.liferay.portal.kernel.json.JSONFactoryUtil;
+import com.liferay.portal.kernel.json.JSONObject;
+import com.liferay.portal.service.ServiceContext;
+import com.liferay.portal.workflow.kaleo.model.KaleoInstanceToken;
+import com.liferay.portal.workflow.kaleo.model.KaleoTaskInstanceToken;
+import com.liferay.portal.workflow.kaleo.runtime.ExecutionContext;
+import com.liferay.portal.workflow.kaleo.service.KaleoInstanceTokenLocalServiceUtil;
+import com.liferay.portal.workflow.kaleo.service.KaleoTaskInstanceTokenLocalServiceUtil;
+import com.liferay.portal.workflow.kaleo.util.WorkflowContextUtil;
+
+import java.io.Serializable;
+import java.util.Map;
+```"
+sample_113,3.1372549019607843,4.0,4.0,0.18229715489989462,4.088514225500527,4.030094836670179,"{
+  ""layout_score"": 4,
+  ""notes"": [
+    ""Consistent indentation throughout the code."",
+    ""Line lengths are reasonable and do not exceed typical limits."",
+    ""No trailing spaces detected."",
+    ""Blank lines are used appropriately between methods."",
+    ""Minor alignment issues with method parameters could be improved for better readability.""
+  ]
+}","{
+  ""semantic_score"": 4,
+  ""summary"": [
+    ""Defines methods to retrieve votes for a specific question in a polling system."",
+    ""The 'getQuestionVotes' method fetches a list of votes based on question ID and pagination parameters."",
+    ""The 'getQuestionVotesCount' method returns the total count of votes for a given question ID.""
+  ],
+  ""uncertainty"": ""The implementation details of '_pollsVoteLocalService' are not provided, which may affect understanding.""
+}","```java
+public java.util.List<com.liferay.portlet.polls.model.PollsVote> fetchQuestionVotes(
+        long questionId, int startIndex, int endIndex)
+        throws com.liferay.portal.kernel.exception.SystemException {
+    return _pollsVoteLocalService.getQuestionVotes(questionId, startIndex, endIndex);
+}
+
+public int fetchQuestionVotesCount(long questionId)
+        throws com.liferay.portal.kernel.exception.SystemException {
+    return _pollsVoteLocalService.getQuestionVotesCount(questionId);
+}
+```"
+sample_376,3.2222222222222223,4.0,3.0,0.24981132075471701,3.7509433962264147,3.585320754716981,"{
+    ""layout_score"": 4,
+    ""notes"": [
+        ""Consistent indentation throughout the method."",
+        ""Line length is reasonable, no lines exceed typical limits."",
+        ""No trailing spaces detected."",
+        ""Blank lines are used appropriately to separate logical sections."",
+        ""Alignment of array elements is consistent.""
+    ]
+}","{
+  ""semantic_score"": 3,
+  ""summary"": [
+    ""The method retrieves an array of UML-related actions."",
+    ""It calls several other methods to populate the array with specific action types."",
+    ""Null values are included in the array, possibly for spacing or to indicate optional actions.""
+  ],
+  ""uncertainty"": ""The purpose of the null values in the array is unclear.""
+}","```java
+protected Object[] retrieveUmlActions() {
+    Object[] umlActions = {
+        getActionPackage(),
+        getActionClass(),
+        null,
+        getAssociationActions(),
+        getAggregationActions(),
+        getCompositionActions(),
+        getActionAssociationEnd(),
+        getActionGeneralization(),
+        null,
+        getActionInterface(),
+        getActionRealization(),
+        null,
+        getDependencyActions(),
+        null,
+        getActionAttribute(),
+        getActionOperation(),
+        getActionAssociationClass(),
+        null,
+        getDataTypeActions(),
+    };
+
+    return umlActions;
+}
+```"
+sample_148,2.8677685950413223,3.0,4.0,0.5600578871201158,2.199710564399421,3.0579015918958032,"{
+  ""layout_score"": 3,
+  ""notes"": [
+    ""Inconsistent spacing around operators (e.g., '=' and '()')"",
+    ""Line length is acceptable but could be improved for readability"",
+    ""Lack of blank lines to separate logical blocks"",
+    ""Indentation is consistent but could use more clarity in nested structures""
+  ]
+}","{
+  ""semantic_score"": 4,
+  ""summary"": [
+    ""The method filters a collection of 'Runner' objects based on a provided 'Filter'."",
+    ""It iterates through 'fRunners' and applies the filter to each 'Runner'."",
+    ""If a 'Runner' does not meet the filter criteria, it is removed from the collection.""
+  ],
+  ""uncertainty"": ""The behavior of the 'Filter' class and its methods ('shouldRun' and 'apply') is not defined, which may affect understanding.""
+}","```java
+public void filter(Filter filter) throws NoTestsRemainException {
+    Iterator<Runner> runnerIterator = fRunners.iterator();
+    
+    while (runnerIterator.hasNext()) {
+        Runner currentRunner = runnerIterator.next();
+        
+        if (filter.shouldRun(currentRunner.getDescription())) {
+            filter.apply(currentRunner);
+        } else {
+            runnerIterator.remove();
+        }
+    }
+}
+```"
+sample_294,1.8888888888888888,2.0,3.0,0.8459452129102252,0.7702739354488741,1.9118931380526172,"{
+  ""layout_score"": 2,
+  ""notes"": [
+    ""Inconsistent indentation (tabs vs spaces)"",
+    ""Long lines exceed typical length limits, reducing readability"",
+    ""Lack of blank lines between logical sections"",
+    ""Trailing spaces present in some lines"",
+    ""Misalignment of chained conditions makes it hard to follow""
+  ]
+}","{
+  ""semantic_score"": 3,
+  ""summary"": [
+    ""The method compares two 'Foo' objects for equality based on multiple fields."",
+    ""It checks for null values and compares arrays and various data types using both '==' and '.equals()'."",
+    ""The method includes commented-out code for date and timestamp comparisons, indicating potential incomplete functionality.""
+  ],
+  ""uncertainty"": ""The purpose of the commented-out date and timestamp comparisons is unclear, and the naming of some fields (e.g., '_null', '_zero') may lead to confusion.""
+}","```java
+public boolean equalsFoo(Foo other) {
+    if (_bytes != other._bytes) {
+        if (_bytes == null || other._bytes == null) return false;
+        if (_bytes.length != other._bytes.length) return false;
+
+        for (int i = 0; i < _bytes.length; i++) {
+            if (_bytes[i] != other._bytes[i]) return false;
+        }
+    }
+
+    return (this._bool == other._bool)
+        && equalsNullable(this._boolean, other._boolean)
+        && equalsNullable(this._byte, other._byte)
+        && equalsNullable(this._double, other._double)
+        && equalsNullable(this._float, other._float)
+        && (this._int == other._int)
+        && equalsNullable(this._integer, other._integer)
+        && equalsNullable(this._long, other._long)
+        && (this._null == other._null)
+        && equalsNullable(this._short, other._short)
+        && equalsNullable(this._string, other._string)
+        && (this._zero == other._zero)
+        && equalsNullable(this._foo, other._foo)
+        && equalsNullable(this.blob, other.blob)
+        && (this.yesno == other.yesno)
+        && equalsBinary(this.binary, other.binary)
+        && this.key.equals(other.key)
+        && this.theLocale.equals(other.theLocale)
+        && equalsCustom(this.custom, other.custom);
+}
+
+private boolean equalsNullable(Object a, Object b) {
+    return (a == b) || (a != null && a.equals(b));
+}
+
+private boolean equalsBinary(byte[] a, byte[] b) {
+    return (a == b) || (a != null && b != null && java.util.Arrays.equals(a, b));
+}
+
+private boolean equalsCustom(Object[] a, Object[] b) {
+    return (a == b) || (a != null && b != null && a[0].equals(b[0]) && a[1].equals(b[1]));
+}
+```"
+sample_368,3.0,4.0,4.0,0.39450980392156865,3.0274509803921568,3.6693333333333333,"{
+  ""layout_score"": 4,
+  ""notes"": [
+    ""Good indentation consistency."",
+    ""Line length is mostly acceptable but could be improved for readability."",
+    ""No trailing spaces detected."",
+    ""Blank lines are not used, but not necessary in this context."",
+    ""Parameters in method calls are aligned well.""
+  ]
+}","{
+  ""semantic_score"": 4,
+  ""summary"": [
+    ""The method retrieves sub-attributes of a composite collection index."",
+    ""It casts the collection persister to a specific type to access its properties."",
+    ""It calls another method to get singular sub-attributes using various parameters from the collection persister.""
+  ],
+  ""uncertainty"": ""The purpose of 'getSingularSubAttributes' and the specific types involved may require additional context to fully understand.""
+}","```java
+public static Iterable<AttributeDefinition> getCompositeCollectionIndexSubAttributes(
+        CompositeCollectionElementDefinition compositeElementDef) {
+    
+    QueryableCollection collectionPersister = 
+            (QueryableCollection) compositeElementDef.getCollectionDefinition().getCollectionPersister();
+    
+    return getSingularSubAttributes(
+            compositeElementDef.getSource(),
+            (OuterJoinLoadable) collectionPersister.getOwnerEntityPersister(),
+            (CompositeType) collectionPersister.getIndexType(),
+            collectionPersister.getTableName(),
+            collectionPersister.getIndexColumnNames()
+    );
+}
+```"
+sample_15,3.129032258064516,3.0,4.0,0.3847334100498657,3.0763329497506713,3.355953202915228,"{
+  ""layout_score"": 3,
+  ""notes"": [
+    ""Inconsistent indentation (tabs vs spaces)"",
+    ""Line length is acceptable but could be improved for readability"",
+    ""Trailing spaces present in some lines"",
+    ""Blank lines are used but could be more consistent"",
+    ""Alignment of method parameters is inconsistent""
+  ]
+}","{
+  ""semantic_score"": 4,
+  ""summary"": [
+    ""The code provides utility methods for handling cluster link operations."",
+    ""It checks if the cluster link is initialized and enabled before performing actions."",
+    ""Warnings are logged if the cluster link is not initialized when methods are called."",
+    ""Methods include retrieving local transport addresses and sending multicast messages.""
+  ],
+  ""uncertainty"": ""The purpose of the 'Priority' parameter in some methods is not clear without additional context.""
+}","```java
+return (Address) message.get(_ADDRESS);
+}
+
+public static ClusterLink getClusterLink() {
+    if (_clusterLink == null || !_clusterLink.isEnabled()) {
+        logWarning(""ClusterLinkUtil has not been initialized"");
+        return null;
+    }
+    return _clusterLink;
+}
+
+public static List<Address> getLocalTransportAddresses() {
+    if (_clusterLink == null || !_clusterLink.isEnabled()) {
+        logWarning(""ClusterLinkUtil has not been initialized"");
+        return Collections.emptyList();
+    }
+    return _clusterLink.getLocalTransportAddresses();
+}
+
+public static List<Address> getTransportAddresses(Priority priority) {
+    if (_clusterLink == null || !_clusterLink.isEnabled()) {
+        logWarning(""ClusterLinkUtil has not been initialized"");
+        return Collections.emptyList();
+    }
+    return _clusterLink.getTransportAddresses(priority);
+}
+
+public static boolean isForwardMessage(Message message) {
+    return message.getBoolean(CLUSTER_FORWARD_MESSAGE);
+}
+
+public static void sendMulticastMessage(Message message, Priority priority) {
+    if (_clusterLink == null || !_clusterLink.isEnabled()) {
+        logWarning(""ClusterLinkUtil has not been initialized"");
+    }
+}
+
+private static void logWarning(String message) {
+    if (_log.isWarnEnabled()) {
+        _log.warn(message);
+    }
+}
+```"
+sample_78,3.560693641618497,4.0,3.0,0.27472527472527475,3.6263736263736264,3.542967032967033,"{
+  ""layout_score"": 4,
+  ""notes"": [
+    ""Consistent indentation"",
+    ""Line length is acceptable"",
+    ""No trailing spaces"",
+    ""Single blank line before class declaration"",
+    ""No excessive whitespace noise""
+  ]
+}","{
+  ""semantic_score"": 3,
+  ""summary"": [
+    ""Defines an interface for portal properties file in a modeling framework."",
+    ""Uses annotations for type and XML binding, indicating a structured approach."",
+    ""Extends IModelElement, suggesting it is part of a larger model hierarchy.""
+  ],
+  ""uncertainty"": ""The purpose and functionality of the interface are not fully clear without additional context or implementation details.""
+}","```java
+import org.eclipse.sapphire.modeling.annotations.Type;
+import org.eclipse.sapphire.modeling.annotations.ValidFileSystemResourceType;
+import org.eclipse.sapphire.modeling.xml.annotations.XmlBinding;
+
+/**
+ * Interface representing portal properties file.
+ * Author: Gregory Amerson
+ */
+@GenerateImpl
+public interface PortalPropertiesFile extends ModelElement {
+    // Interface methods can be defined here
+}
+```"
+sample_317,2.7777777777777777,3.0,4.0,0.2723045626271433,3.6384771868642836,3.5470822435338567,"{
+  ""layout_score"": 3,
+  ""notes"": [
+    ""Inconsistent indentation for nested classes."",
+    ""Line length exceeds typical limits, making it harder to read."",
+    ""Trailing spaces present in some lines."",
+    ""Lack of blank lines between logical sections."",
+    ""Alignment of method calls is inconsistent.""
+  ]
+}","{
+  ""semantic_score"": 4,
+  ""summary"": [
+    ""Defines a test method for joining student data with fetch join criteria."",
+    ""Creates a criteria executor to build a query for Student entities with preferred courses and enrolments."",
+    ""Checks the results against expected values, ensuring correct data retrieval and associations.""
+  ],
+  ""uncertainty"": ""The comment about HHH-3524 suggests a known issue, but it's unclear what the specific implications are for the test.""
+}","```java
+@Test
+public void testJoinWithFetchJoinListCriteria() throws Exception {
+    CriteriaExecutor criteriaExecutor = new CriteriaExecutor() {
+        @Override
+        protected Criteria getCriteria(Session session) {
+            return session.createCriteria(Student.class, ""student"")
+                    .createAlias(""student.preferredCourse"", ""preferredCourse"", Criteria.LEFT_JOIN)
+                    .setFetchMode(""enrolments"", FetchMode.JOIN)
+                    .addOrder(Order.asc(""student.studentNumber""));
+        }
+    };
+
+    ResultChecker resultChecker = new ResultChecker() {
+        @Override
+        public void check(Object results) {
+            List<Student> studentList = (List<Student>) results;
+            assertEquals(2, studentList.size());
+            assertEquals(yogiExpected, studentList.get(0));
+
+            // The following fails for criteria due to HHH-3524
+            // assertEquals(yogiExpected.getPreferredCourse(), studentList.get(0).getPreferredCourse());
+            assertEquals(yogiExpected.getPreferredCourse().getCourseCode(),
+                    studentList.get(0).getPreferredCourse().getCourseCode());
+            assertEquals(shermanExpected, studentList.get(1));
+            assertNull(studentList.get(1).getPreferredCourse());
+
+            if (areDynamicNonLazyAssociationsChecked()) {
+                assertTrue(Hibernate.isInitialized(studentList.get(0).getEnrolments()));
+                assertEquals(yogiExpected.getEnrolments(), studentList.get(0).getEnrolments());
+                assertTrue(Hibernate.isInitialized(studentList.get(1).getEnrolments()));
+                assertEquals(shermanExpected.getEnrolments(), studentList.get(1).getEnrolments());
+            }
+        }
+    };
+
+    runTest(null, criteriaExecutor, resultChecker, false);
+}
+```"
+sample_0,3.541832669322709,3.0,4.0,0.26591760299625467,3.6704119850187267,3.557940074906367,"{
+  ""layout_score"": 3,
+  ""notes"": [
+    ""Inconsistent indentation (tabs vs spaces)"",
+    ""Excessive blank lines between code blocks"",
+    ""Line lengths are generally acceptable but could be improved for readability"",
+    ""Trailing spaces present in some lines"",
+    ""Lack of alignment in method calls and return statements""
+  ]
+}","{
+  ""semantic_score"": 4,
+  ""summary"": [
+    ""The code retrieves a logo ID based on the group type (staging or live)."",
+    ""It handles exceptions gracefully by returning a default logo ID of 0."",
+    ""Settings are managed with a check for null properties, loading them if necessary.""
+  ],
+  ""uncertainty"": ""The purpose of the 'getGroup()' method and the context of 'staging' vs 'live' groups are not clear.""
+}","```java
+long logoId = 0;
+Group currentGroup = null;
+
+try {
+    currentGroup = getGroup();
+
+    if (!currentGroup.isStagingGroup()) {
+        return logoId;
+    }
+} catch (Exception e) {
+    return logoId;
+}
+
+Group liveGroup = currentGroup.getLiveGroup();
+LayoutSet liveLayoutSet;
+
+if (isPrivateLayout()) {
+    liveLayoutSet = liveGroup.getPrivateLayoutSet();
+} else {
+    liveLayoutSet = liveGroup.getPublicLayoutSet();
+}
+
+return liveLayoutSet.getLogoId();
+}
+
+@Override
+public String getSettings() {
+    if (_settingsProperties == null) {
+        return super.getSettings();
+    }
+    return _settingsProperties.toString();
+}
+
+public UnicodeProperties getSettingsProperties() {
+    if (_settingsProperties == null) {
+        _settingsProperties = new UnicodeProperties(true);
+
+        try {
+            _settingsProperties.load(super.getSettings());
+        } catch (IOException ioe) {
+            _log.error(ioe, ioe);
+        }
+    }
+    return _settingsProperties;
+}
+```"
+sample_19,3.2231404958677685,3.0,4.0,0.6710801393728223,1.6445993031358885,2.869163763066202,"{
+  ""layout_score"": 3,
+  ""notes"": [
+    ""Inconsistent indentation across methods."",
+    ""Line lengths vary significantly, some are too long."",
+    ""No blank lines between methods for separation."",
+    ""Trailing spaces present in some lines."",
+    ""Lack of alignment in method calls.""
+  ]
+}","{
+  ""semantic_score"": 4,
+  ""summary"": [
+    ""The code contains unit tests for creating, removing, and updating SCProductVersion objects."",
+    ""Each test method checks specific behaviors such as object creation, removal, and updating attributes."",
+    ""Assertions are used to verify expected outcomes, enhancing clarity of the test's purpose.""
+  ],
+  ""uncertainty"": ""The method 'addSCProductVersion()' is not defined in the provided code, which may lead to confusion about its behavior.""
+}","```java
+public void testCreateProductVersion() throws Exception {
+    long primaryKey = nextLong();
+    SCProductVersion productVersion = _persistence.create(primaryKey);
+
+    assertNotNull(productVersion);
+    assertEquals(productVersion.getPrimaryKey(), primaryKey);
+}
+
+public void testRemoveProductVersion() throws Exception {
+    SCProductVersion productVersionToRemove = addSCProductVersion();
+    _persistence.remove(productVersionToRemove);
+
+    SCProductVersion fetchedProductVersion = _persistence.fetchByPrimaryKey(productVersionToRemove.getPrimaryKey());
+    assertNull(fetchedProductVersion);
+}
+
+public void testUpdateNewProductVersion() throws Exception {
+    addSCProductVersion();
+}
+
+public void testUpdateExistingProductVersion() throws Exception {
+    long primaryKey = nextLong();
+    SCProductVersion productVersionToUpdate = _persistence.create(primaryKey);
+
+    productVersionToUpdate.setCompanyId(nextLong());
+    productVersionToUpdate.setUserId(nextLong());
+    productVersionToUpdate.setUserName(randomString());
+    productVersionToUpdate.setCreateDate(nextDate());
+    productVersionToUpdate.setModifiedDate(nextDate());
+    productVersionToUpdate.setProductEntryId(nextLong());
+    productVersionToUpdate.setVersion(randomString());
+    productVersionToUpdate.setChangeLog(randomString());
+    productVersionToUpdate.setDownloadPageURL(randomString());
+    productVersionToUpdate.setDirectDownloadURL(randomString());
+    productVersionToUpdate.setRepoStoreArtifact(randomBoolean());
+}
+```"
+sample_390,3.111111111111111,4.0,4.0,0.42276707530647983,2.886164623467601,3.6212959719789843,"{
+  ""layout_score"": 4,
+  ""notes"": [
+    ""Consistent indentation throughout the code."",
+    ""Line lengths are mostly reasonable, but some lines could be shorter."",
+    ""No trailing spaces detected."",
+    ""Blank lines are used effectively to separate logical sections."",
+    ""Minor alignment issues with method parameters could improve readability.""
+  ]
+}","{
+  ""semantic_score"": 4,
+  ""summary"": [
+    ""Creates an XML representation of a middle entity for auditing purposes."",
+    ""Retrieves schema and catalog information based on provided parameters."",
+    ""Adds attributes and elements to the XML based on conditions, including a 'where' clause if present."",
+    ""Incorporates revision information and type into the XML structure.""
+  ],
+  ""uncertainty"": ""The purpose of some methods like 'isEmbeddableElementType()' and the overall context of the XML structure could be clearer.""
+}","```java
+private Element createMiddleEntityXml(String middleTableName, String middleEntityName, String whereClause) {
+    final String schema = mainGenerator.getSchema(
+            propertyAuditingData.getJoinTable().schema(),
+            propertyValue.getCollectionTable()
+    );
+    final String catalog = mainGenerator.getCatalog(
+            propertyAuditingData.getJoinTable().catalog(),
+            propertyValue.getCollectionTable()
+    );
+
+    final Element middleEntityXml = MetadataTools.createEntity(
+            xmlMappingData.newAdditionalMapping(),
+            new AuditTableData(middleEntityName, middleTableName, schema, catalog),
+            null, null
+    );
+    final Element middleEntityId = middleEntityXml.addElement(""composite-id"");
+
+    // Add where clause to the middle entity if it exists
+    if (whereClause != null) {
+        middleEntityXml.addAttribute(""where"", whereClause);
+    }
+
+    middleEntityId.addAttribute(""name"", mainGenerator.getVerEntCfg().getOriginalIdPropName());
+
+    // Add revision info relation to the composite id of the middle table
+    mainGenerator.addRevisionInfoRelation(middleEntityId);
+
+    // Add revision type property to the entity xml
+    mainGenerator.addRevisionType(
+            isEmbeddableElementType() ? middleEntityId : middleEntityXml,
+            middleEntityXml
+    );
+
+    // Return the composite id element
+    return middleEntityId;
+}
+```"
+sample_278,3.555555555555556,3.0,3.0,0.5793155133649763,2.103422433175118,2.6951636272795403,"{
+  ""layout_score"": 3,
+  ""notes"": [
+    ""Inconsistent indentation (tabs vs spaces)"",
+    ""Long lines exceed typical readability limits"",
+    ""Excessive whitespace around operators and method calls"",
+    ""Lack of blank lines to separate logical sections"",
+    ""Alignment of comments and code is inconsistent""
+  ]
+}","{
+  ""semantic_score"": 3,
+  ""summary"": [
+    ""Generates a UUID in a loop for 1000 iterations."",
+    ""Manipulates byte arrays to set specific bits for UUID generation."",
+    ""Prints the state of the byte array before and after bit manipulation."",
+    ""Checks the UUID variant and throws an exception if it is not as expected.""
+  ],
+  ""uncertainty"": ""The purpose of the bit manipulation and the specific role of 'CustomVersionOneStrategy' are not clear.""
+}","```java
+public static void main(String[] args) {
+    CustomVersionOneStrategy strategy = new CustomVersionOneStrategy();
+
+    for (int generation = 0; generation < 1000; generation++) {
+        System.out.println(""Generation # "" + generation + "" ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"");
+        
+        byte[] lowBits = new byte[8];
+        long currentTimeMillis = System.currentTimeMillis();
+        short highTime = (short) (currentTimeMillis >>> 32);
+        int lowTime = (int) currentTimeMillis;
+
+        System.arraycopy(BytesHelper.fromShort(highTime), 0, lowBits, 0, 2);
+        System.arraycopy(BytesHelper.fromInt(lowTime), 0, lowBits, 2, 4);
+        System.arraycopy(Helper.getCountBytes(), 0, lowBits, 6, 2);
+
+        printLowBits(""before bit setting"", lowBits);
+
+        lowBits[0] &= 0x3f;
+        lowBits[0] |= (byte) (2 << 6);
+
+        printLowBits(""after bit setting"", lowBits);
+
+        long leastSignificantBits = BytesHelper.asLong(lowBits);
+        UUID uuid = new UUID(strategy.mostSignificantBits, leastSignificantBits);
+
+        System.out.println(""  uuid : "" + uuid.toString());
+        System.out.println(""  variant : "" + uuid.variant());
+        System.out.println(""  version : "" + uuid.version());
+
+        if (uuid.variant() != 2) {
+            throw new RuntimeException(""bad variant"");
+        }
+
+        System.out.println(""~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"");
+    }
+}
+
+private static void printLowBits(String message, byte[] lowBits) {
+    System.out.println(""    "" + message + "" ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"");
+    System.out.println(""       lowBits[0] : "" + BytesHelper.toBinaryString(lowBits[0]));
+    System.out.println(""             lsb : "" + BytesHelper.toBinaryString(BytesHelper.asLong(lowBits)));
+    System.out.println(""    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"");
+}
+```"
+sample_280,3.888888888888889,3.0,4.0,0.7841880341880342,1.0790598290598292,2.676880341880342,"{
+  ""layout_score"": 3,
+  ""notes"": [
+    ""Inconsistent indentation (mix of spaces and tabs)"",
+    ""Line length is acceptable but could be improved for readability"",
+    ""No blank lines to separate logical sections"",
+    ""Trailing spaces present in some lines""
+  ]
+}","{
+  ""semantic_score"": 4,
+  ""summary"": [
+    ""The method checks if the current object is the same as the provided object."",
+    ""It verifies if the provided object is an instance of the Person class."",
+    ""It compares the 'id', 'name', and 'surname' fields for equality.""
+  ],
+  ""uncertainty"": ""The use of 'id', 'name', and 'surname' assumes these fields are defined in the Person class, but their types are not shown.""
+}","```java
+public boolean equals(Object obj) {
+    if (this == obj) {
+        return true;
+    }
+    
+    if (!(obj instanceof Person)) {
+        return false;
+    }
+
+    Person otherPerson = (Person) obj;
+
+    if (id != otherPerson.id) {
+        return false;
+    }
+    
+    if (!isEqual(name, otherPerson.name)) {
+        return false;
+    }
+    
+    return isEqual(surname, otherPerson.surname);
+}
+
+private boolean isEqual(String str1, String str2) {
+    return str1 != null ? str1.equals(str2) : str2 == null;
+}
+```"
+sample_277,3.555555555555556,3.0,4.0,0.3854961832061069,3.0725190839694654,3.3546564885496184,"{
+  ""layout_score"": 3,
+  ""notes"": [
+    ""Inconsistent indentation (tabs vs spaces)"",
+    ""Line length is mostly acceptable but could be improved for readability"",
+    ""No blank lines separating logical sections of code"",
+    ""Trailing spaces present in some lines"",
+    ""Lack of alignment in method calls and assertions""
+  ]
+}","{
+  ""semantic_score"": 4,
+  ""summary"": [
+    ""Tests the default optimizer selection for sequence-backed generators based on increment size."",
+    ""Checks behavior for dialects that support pooled sequences and those that do not."",
+    ""Verifies the class assignability of database structures and optimizers for both dialects.""
+  ],
+  ""uncertainty"": ""The specific behavior of the 'SequenceStyleGenerator' and 'Dialect' classes is not detailed, which may affect understanding.""
+}","```java
+/**
+ * Test default optimizer selection for sequence-backed generators
+ * based on the configured increment size; both in the case of the
+ * dialect supporting pooled sequences (pooled) and not (hilo)
+ */
+@Test
+public void testDefaultOptimizerSelectionForSequenceBackedGenerators() {
+    Properties generatorProperties = createBaseGeneratorProperties();
+    generatorProperties.setProperty(SequenceStyleGenerator.INCREMENT_PARAM, ""10"");
+
+    // Test for dialects that do not support pooled sequences
+    Dialect nonPooledDialect = new SequenceDialect();
+    SequenceStyleGenerator nonPooledGenerator = new SequenceStyleGenerator();
+    nonPooledGenerator.configure(StandardBasicTypes.LONG, generatorProperties, nonPooledDialect);
+    assertClassAssignability(TableStructure.class, nonPooledGenerator.getDatabaseStructure().getClass());
+    assertClassAssignability(PooledOptimizer.class, nonPooledGenerator.getOptimizer().getClass());
+    assertEquals(SequenceStyleGenerator.DEF_SEQUENCE_NAME, nonPooledGenerator.getDatabaseStructure().getName());
+
+    // Test for dialects that support pooled sequences
+    Dialect pooledDialect = new PooledSequenceDialect();
+    SequenceStyleGenerator pooledGenerator = new SequenceStyleGenerator();
+    pooledGenerator.configure(StandardBasicTypes.LONG, generatorProperties, pooledDialect);
+    assertClassAssignability(SequenceStructure.class, pooledGenerator.getDatabaseStructure().getClass());
+    assertClassAssignability(PooledOptimizer.class, pooledGenerator.getOptimizer().getClass());
+    assertEquals(SequenceStyleGenerator.DEF_SEQUENCE_NAME, pooledGenerator.getDatabaseStructure().getName());
+}
+```"
+sample_77,3.269461077844311,2.0,4.0,0.38233310856372216,3.0883344571813893,3.0300337154416725,"{
+  ""layout_score"": 2,
+  ""notes"": [
+    ""Inconsistent indentation levels across methods"",
+    ""Excessive line length in some statements"",
+    ""Trailing spaces present in some lines"",
+    ""Inconsistent blank line usage between methods"",
+    ""Misalignment of braces and method declarations""
+  ]
+}","{
+  ""semantic_score"": 4,
+  ""summary"": [
+    ""The code contains unit tests for a method 'getValueAt' in a class under test."",
+    ""It checks that all values in a table model are not null for valid indices."",
+    ""It verifies that an exception is thrown when an invalid column index is accessed.""
+  ],
+  ""uncertainty"": ""The purpose of the 'return true;' statement at the beginning is unclear without additional context.""
+}","```java
+return true;
+}
+
+return false;
+}
+
+@Test
+public void testGetValueAt() {
+    for (int rowIndex = 0; rowIndex < classUnderTest.getRowCount(); rowIndex++) {
+        for (int columnIndex = 0; columnIndex < classUnderTest.getColumnCount(); columnIndex++) {
+            assertNotNull(classUnderTest.getValueAt(rowIndex, columnIndex));
+        }
+    }
+}
+
+@Test
+public void testGetValueAt_InvalidColumn() {
+    try {
+        classUnderTest.getValueAt(0, classUnderTest.getColumnCount());
+        fail(""Expected an exception for accessing a column index that exceeds the maximum allowed index."");
+    } catch (IndexOutOfBoundsException | IllegalArgumentException e) {
+        // Acceptable exceptions
+    }
+}
+```"
+sample_82,3.3067484662576687,3.0,4.0,0.2465834818775995,3.7670825906120027,3.590808080808081,"{
+  ""layout_score"": 3,
+  ""notes"": [
+    ""Inconsistent indentation (tabs vs spaces)"",
+    ""Excessive blank lines between method calls"",
+    ""Line length is acceptable but could be improved for readability"",
+    ""Trailing spaces present in some lines"",
+    ""Lack of alignment in method calls""
+  ]
+}","{
+  ""semantic_score"": 4,
+  ""summary"": [
+    ""The code sets various properties on a 'calendarImpl' object using getter methods."",
+    ""It resets original values of the calendar object after setting the properties."",
+    ""The 'compareTo' method compares the current calendar's name with another calendar's name.""
+  ],
+  ""uncertainty"": ""The context of the 'calendarImpl' object and the purpose of the comparison method could be clearer.""
+}","```java
+calendarImpl.setCalendarId(getCalendarId());
+calendarImpl.setGroupId(getGroupId());
+calendarImpl.setCompanyId(getCompanyId());
+calendarImpl.setUserId(getUserId());
+calendarImpl.setUserName(getUserName());
+calendarImpl.setCreateDate(getCreateDate());
+calendarImpl.setModifiedDate(getModifiedDate());
+calendarImpl.setResourceBlockId(getResourceBlockId());
+calendarImpl.setCalendarResourceId(getCalendarResourceId());
+calendarImpl.setName(getName());
+calendarImpl.setDescription(getDescription());
+calendarImpl.setColor(getColor());
+calendarImpl.setDefaultCalendar(getDefaultCalendar());
+
+calendarImpl.resetOriginalValues();
+
+return calendarImpl;
+
+public int compareTo(Calendar otherCalendar) {
+    int comparisonResult = getName().compareTo(otherCalendar.getName());
+    return comparisonResult != 0 ? comparisonResult : 0;
+}
+```"
+sample_357,3.0,3.0,4.0,0.310546875,3.447265625,3.4820703125000003,"{
+  ""layout_score"": 3,
+  ""notes"": [
+    ""Inconsistent indentation (tabs vs spaces)"",
+    ""Line length varies significantly, some lines are too long"",
+    ""Trailing spaces present in some lines"",
+    ""Blank lines are missing for better separation of logical blocks"",
+    ""Alignment of comments and code is inconsistent""
+  ]
+}","{
+  ""semantic_score"": 4,
+  ""summary"": [
+    ""Tests the naming strategy for EJB3 in a Hibernate configuration."",
+    ""Checks if the table name 'A_ADDRESS' is correctly mapped and not 'AEC_address'."",
+    ""Logs the names of tables during the iteration for debugging purposes.""
+  ],
+  ""uncertainty"": ""The context of 'serviceRegistry' and the classes 'A' and 'AddressEntry' is not provided, which may affect understanding.""
+}","```java
+@Test
+public void testWithEJB3NamingStrategy() throws Exception {
+    SessionFactory sessionFactory = null;
+    try {
+        AnnotationConfiguration configuration = new AnnotationConfiguration();
+        configuration.setNamingStrategy(EJB3NamingStrategy.INSTANCE);
+        configuration.addAnnotatedClass(A.class);
+        configuration.addAnnotatedClass(AddressEntry.class);
+        
+        sessionFactory = configuration.buildSessionFactory(serviceRegistry);
+        Mappings mappings = configuration.createMappings();
+        boolean isAddressTableFound = false;
+
+        for (Iterator<Table> iterator = mappings.iterateTables(); iterator.hasNext(); ) {
+            Table table = iterator.next();
+            log.info(""testWithEJB3NamingStrategy table = "" + table.getName());
+            
+            if (table.getName().equalsIgnoreCase(""A_ADDRESS"")) {
+                isAddressTableFound = true;
+            }
+            
+            // Ensure we use A_ADDRESS instead of AEC_address
+            assertFalse(""Got table name mapped to: AEC_address (should be A_ADDRESS) which violates JPA-2 spec section 11.1.8 ([OWNING_ENTITY_NAME]_[COLLECTION_ATTRIBUTE_NAME])"", 
+                        table.getName().equalsIgnoreCase(""AEC_address""));
+        }
+        
+        assertTrue(""Table not mapped to A_ADDRESS which violates JPA-2 spec section 11.1.8"", isAddressTableFound);
+    } catch (Exception e) {
+        StringWriter stringWriter = new StringWriter();
+        e.printStackTrace(new PrintWriter(stringWriter));
+        log.debug(stringWriter.toString());
+        fail(e.getMessage());
+    } finally {
+        if (sessionFactory != null) {
+            sessionFactory.close();
+        }
+    }
+}
+```"
+sample_104,3.016042780748663,3.0,3.0,0.2999340804218853,3.5003295978905733,3.170112063282795,"{
+  ""layout_score"": 3,
+  ""notes"": [
+    ""Inconsistent indentation levels for case statements."",
+    ""Long lines exceed typical length limits, affecting readability."",
+    ""Blank lines are used inconsistently, making sections harder to distinguish."",
+    ""Trailing spaces present in some lines."",
+    ""Lack of alignment in method calls and parameters.""
+  ]
+}","{
+  ""semantic_score"": 3,
+  ""summary"": [
+    ""The code navigates to a web page and checks for the presence of a 'Control Panel' link."",
+    ""It waits for the link to appear, then clicks on it to access 'Web Content'."",
+    ""If a specific web content element is not present, it moves to a different case (label 2)."",
+    ""If the element is present, it selects it and attempts to delete it after confirming the action.""
+  ],
+  ""uncertainty"": ""The purpose of the 'label' variable and the overall flow between cases is not fully clear.""
+}","```java
+while (label >= 1) {
+    switch (label) {
+        case 1:
+            selenium.open(""/web/guest/home/"");
+            loadRequiredJavaScriptModules();
+
+            for (int secondsElapsed = 0; ; secondsElapsed++) {
+                if (secondsElapsed >= 90) {
+                    fail(""timeout"");
+                }
+
+                try {
+                    if (selenium.isElementPresent(""link=Control Panel"")) {
+                        break;
+                    }
+                } catch (Exception e) {
+                    // Ignored
+                }
+
+                Thread.sleep(1000);
+            }
+
+            selenium.clickAt(""link=Control Panel"", 
+                RuntimeVariables.replace(""Control Panel""));
+            selenium.waitForPageToLoad(""30000"");
+            loadRequiredJavaScriptModules();
+            selenium.clickAt(""link=Web Content"", 
+                RuntimeVariables.replace(""Web Content""));
+            selenium.waitForPageToLoad(""30000"");
+            loadRequiredJavaScriptModules();
+
+            boolean isWebContentPresent = selenium.isElementPresent(""_15_rowIds"");
+
+            if (!isWebContentPresent) {
+                label = 2;
+                continue;
+            }
+
+            selenium.clickAt(""//input[@name='_15_allRowIds']"", 
+                RuntimeVariables.replace(""""));
+            selenium.click(RuntimeVariables.replace(""//input[@value='Delete']""));
+            selenium.waitForPageToLoad(""30000"");
+            loadRequiredJavaScriptModules();
+            assertTrue(selenium.getConfirmation()
+                .matches(""^Are you sure you want to delete the selected web content[\\s\\S]$""));
+
+        case 2:
+            // Additional logic for case 2 can be added here
+            break;
+    }
+}
+```"
+sample_25,3.475806451612903,3.0,4.0,0.33966745843230406,3.3016627078384797,3.4325653206650832,"{
+  ""layout_score"": 3,
+  ""notes"": [
+    ""Inconsistent indentation levels (e.g., method declaration)"",
+    ""Excessive blank lines before method declaration"",
+    ""Line length is acceptable but could be improved for readability"",
+    ""No trailing spaces detected""
+  ]
+}","{
+  ""semantic_score"": 4,
+  ""summary"": [
+    ""The code defines a method to retrieve the count of peers failing NAT checks."",
+    ""If NAT checking is disabled, the method returns 0."",
+    ""The method name 'getBadNATCount' clearly indicates its purpose.""
+  ],
+  ""uncertainty"": ""The context of 'getLeecherCount()' is unclear as it is not defined in the provided code.""
+}","```java
+getLeecherCount();
+
+/**
+ * Returns the number of peers that have failed NAT checks. 
+ * Returns 0 if NAT checking is disabled.
+ * 
+ * @return the count of peers with failed NAT checks
+ */
+public int getFailedNATPeerCount();
+```"
+sample_380,4.333333333333333,3.0,3.0,0.12881806108897742,4.355909694555113,3.461009296148738,"{
+    ""layout_score"": 3,
+    ""notes"": [
+        ""Inconsistent indentation (4 spaces for method, 8 for try-catch)"",
+        ""Line length is acceptable but could be improved for readability"",
+        ""No blank lines for separation, making it harder to read"",
+        ""Trailing spaces not present, which is good""
+    ]
+}","{
+  ""semantic_score"": 3,
+  ""summary"": [
+    ""The test method checks if a timeout exception is thrown on the second call."",
+    ""It expects a specific message when the timeout occurs."",
+    ""The first call simulates an exception, which is caught and ignored.""
+  ],
+  ""uncertainty"": ""The purpose of the 'evaluateWithException' and 'evaluateWithWaitDuration' methods is not clear from the provided code.""
+}","```java
+@Test
+public void shouldThrowTimeoutExceptionOnSecondCallAfterFirstCallThrowsException() 
+        throws Throwable {
+    thrown.expectMessage(""test timed out after 100 milliseconds"");
+    
+    try {
+        evaluateWithException(new RuntimeException());
+    } catch (Throwable ignored) {
+        // Expected exception
+    }
+    
+    evaluateWithWaitDuration(TIMEOUT + 50);
+}
+```"
+sample_172,2.644628099173554,4.0,4.0,0.45922746781115875,2.703862660944206,3.55931330472103,"{
+  ""layout_score"": 4,
+  ""notes"": [
+    ""Consistent indentation"",
+    ""Line lengths are reasonable"",
+    ""No trailing spaces"",
+    ""Lacks blank lines for separation"",
+    ""Alignment is consistent""
+  ]
+}","{
+  ""semantic_score"": 4,
+  ""summary"": [
+    ""A help text area is added to a panel with a localized message indicating no end time is defined."",
+    ""A TimeDateChooserPanel is instantiated with a date and added to the same panel."",
+    ""The layout constraints for both components are specified using 'cc.xy'.""
+  ],
+  ""uncertainty"": ""The purpose of 'cc' and its initialization is not provided, which may cause some confusion.""
+}","```java
+String helpMessage = mLocalizer.msg(""help"", ""No endtime defined"");
+JTextArea helpTextArea = UiUtilities.createHelpTextArea(helpMessage);
+panel.add(helpTextArea, cc.xy(1, 1));
+
+mTimePanel = new TimeDateChooserPanel(date);
+panel.add(mTimePanel, cc.xy(1, 3));
+```"
+sample_367,3.4444444444444446,3.0,4.0,0.36028431808085293,3.1985784095957355,3.39751665926255,"{
+  ""layout_score"": 3,
+  ""notes"": [
+    ""Inconsistent indentation (tabs vs spaces)"",
+    ""Long lines exceed typical length limits"",
+    ""Trailing spaces present in some lines"",
+    ""Lack of blank lines to separate logical sections"",
+    ""Comments are not aligned with code blocks""
+  ]
+}","{
+  ""semantic_score"": 4,
+  ""summary"": [
+    ""The method checks if a resolved Hibernate type is provided and updates the Hibernate type descriptor accordingly."",
+    ""It sets the resolved type mapping and Java type name if they are not already set."",
+    ""If the value is an instance of SimpleValue and its datatype is null, it initializes the datatype using the resolved Hibernate type.""
+  ],
+  ""uncertainty"": ""The comment about making the code 'smarter' suggests there may be potential improvements or additional functionality that are not currently implemented.""
+}","```java
+private void updateHibernateTypeInfoIfNeeded(
+        HibernateTypeDescriptor hibernateTypeDescriptor,
+        Value value,
+        Type resolvedHibernateType) {
+    
+    if (resolvedHibernateType == null) {
+        return;
+    }
+    
+    if (hibernateTypeDescriptor.getResolvedTypeMapping() == null) {
+        hibernateTypeDescriptor.setResolvedTypeMapping(resolvedHibernateType);
+    }
+
+    // Java type information
+    if (hibernateTypeDescriptor.getJavaTypeName() == null) {
+        hibernateTypeDescriptor.setJavaTypeName(resolvedHibernateType.getReturnedClass().getName());
+    }
+
+    // Note: This can be improved, but currently only single value bindings are handled
+    if (value instanceof SimpleValue) {
+        SimpleValue simpleValue = (SimpleValue) value;
+        if (simpleValue.getDatatype() == null) {
+            simpleValue.setDatatype(new Datatype(
+                    resolvedHibernateType.sqlTypes(metadata)[0],
+                    resolvedHibernateType.getName(),
+                    resolvedHibernateType.getReturnedClass()
+            ));
+        }
+    }
+}
+```"
+sample_266,3.333333333333333,3.0,3.0,0.4106483921982077,2.9467580390089614,2.9818977332630467,"{
+  ""layout_score"": 3,
+  ""notes"": [
+    ""Inconsistent indentation (mix of tabs and spaces)"",
+    ""Line length varies significantly, some lines are too long"",
+    ""Trailing spaces present in some lines"",
+    ""Blank lines are used but could be more consistent"",
+    ""Alignment of comments and code is inconsistent""
+  ]
+}","{
+  ""semantic_score"": 3,
+  ""summary"": [
+    ""The method handles the removal of to-do items from a to-do list event."",
+    ""It retrieves the list of to-do items and iterates through the posters associated with the to-do list."",
+    ""For each poster, it checks if any of the removed items belong to that poster and triggers a tree structure change if they do.""
+  ],
+  ""uncertainty"": ""The source of 'Designer.theDesigner()' and its purpose is unclear.""
+}","```java
+public void handleToDoItemsRemoved(ToDoListEvent event) {
+    LOG.debug(""toDoItemRemoved"");
+    
+    Vector<ToDoItem> toDoItems = event.getToDoItems();
+    int itemCount = toDoItems.size();
+    
+    ToDoList toDoList = Designer.theDesigner().getToDoList();
+    Object[] path = new Object[2];
+    path[0] = toDoList;
+
+    Enumeration<Poster> posters = toDoList.getPosters().elements();
+    while (posters.hasMoreElements()) {
+        Poster currentPoster = posters.nextElement();
+        boolean hasItemsInPoster = false;
+
+        for (int i = 0; i < itemCount; i++) {
+            ToDoItem currentItem = toDoItems.elementAt(i);
+            Poster itemPoster = currentItem.getPoster();
+            if (itemPoster == currentPoster) { 
+                hasItemsInPoster = true;
+                break;
+            }
+        }
+
+        if (!hasItemsInPoster) { 
+            continue;
+        }
+
+        path[1] = currentPoster;
+        fireTreeStructureChanged(path);
+    }
+}
+```"
+sample_42,2.7782608695652176,2.0,3.0,0.38383838383838387,3.0808080808080804,2.6974747474747476,"{
+  ""layout_score"": 2,
+  ""notes"": [
+    ""Inconsistent indentation levels"",
+    ""Line length exceeds typical readability limits"",
+    ""Lack of blank lines for separation"",
+    ""Misalignment of catch block"",
+    ""Trailing spaces present""
+  ]
+}","{
+  ""semantic_score"": 3,
+  ""summary"": [
+    ""Checks if a specific link is visible on the page."",
+    ""If the link is visible, it breaks out of the current loop."",
+    ""Includes a catch block for handling exceptions without any specific action.""
+  ],
+  ""uncertainty"": ""The purpose of the loop and the overall context of the code is unclear.""
+}","```java
+try {
+    boolean isVisible = selenium.isVisible(""link=Web Content Display Permissions Page"");
+    if (isVisible) {
+        break;
+    }
+} catch (Exception e) {
+    // Handle exception if necessary
+}
+
+Thread.sleep(1000);
+```"
+sample_173,2.727272727272727,3.0,4.0,0.2195121951219512,3.902439024390244,3.636829268292683,"{
+  ""layout_score"": 3,
+  ""notes"": [
+    ""Inconsistent indentation (tabs vs spaces)"",
+    ""Line length is acceptable but could be improved for readability"",
+    ""No blank lines for separation"",
+    ""Trailing spaces present on some lines""
+  ]
+}","{
+  ""semantic_score"": 4,
+  ""summary"": [
+    ""Attempts to retrieve a static method named 'suite' from a class 'klass'."",
+    ""Checks if the retrieved method is static; if not, throws an exception with a descriptive message."",
+    ""Invokes the static 'suite' method and casts the result to a 'Test' type.""
+  ],
+  ""uncertainty"": ""The context of 'klass' and the 'Test' type is not provided, which may affect understanding.""
+}","```java
+try {
+    Method suiteMethod = klass.getMethod(""suite"");
+    
+    if (!Modifier.isStatic(suiteMethod.getModifiers())) {
+        throw new Exception(klass.getName() + "".suite() must be static"");
+    }
+    
+    Test suite = (Test) suiteMethod.invoke(null); // invoke static method
+```"
+sample_371,4.555555555555555,4.0,4.0,0.4624037892243932,2.687981053878034,3.553913558318532,"{
+  ""layout_score"": 4,
+  ""notes"": [
+    ""Consistent indentation throughout the code."",
+    ""Line lengths are mostly reasonable, but some comments could be shortened."",
+    ""No trailing spaces detected."",
+    ""Blank lines are used effectively to separate logical sections."",
+    ""Alignment is consistent, but could improve with more spacing around comments.""
+  ]
+}","{
+  ""semantic_score"": 4,
+  ""summary"": [
+    ""The method retrieves the next XML event from a buffer or directly from a parent reader."",
+    ""If a buffer reader is available, it uses that until exhausted, then switches to direct reading."",
+    ""It manages an event buffer with a limit, adding events and trimming the buffer if it exceeds the limit.""
+  ],
+  ""uncertainty"": ""The purpose of the 'eventLimit' and the specific use case for buffering could be clearer.""
+}","```java
+@Override
+protected XMLEvent internalNextEvent() throws XMLStreamException {
+    // Use the buffer reader if available
+    if (this.bufferReader != null) {
+        final XMLEvent event = this.bufferReader.next();
+
+        // Clear the buffer reader if no more events are available
+        if (!this.bufferReader.hasNext()) {
+            this.bufferReader = null;
+        }
+
+        return event;
+    }
+
+    // Retrieve the next event from the parent reader
+    final XMLEvent event = this.getParent().nextEvent();
+
+    // Buffer the event if a limit is set
+    if (this.eventLimit != 0) {
+        this.eventBuffer.offer(event);
+
+        // Trim the buffer if it exceeds the limit
+        if (this.eventBuffer.size() > this.eventLimit) {
+            this.eventBuffer.poll();
+        }
+    }
+
+    return event;
+}
+```"
+sample_124,4.033057851239669,3.0,3.0,0.4002111932418163,2.9989440337909183,2.9996409714889123,"{
+  ""layout_score"": 3,
+  ""notes"": [
+    ""Inconsistent indentation for parameters in constructor."",
+    ""Line length is acceptable but could be improved for readability."",
+    ""No blank lines separating logical sections of code."",
+    ""Trailing spaces present at the end of the constructor body."",
+    ""Alignment of variable assignments is inconsistent.""
+  ]
+}","{
+  ""semantic_score"": 3,
+  ""summary"": [
+    ""Defines a constructor for a Grantee object with parameters for name, an optional inGrantee, and a GranteeManager."",
+    ""Initializes a rightsMap and assigns the provided name and GranteeManager to instance variables."",
+    ""Includes a comment indicating a potential design issue with the dependency on GranteeManager.""
+  ],
+  ""uncertainty"": ""The purpose of the Grantee class and the role of the GranteeManager are not fully explained.""
+}","```java
+/**
+ * Constructor that initializes a Grantee object.
+ * The inGrantee parameter is null for SYS or PUBLIC users.
+ *
+ * The dependency on GranteeManager is undesirable and may be removed
+ * with an IOC or Listener redesign in the future.
+ */
+Grantee(String name, Grantee parentGrantee, GranteeManager manager) throws HsqlException {
+    rightsMap = new IntValueHashMap();
+    granteeName = name;
+    granteeManager = manager;
+}
+```"
+sample_340,3.888888888888889,3.0,3.0,0.5450409463148317,2.2747952684258417,2.753430391264786,"{
+  ""layout_score"": 3,
+  ""notes"": [
+    ""Inconsistent indentation (mix of tabs and spaces)"",
+    ""Line length is acceptable but could be improved for readability"",
+    ""Trailing spaces present in some lines"",
+    ""Blank lines are missing for better separation of logical blocks"",
+    ""Alignment of braces is inconsistent""
+  ]
+}","{
+  ""semantic_score"": 3,
+  ""summary"": [
+    ""The method retrieves incoming edges for a given port object."",
+    ""It checks if the port is a classifier role and fetches associated ends."",
+    ""If no ends are found, it returns an empty vector; otherwise, it populates the vector with associations.""
+  ],
+  ""uncertainty"": ""The use of 'Vector' instead of a more modern collection type like 'List' may cause confusion regarding its necessity.""
+}","```java
+public List<Object> getInEdges(Object port) {
+    List<Object> inEdges = new ArrayList<>(); // Use ArrayList for better performance
+    if (Model.getFacade().isAClassifierRole(port)) {
+        Object classifierRole = port;
+        Collection<Object> associationEnds = Model.getFacade().getAssociationEnds(classifierRole);
+        
+        if (associationEnds == null) {
+            return inEdges; // Return empty list
+        }
+        
+        for (Object associationEnd : associationEnds) {
+            inEdges.add(Model.getFacade().getAssociation(associationEnd));
+        }
+    }
+    return inEdges;
+}
+```"
+sample_296,4.444444444444445,4.0,4.0,0.5445746306673459,2.2771268466632706,3.414223127865512,"{
+  ""layout_score"": 4,
+  ""notes"": [
+    ""Consistent indentation throughout the code."",
+    ""Line lengths are generally acceptable, but some lines could be shorter."",
+    ""Trailing spaces present on some lines."",
+    ""Blank lines are used effectively to separate logical sections."",
+    ""No alignment issues detected.""
+  ]
+}","{
+  ""semantic_score"": 4,
+  ""summary"": [
+    ""The method prepares a test by opening a session and starting a transaction."",
+    ""It creates multiple Child objects with specific names and saves them to the session."",
+    ""Two Parent objects are created, each associated with a set of Child objects, and then saved."",
+    ""Finally, the transaction is committed and the session is closed.""
+  ],
+  ""uncertainty"": ""The naming convention for Child objects could be clearer regarding their purpose or relationship.""
+}","```java
+@Override
+protected void prepareTest() throws Exception {
+    Session session = openSession();
+    Transaction transaction = session.beginTransaction();
+    
+    Child child1_1 = new Child(""achild1-1"");
+    Child child1_2 = new Child(""ychild1-2"");
+    Child child1_3 = new Child(""dchild1-3"");
+    Child child2_1 = new Child(""bchild2-1"");
+    Child child2_2 = new Child(""cchild2-2"");
+    Child child2_3 = new Child(""zchild2-3"");
+
+    session.save(child1_1);
+    session.save(child2_1);
+    session.save(child1_2);
+    session.save(child2_2);
+    session.save(child1_3);
+    session.save(child2_3);
+
+    session.flush();
+
+    Parent parent1 = new Parent(""parent1"");
+    parent1.addChild(child1_1);
+    parent1.addChild(child1_2);
+    parent1.addChild(child1_3);
+    session.save(parent1);
+
+    Parent parent2 = new Parent(""parent2"");
+    parent2.addChild(child2_1);
+    parent2.addChild(child2_2);
+    parent2.addChild(child2_3);
+    session.save(parent2);
+
+    transaction.commit();
+    session.close();
+}
+```"
+sample_272,4.0,3.0,4.0,0.6129032258064516,1.935483870967742,2.9680645161290324,"{
+  ""layout_score"": 3,
+  ""notes"": [
+    ""Inconsistent indentation; mixed use of spaces and tabs may be present."",
+    ""Line length is acceptable but could be improved for better readability."",
+    ""No blank lines to separate logical sections of code."",
+    ""Trailing spaces are not visible but should be checked."",
+    ""Comments are not aligned with code, making them less readable.""
+  ]
+}","{
+  ""semantic_score"": 4,
+  ""summary"": [
+    ""The method scans through superclasses of a given class."",
+    ""It collects methods and fields annotated with specific annotations."",
+    ""Methods are added to a list for annotations, ensuring fields are sorted for deterministic order.""
+  ],
+  ""uncertainty"": ""The purpose of the 'addToAnnotationLists' method is not clear without additional context.""
+}","```java
+protected void scanAnnotatedMembers(
+        Map<Class<? extends Annotation>, List<FrameworkMethod>> methodsByAnnotation,
+        Map<Class<? extends Annotation>, List<FrameworkField>> fieldsByAnnotation) {
+    
+    for (Class<?> superClass : getSuperClasses(fClass)) {
+        processDeclaredMethods(superClass, methodsByAnnotation);
+        processSortedDeclaredFields(superClass, fieldsByAnnotation);
+    }
+}
+
+private void processDeclaredMethods(Class<?> clazz, 
+                                    Map<Class<? extends Annotation>, List<FrameworkMethod>> methodsByAnnotation) {
+    for (Method method : MethodSorter.getDeclaredMethods(clazz)) {
+        addToAnnotationLists(new FrameworkMethod(method), methodsByAnnotation);
+    }
+}
+
+private void processSortedDeclaredFields(Class<?> clazz, 
+                                         Map<Class<? extends Annotation>, List<FrameworkField>> fieldsByAnnotation) {
+    for (Field field : getSortedDeclaredFields(clazz)) {
+        addToAnnotationLists(new FrameworkField(field), fieldsByAnnotation);
+    }
+}
+```"
+sample_22,3.865079365079365,3.0,4.0,0.17924023542001066,4.103798822899947,3.705291599785982,"{
+  ""layout_score"": 3,
+  ""notes"": [
+    ""Inconsistent indentation; some lines have extra spaces."",
+    ""Excessive blank lines between method and class declarations."",
+    ""Line length is acceptable but could be improved for readability."",
+    ""Trailing spaces present in some lines.""
+  ]
+}","{
+  ""semantic_score"": 4,
+  ""summary"": [
+    ""The code initializes a JFrame to test the ConnectionPropertiesPanel."",
+    ""It creates an instance of SQLAliasConnectionProperties to pass to the panel."",
+    ""The panel is added to the frame, which is then displayed with a specified size.""
+  ],
+  ""uncertainty"": ""The purpose of the SQLAliasConnectionProperties class is not clear from the provided code.""
+}","```java
+package net.sourceforge.squirrel_sql.client.gui.db;
+
+import javax.swing.JFrame;
+
+import net.sourceforge.squirrel_sql.client.ApplicationArguments;
+import net.sourceforge.squirrel_sql.client.gui.db.aliasproperties.ConnectionPropertiesPanel;
+
+public class ConnectionPropertiesPanelTestUI {
+
+    public static void main(String[] args) {
+        ApplicationArguments.initialize(new String[] {});
+
+        JFrame frame = createFrame(""Test ConnectionPropertiesPanel"");
+        SQLAliasConnectionProperties connectionProperties = new SQLAliasConnectionProperties();
+        ConnectionPropertiesPanel propertiesPanel = new ConnectionPropertiesPanel(connectionProperties);
+
+        frame.getContentPane().add(propertiesPanel);
+        frame.setSize(500, 300);
+        frame.setVisible(true);
+        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+    }
+
+    private static JFrame createFrame(String title) {
+        JFrame frame = new JFrame(title);
+        return frame;
+    }
+}
+```"
+sample_46,3.653508771929825,4.0,4.0,0.39455468389478543,3.0272265805260727,3.669257037378865,"{
+    ""layout_score"": 4,
+    ""notes"": [
+        ""Consistent indentation throughout the code."",
+        ""Line lengths are generally acceptable, but some comments could be shorter."",
+        ""No trailing spaces detected."",
+        ""Blank lines are used effectively to separate methods."",
+        ""Alignment is consistent, but method comments could be better aligned with method signatures.""
+    ]
+}","{
+  ""semantic_score"": 4,
+  ""summary"": [
+    ""The class represents a preferences tab for a plugin, implementing an interface for global preferences."",
+    ""It contains methods to initialize and uninitialize the panel, though they currently do nothing."",
+    ""The class allows for applying changes to a preferences panel and managing title and hint properties.""
+  ],
+  ""uncertainty"": ""The purpose of the title and hint properties is not fully explained, and their usage context is unclear.""
+}","```java
+public class PluginGlobalPreferencesTab implements IGlobalPreferencesPanel {
+
+    protected PluginQueryTokenizerPreferencesPanel preferencesPanel;
+    private JScrollPane scrollPane;
+    private String title;
+    private String hint;
+
+    public PluginGlobalPreferencesTab(PluginQueryTokenizerPreferencesPanel preferencesPanel) {
+        this.scrollPane = new JScrollPane(preferencesPanel);
+        this.preferencesPanel = preferencesPanel;
+    }
+
+    public void initialize(IApplication app) {
+        // No initialization required
+    }
+
+    public void uninitialize(IApplication app) {
+        // No uninitialization required
+    }
+
+    public void applyChanges() {
+        if (preferencesPanel != null) {
+            preferencesPanel.applyChanges();
+        }
+    }
+
+    @Override
+    public String getTitle() {
+        return title;
+    }
+
+    public void setTitle(String title) {
+        this.title = title;
+    }
+
+    @Override
+    public String getHint() {
+        return hint;
+    }
+}
+```"
+sample_284,3.888888888888889,3.0,4.0,0.37187499999999996,3.140625,3.3778125,"{
+  ""layout_score"": 3,
+  ""notes"": [
+    ""Inconsistent indentation levels (tabs vs spaces)"",
+    ""Line length is acceptable but could be improved for readability"",
+    ""Trailing spaces present in some lines"",
+    ""Lack of blank lines to separate logical sections of code"",
+    ""Alignment of method calls could be improved for better visual structure""
+  ]
+}","{
+  ""semantic_score"": 4,
+  ""summary"": [
+    ""The method constructs a string representation of SecondLevelCacheStatistics."",
+    ""It includes hit, miss, and put counts, along with element counts and size if the region is not null."",
+    ""Uses StringBuilder for efficient string concatenation.""
+  ],
+  ""uncertainty"": ""The comment about region being potentially null suggests uncertainty about its state, but the logic is clear.""
+}","```java
+@Override
+public String toString() {
+    StringBuilder statsBuilder = new StringBuilder()
+            .append(""SecondLevelCacheStatistics"")
+            .append(""[hitCount="").append(hitCount)
+            .append("", missCount="").append(missCount)
+            .append("", putCount="").append(putCount);
+    
+    if (region != null) {
+        statsBuilder.append("", elementCountInMemory="").append(getElementCountInMemory())
+                    .append("", elementCountOnDisk="").append(getElementCountOnDisk())
+                    .append("", sizeInMemory="").append(getSizeInMemory());
+    }
+    
+    statsBuilder.append(']');
+    return statsBuilder.toString();
+}
+```"
+sample_93,2.763313609467456,2.0,3.0,0.21878056732963813,3.9060971633518093,2.978073035539615,"{
+  ""layout_score"": 2,
+  ""notes"": [
+    ""Inconsistent indentation levels"",
+    ""Excessive line length in some statements"",
+    ""Lack of blank lines to separate logical sections"",
+    ""Trailing spaces present in some lines"",
+    ""Misalignment of method parameters""
+  ]
+}","{
+  ""semantic_score"": 3,
+  ""summary"": [
+    ""The code automates a web interaction to send a message using Selenium."",
+    ""It waits for specific elements to become visible before proceeding with actions."",
+    ""Assertions are used to verify the expected text and visibility of elements during the process.""
+  ],
+  ""uncertainty"": ""The use of 'RuntimeVariables.replace' is unclear without context on what it does.""
+}","```java
+selenium.getValue(""//input[@value='New Message']"");
+selenium.clickAt(""//input[@value='New Message']"", RuntimeVariables.replace(""New Message""));
+
+for (int timeout = 0; ; timeout++) {
+    if (timeout >= 90) {
+        fail(""timeout"");
+    }
+
+    try {
+        if (selenium.isVisible(""//span[2]/span/button"")) {
+            break;
+        }
+    } catch (Exception e) {
+        // Ignored
+    }
+
+    Thread.sleep(1000);
+}
+
+selenium.clickAt(""//span[2]/span/button"", RuntimeVariables.replace(""Dropdown""));
+assertEquals(RuntimeVariables.replace(""socialofficefriendfn socialofficefriendmn socialofficefriendln""),
+    selenium.getText(""//div[8]/div/div/ul/li[1]""));
+selenium.clickAt(""//div[8]/div/div/ul/li[1]"", RuntimeVariables.replace(""socialofficefriendfn socialofficefriendmn socialofficefriendln""));
+assertEquals(""socialofficefriendfn socialofficefriendmn socialofficefriendln <socialofficefriendsn>,"",
+    selenium.getValue(""//span/input""));
+assertTrue(selenium.isVisible(""//span[1]/span/span/input""));
+selenium.type(""//span[1]/span/span/input"", RuntimeVariables.replace(""Message3 Subject""));
+assertTrue(selenium.isVisible(""//textarea""));
+selenium.type(""//textarea"", RuntimeVariables.replace(""Message3 Body""));
+selenium.clickAt(""//input[@value='Send']"", RuntimeVariables.replace(""Send""));
+
+for (int timeout = 0; ; timeout++) {
+    if (timeout >= 90) {
+        fail(""timeout"");
+    }
+
+    try {
+        if (selenium.isVisible(""//div[@class='portlet-msg-success']"")) {
+            break;
+        }
+    } catch (Exception e) {
+        // Ignored
+    }
+}
+```"
+sample_407,4.444444444444445,4.0,4.0,0.3192389006342494,3.403805496828753,3.797293868921776,"{
+  ""layout_score"": 4,
+  ""notes"": [
+    ""Consistent indentation"",
+    ""Line length is reasonable"",
+    ""No trailing spaces"",
+    ""Single blank line before method body could improve readability""
+  ]
+}","{
+  ""semantic_score"": 4,
+  ""summary"": [
+    ""The method tests the functionality of obtaining entity name associations."",
+    ""It forces a new session and an audit reader before performing checks."",
+    ""It includes calls to load data and check entities and their names.""
+  ],
+  ""uncertainty"": ""The specific implementations of 'forceNewSession', 'loadDataOnSessionAndAuditReader', 'checkEntities', and 'checkEntityNames' are not provided, which may affect understanding.""
+}","```java
+@Test
+public void testEntityNameAssociationInNewSessionWithoutAudit() {
+    // Force a new session and audit reader
+    forceNewSession();
+
+    loadSessionDataAndAuditReader();
+
+    verifyEntities();
+
+    verifyEntityNames();
+}
+```"
+sample_409,3.555555555555556,3.0,4.0,0.18541885734314756,4.072905713284262,3.6947879425166494,"{
+  ""layout_score"": 3,
+  ""notes"": [
+    ""Inconsistent indentation (tabs vs spaces)"",
+    ""Long lines exceed typical length limits"",
+    ""Lack of blank lines between logical sections"",
+    ""Trailing spaces present in some lines"",
+    ""No alignment for similar method calls""
+  ]
+}","{
+  ""semantic_score"": 4,
+  ""summary"": [
+    ""The method initializes data for three different entity types: PropertyOverrideEntity, TransitiveOverrideEntity, and AuditedSpecialEntity."",
+    ""Each entity is created, persisted to the database, and its ID is stored in a corresponding variable."",
+    ""The method retrieves class mappings for the audit tables associated with each entity.""
+  ],
+  ""uncertainty"": ""The purpose of the entities and their specific attributes is not explained, which may lead to confusion about their roles.""
+}","```java
+@Test
+@Priority(10)
+public void initializeData() {
+    EntityManager entityManager = getEntityManager();
+
+    // Revision 1
+    entityManager.getTransaction().begin();
+    PropertyOverrideEntity propertyEntity = new PropertyOverrideEntity(""data 1"", 1, ""data 2"");
+    entityManager.persist(propertyEntity);
+    entityManager.getTransaction().commit();
+    propertyEntityId = propertyEntity.getId();
+
+    // Revision 2
+    entityManager.getTransaction().begin();
+    TransitiveOverrideEntity transitiveEntity = new TransitiveOverrideEntity(""data 1"", 1, ""data 2"", 2, ""data 3"");
+    entityManager.persist(transitiveEntity);
+    entityManager.getTransaction().commit();
+    transitiveEntityId = transitiveEntity.getId();
+
+    // Revision 3
+    entityManager.getTransaction().begin();
+    AuditedSpecialEntity auditedEntity = new AuditedSpecialEntity(""data 1"", 1, ""data 2"");
+    entityManager.persist(auditedEntity);
+    entityManager.getTransaction().commit();
+    auditedEntityId = auditedEntity.getId();
+
+    propertyTable = getCfg().getClassMapping(
+            ""org.hibernate.envers.test.integration.superclass.auditoverride.PropertyOverrideEntity_AUD""
+    ).getTable();
+    transitiveTable = getCfg().getClassMapping(
+            ""org.hibernate.envers.test.integration.superclass.auditoverride.TransitiveOverrideEntity_AUD""
+    ).getTable();
+    auditedTable = getCfg().getClassMapping(
+            ""org.hibernate.envers.test.integration.superclass.auditoverride.AuditedSpecialEntity_AUD""
+    ).getTable();
+}
+```"
+sample_57,3.724,3.0,5.0,0.13364055299539168,4.331797235023042,4.112811059907834,"{
+  ""layout_score"": 3,
+  ""notes"": [
+    ""Inconsistent indentation for method declarations."",
+    ""Line lengths are consistent but could be more compact."",
+    ""Extra blank lines could be removed for better compactness."",
+    ""Alignment of method return types is inconsistent.""
+  ]
+}","{
+  ""semantic_score"": 5,
+  ""summary"": [
+    ""The code defines three public methods related to time intervals."",
+    ""getInterval() returns a long value representing a specific interval."",
+    ""getMinInterval() returns a long value for the minimum interval."",
+    ""getTimeUntilNextUpdate() returns an integer indicating the time until the next update.""
+  ],
+  ""uncertainty"": ""No uncertainties; method names are clear and self-explanatory.""
+}","```java
+public long getInterval();
+
+public long getMinimumInterval();
+
+public int getTimeUntilNextUpdate();
+```"
+sample_412,3.111111111111111,3.0,4.0,0.7597315436241611,1.2013422818791946,2.7184563758389264,"{
+  ""layout_score"": 3,
+  ""notes"": [
+    ""Inconsistent indentation (tabs vs spaces)"",
+    ""Line length is acceptable but could be improved for readability"",
+    ""Trailing spaces present in some lines"",
+    ""Lack of blank lines to separate logical sections of code"",
+    ""Alignment of method calls is inconsistent""
+  ]
+}","{
+  ""semantic_score"": 4,
+  ""summary"": [
+    ""The code tests the deletion of a 'Product' and its associated 'Parts' in a Hibernate session."",
+    ""It creates a 'Product' with two 'Parts', persists it, and then removes one 'Part' before verifying the deletion."",
+    ""The test checks that the 'Product' still has one 'Part' after the deletion and confirms the 'Product' can be deleted afterward.""
+  ],
+  ""uncertainty"": ""The naming of 'MapKey' could be clearer; it's not immediately obvious what its purpose is in the context.""
+}","```java
+@Test
+public void testOrphanDelete() {
+    Session session = openSession();
+    Transaction transaction = session.beginTransaction();
+    
+    Product product = new Product(""Widget"");
+    Part part1 = new Part(""Widge"", ""part of a Widget"");
+    MapKey topKey = new MapKey(""Top"");
+    product.getParts().put(topKey, part1);
+    
+    Part part2 = new Part(""Get"", ""another part of a Widget"");
+    product.getParts().put(new MapKey(""Bottom""), part2);
+    
+    session.persist(product);
+    transaction.commit();
+    session.close();
+
+    clearEntityCache(Product.class);
+    clearEntityCache(Part.class);
+
+    session = openSession();
+    transaction = session.beginTransaction();
+    
+    product = (Product) session.get(Product.class, ""Widget"");
+    assertTrue(Hibernate.isInitialized(product.getParts()));
+    
+    part1 = (Part) session.get(Part.class, ""Widge"");
+    product.getParts().remove(topKey);
+    transaction.commit();
+    session.close();
+
+    clearEntityCache(Product.class);
+    clearEntityCache(Part.class);
+
+    session = openSession();
+    transaction = session.beginTransaction();
+    
+    product = (Product) session.get(Product.class, ""Widget"");
+    assertTrue(Hibernate.isInitialized(product.getParts()));
+    assertNull(product.getParts().get(new MapKey(""Top"")));
+    assertNotNull(session.get(Part.class, ""Get""));
+    
+    session.delete(session.get(Product.class, ""Widget""));
+    transaction.commit();
+    session.close();
+}
+
+private void clearEntityCache(Class<?> entityClass) {
+    sessionFactory().getCache().evictEntityRegion(entityClass);
+}
+```"
+sample_24,3.661157024793389,4.0,4.0,0.07526178010471207,4.6236910994764395,4.2120549738219895,"{
+  ""layout_score"": 4,
+  ""notes"": [
+    ""Consistent indentation throughout the code."",
+    ""Line lengths are mostly reasonable, but some lines could be shorter."",
+    ""No trailing spaces detected."",
+    ""Blank lines are used effectively to separate sections."",
+    ""Alignment is consistent, but method parameters could be aligned for better readability.""
+  ]
+}","{
+  ""semantic_score"": 4,
+  ""summary"": [
+    ""The class 'UncheckoutDocumentMethodImpl' extends 'BaseMethodImpl' and implements methods related to SharePoint document management."",
+    ""It retrieves the method name and the root path of a document based on a request parameter."",
+    ""It collects response elements by accessing the SharePoint storage and adding the document tree to a list.""
+  ],
+  ""uncertainty"": ""The purpose of the 'BaseMethodImpl' class is not clear from the provided code.""
+}","```java
+/**
+ * Copyright (c) 2000-2012 Liferay, Inc. All rights reserved.
+ *
+ * This library is free software; you can redistribute it and/or modify it under
+ * the terms of the GNU Lesser General Public License as published by the Free
+ * Software Foundation; either version 2.1 of the License, or (at your option)
+ * any later version.
+ *
+ * This library is distributed in the hope that it will be useful, but WITHOUT
+ * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
+ * FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more
+ * details.
+ */
+
+package com.liferay.portal.sharepoint.methods;
+
+import com.liferay.portal.sharepoint.ResponseElement;
+import com.liferay.portal.sharepoint.SharepointRequest;
+import com.liferay.portal.sharepoint.SharepointStorage;
+
+import java.util.ArrayList;
+import java.util.List;
+
+/**
+ * @author Bruno Farache
+ */
+public class UncheckoutDocumentMethodImpl extends BaseMethodImpl {
+
+	private static final String METHOD_NAME = ""UncheckoutDocument"";
+
+	@Override
+	public String getMethodName() {
+		return METHOD_NAME;
+	}
+
+	@Override
+	public String getRootPath(SharepointRequest request) {
+		return request.getParameterValue(""document_name"");
+	}
+
+	@Override
+	protected List<ResponseElement> getElements(SharepointRequest request) 
+			throws Exception {
+		List<ResponseElement> responseElements = new ArrayList<>();
+		SharepointStorage storage = request.getSharepointStorage();
+		responseElements.add(storage.getDocumentTree(request));
+		return responseElements;
+	}
+}
+```"
+sample_17,3.054621848739496,2.0,5.0,0.18652849740932642,4.067357512953368,3.6929015544041452,"{
+  ""layout_score"": 2,
+  ""notes"": [
+    ""Inconsistent indentation levels"",
+    ""Excessive blank lines between method declaration and comment"",
+    ""Method name and parameters not aligned properly"",
+    ""Line length is acceptable but could be more consistent""
+  ]
+}","{
+  ""semantic_score"": 5,
+  ""summary"": [
+    ""Defines a method for handling the removal of a category."",
+    ""The method takes a 'Category' object as a parameter."",
+    ""The documentation clearly states the purpose of the method.""
+  ],
+  ""uncertainty"": ""No unclear elements; the naming and logic are straightforward.""
+}","```java
+/**
+ * A category has been removed from the CategoryManager
+ * @param removedCategory Category that was removed
+ */  
+public void onCategoryRemoved(Category removedCategory) {
+```"
+sample_66,2.764705882352941,3.0,3.0,0.18934911242603547,4.053254437869823,3.35810650887574,"{
+  ""layout_score"": 3,
+  ""notes"": [
+    ""Inconsistent indentation (tabs vs spaces)"",
+    ""Line lengths vary significantly, affecting readability"",
+    ""Trailing spaces present in some lines"",
+    ""Lack of blank lines to separate logical sections"",
+    ""Alignment of method calls is inconsistent""
+  ]
+}","{
+  ""semantic_score"": 3,
+  ""summary"": [
+    ""The code automates a series of clicks and inputs in a web application using Selenium."",
+    ""It navigates to the 'Control Panel' and then to 'Users and Organizations'."",
+    ""It performs a search for a user with the keyword 'selen01' and attempts to click on the user's link."",
+    ""The code includes a timeout loop to check for the visibility of a phone numbers link.""
+  ],
+  ""uncertainty"": ""The purpose of the timeout loop and the handling of exceptions could be clearer.""
+}","```java
+selenium.clickAt(""link=Control Panel"", RuntimeVariables.replace(""Control Panel""));
+selenium.waitForPageToLoad(""30000"");
+loadRequiredJavaScriptModules();
+
+selenium.clickAt(""link=Users and Organizations"", RuntimeVariables.replace(""Users and Organizations""));
+selenium.waitForPageToLoad(""30000"");
+loadRequiredJavaScriptModules();
+
+selenium.type(""//input[@id='_125_keywords']"", RuntimeVariables.replace(""selen01""));
+selenium.clickAt(""//input[@value='Search']"", RuntimeVariables.replace(""Search""));
+selenium.waitForPageToLoad(""30000"");
+loadRequiredJavaScriptModules();
+
+selenium.clickAt(""//td[2]/a"", RuntimeVariables.replace(""User Name""));
+selenium.waitForPageToLoad(""30000"");
+loadRequiredJavaScriptModules();
+
+for (int secondsElapsed = 0; secondsElapsed < 90; secondsElapsed++) {
+    if (selenium.isVisible(""//a[@id='_125_phoneNumbersLink']"")) {
+        break;
+    }
+    try {
+        Thread.sleep(1000); // Adding a sleep to avoid busy waiting
+    } catch (InterruptedException e) {
+        Thread.currentThread().interrupt(); // Restore interrupted status
+    }
+}
+```"
+sample_131,3.644628099173554,3.0,4.0,0.117056856187291,4.414715719063545,3.8110033444816054,"{
+  ""layout_score"": 3,
+  ""notes"": [
+    ""Inconsistent indentation (tabs vs spaces)"",
+    ""Line length is acceptable but could be improved for readability"",
+    ""Trailing spaces present in some lines"",
+    ""Lack of blank lines for separation"",
+    ""Alignment of parameters in the throw statement could be improved""
+  ]
+}","{
+  ""semantic_score"": 4,
+  ""summary"": [
+    ""Checks if the variable 'clas' is null."",
+    ""Throws a ClassNotFoundException with a descriptive message if 'clas' is null."",
+    ""Assigns 'clas' to 'asClass' and returns 'asClass'.""
+  ],
+  ""uncertainty"": ""The variable 'value' is used in the exception message but its context is not provided.""
+}","```java
+if (clas == null) {
+    throw new ClassNotFoundException(""Class: "" + value + "" not found in namespace"");
+}
+
+asClass = clas;
+return asClass;
+```"
+sample_31,3.70566037735849,2.0,3.0,0.9142857142857143,0.4285714285714287,1.7957142857142856,"{
+  ""layout_score"": 2,
+  ""notes"": [
+    ""Inconsistent indentation levels"",
+    ""Line length is acceptable but could be improved for readability"",
+    ""Trailing spaces present"",
+    ""Lack of blank lines to separate methods"",
+    ""Misalignment of method definitions""
+  ]
+}","{
+  ""semantic_score"": 3,
+  ""summary"": [
+    ""The code appears to manage a connection instance and send messages."",
+    ""It includes a method to disconnect and a method to send messages to a specified recipient."",
+    ""There is an update method that likely responds to changes in an observable object.""
+  ],
+  ""uncertainty"": ""The purpose of the _connecting variable and the context of the Observable are unclear.""
+}","```java
+_instance.disconnect();
+
+public static void sendMessage(String recipient, String message) {
+    _instance.send(recipient, message);
+}
+
+public void update(Observable observable, Object data) {
+    connecting = false;
+}
+```"
+sample_84,3.338888888888889,3.0,4.0,0.17647058823529416,4.117647058823529,3.71,"{
+	""layout_score"": 3,
+	""notes"": [
+		""Indentation is inconsistent; mixed spaces and tabs."",
+		""Line length is acceptable but could be improved for readability."",
+		""Extra blank lines are present, which disrupts flow."",
+		""Whitespace around operators and parentheses is inconsistent.""
+	]
+}","{
+	""semantic_score"": 4,
+	""summary"": [
+		""Retrieves a NAT puncher from a DHT plugin."",
+		""Checks if the puncher is null and returns null if it is."",
+		""Calls the punch method on the puncher with specific parameters if it is not null.""
+	],
+	""uncertainty"": ""The purpose of the 'punch' method and the significance of the parameters passed are not clear.""
+}","```java
+DHTNATPuncher natPuncher = plugin.getDHT().getNATPuncher();
+
+if (natPuncher == null) {
+    return null;
+}
+
+return natPuncher.punch(""Tunnel"", contact, null, null);
+```"
+sample_289,3.0,3.0,4.0,0.3158798283261802,3.4206008583690988,3.473004291845494,"{
+  ""layout_score"": 3,
+  ""notes"": [
+    ""Inconsistent indentation for the @Test annotation."",
+    ""Line length exceeds typical limits, making it harder to read."",
+    ""Trailing spaces present after some lines."",
+    ""Lack of blank lines to separate logical sections of code."",
+    ""Alignment of method parameters could be improved for better readability.""
+  ]
+}","{
+  ""semantic_score"": 4,
+  ""summary"": [
+    ""The method tests the refresh functionality of an entity in a database session."",
+    ""It saves a new 'Foo' object, executes a raw SQL update on the database, and then refreshes the object to reflect the updated state."",
+    ""It checks the lock modes of the object before and after the refresh operation."",
+    ""Finally, it deletes the object and commits the transaction.""
+  ],
+  ""uncertainty"": ""The use of 'getDialect()' and its implications on SQL execution may require additional context to fully understand.""
+}","```java
+@SkipForDialect(value = AbstractHANADialect.class, comment = ""HANA requires specifying table name by 'FOR UPDATE of t1.c1' if multiple tables/views/subqueries are in the FROM clause"")
+@Test
+public void testRefresh() throws Exception {
+    final Session session = openSession();
+    session.beginTransaction();
+    
+    Foo foo = new Foo();
+    session.save(foo);
+    session.flush();
+    
+    session.doWork(new AbstractWork() {
+        @Override
+        public void execute(Connection connection) throws SQLException {
+            String sql = String.format(""UPDATE %sfoos%s SET long_ = -3"", 
+                getDialect().openQuote(), 
+                getDialect().closeQuote());
+            try (Statement statement = connection.createStatement()) {
+                statement.executeUpdate(sql);
+            }
+        }
+    });
+    
+    session.refresh(foo);
+    assertEquals(Long.valueOf(-3), foo.getLong());
+    assertEquals(LockMode.READ, session.getCurrentLockMode(foo));
+    
+    session.refresh(foo, LockMode.UPGRADE);
+    if (getDialect().supportsOuterJoinForUpdate()) {
+        assertEquals(LockMode.UPGRADE, session.getCurrentLockMode(foo));
+    }
+    
+    session.delete(foo);
+    session.getTransaction().commit();
+    session.close();
+}
+```"
+sample_408,3.888888888888889,3.0,3.0,0.6644804970659303,1.6775975146703486,2.5503831549879186,"{
+  ""layout_score"": 3,
+  ""notes"": [
+    ""Inconsistent indentation (tabs vs spaces)"",
+    ""Line length is acceptable but could be improved for readability"",
+    ""No blank lines between logical sections of code"",
+    ""Trailing spaces present in some lines"",
+    ""Comments are not aligned with code blocks""
+  ]
+}","{
+  ""semantic_score"": 3,
+  ""summary"": [
+    ""The method initializes data for an entity using an EntityManager."",
+    ""It performs a series of transactions to modify a list within an embeddable entity."",
+    ""The logic involves adding and removing elements from a component list, with multiple revisions tracked.""
+  ],
+  ""uncertainty"": ""The purpose of the specific elements (c3_1, c3_2) and their context is unclear.""
+}","```java
+@Test
+@Priority(10)
+public void initializeData() {
+    EntityManager entityManager = getEntityManager();
+    EmbeddableListEntity1 embeddableEntity = new EmbeddableListEntity1();
+
+    // Revision 1: Add initial element
+    entityManager.getTransaction().begin();
+    embeddableEntity.getComponentList().add(c3_1);
+    entityManager.persist(embeddableEntity);
+    entityManager.getTransaction().commit();
+
+    // Revision 1: Attempt to remove non-existing element
+    entityManager.getTransaction().begin();
+    embeddableEntity = entityManager.find(EmbeddableListEntity1.class, embeddableEntity.getId());
+    embeddableEntity.getComponentList().remove(c3_2);
+    entityManager.getTransaction().commit();
+
+    // Revision 2: Add one element
+    entityManager.getTransaction().begin();
+    embeddableEntity = entityManager.find(EmbeddableListEntity1.class, embeddableEntity.getId());
+    embeddableEntity.getComponentList().add(c3_2);
+    entityManager.getTransaction().commit();
+
+    // Revision 3: Add existing element
+    entityManager.getTransaction().begin();
+    embeddableEntity = entityManager.find(EmbeddableListEntity1.class, embeddableEntity.getId());
+    embeddableEntity.getComponentList().add(c3_1);
+    entityManager.getTransaction().commit();
+
+    // Revision 4: Remove existing element
+    entityManager.getTransaction().begin();
+    embeddableEntity = entityManager.find(EmbeddableListEntity1.class, embeddableEntity.getId());
+    embeddableEntity.getComponentList().remove(c3_2);
+    entityManager.getTransaction().commit();
+
+    embeddableEntityId = embeddableEntity.getId();
+    entityManager.close();
+}
+```"
+sample_334,4.666666666666667,3.0,4.0,0.4299439551641313,2.8502802241793432,3.2790952762209766,"{
+    ""layout_score"": 3,
+    ""notes"": [
+        ""Inconsistent indentation (4 spaces for comments, 4 for code)"",
+        ""Line length is acceptable but could be improved for readability"",
+        ""No blank lines to separate logical sections"",
+        ""No trailing spaces detected"",
+        ""Alignment of comments and code is inconsistent""
+    ]
+}","{
+  ""semantic_score"": 4,
+  ""summary"": [
+    ""The method checks if the current instance is equal to another object."",
+    ""It first checks if the object is the same instance."",
+    ""Then it verifies if the object is an instance of the OHLC class and compares the open, close, high, and low values.""
+  ],
+  ""uncertainty"": ""The purpose of the OHLC class is not clear from the provided code.""
+}","```java
+/**
+ * Tests this instance for equality with an arbitrary object.
+ *
+ * @param obj the object (<code>null</code> permitted).
+ * @return A boolean indicating equality.
+ */
+@Override
+public boolean equals(Object obj) {
+    if (obj == this) {
+        return true;
+    }
+    if (!(obj instanceof OHLC)) {
+        return false;
+    }
+    
+    OHLC other = (OHLC) obj;
+    return this.open == other.open &&
+           this.close == other.close &&
+           this.high == other.high &&
+           this.low == other.low;
+}
+```"
+sample_153,4.016528925619835,3.0,4.0,0.18371837183718376,4.081408140814081,3.6976787678767877,"{
+  ""layout_score"": 3,
+  ""notes"": [
+    ""Inconsistent indentation (tabs vs spaces)"",
+    ""Line length exceeds typical limits (over 80 characters)"",
+    ""No blank lines separating method documentation and method declaration"",
+    ""Trailing spaces present in some lines""
+  ]
+}","{
+  ""semantic_score"": 4,
+  ""summary"": [
+    ""The code defines a constructor for a class named ComparisonCompactor."",
+    ""It takes three parameters: contextLength, expected, and actual."",
+    ""The purpose is to initialize instance variables for managing string comparisons.""
+  ],
+  ""uncertainty"": ""The behavior of the class beyond the constructor is not provided, which may affect understanding.""
+}","```java
+/**
+ * @param maxContextLength the maximum length for <code>expected</code> and <code>actual</code>. 
+ * When maxContextLength is exceeded, the Strings are shortened.
+ * @param expectedValue the expected string value.
+ * @param actualValue the actual string value.
+ */
+public ComparisonCompactor(int maxContextLength, String expectedValue, String actualValue) {
+    this.maxContextLength = maxContextLength;
+    this.expected = expectedValue;
+    this.actual = actualValue;
+}
+```"
+sample_246,3.2222222222222223,3.0,4.0,0.8560871256320498,0.719564371839751,2.5546518864255154,"{
+  ""layout_score"": 3,
+  ""notes"": [
+    ""Inconsistent indentation for method and block contents."",
+    ""Long lines could be broken for better readability."",
+    ""No blank lines between logical sections."",
+    ""Trailing spaces are present in some lines."",
+    ""Lack of alignment in method calls.""
+  ]
+}","{
+  ""semantic_score"": 4,
+  ""summary"": [
+    ""Tests the SQL TRIM function with various input formats."",
+    ""Uses a template rendering method to generate expected SQL strings."",
+    ""Validates the output against expected results using assertions.""
+  ],
+  ""uncertainty"": ""The purpose of the TEMPLATE, DIALECT, and FUNCTION_REGISTRY variables is not clear from the provided code.""
+}","```java
+@Test
+public void testSqlTrimFunction() {
+    verifyTrimFunction(""trim( col )"", ""trim("" + Template.TEMPLATE + "".col)"");
+    verifyTrimFunction(""trim( from col )"", ""trim(from "" + Template.TEMPLATE + "".col)"");
+    verifyTrimFunction(""trim( both from col )"", ""trim(both from "" + Template.TEMPLATE + "".col)"");
+    verifyTrimFunction(""trim( leading from col )"", ""trim(leading from "" + Template.TEMPLATE + "".col)"");
+    verifyTrimFunction(""trim( TRAILING from col )"", ""trim(TRAILING from "" + Template.TEMPLATE + "".col)"");
+    verifyTrimFunction(""trim( 'b' from col )"", ""trim('b' from "" + Template.TEMPLATE + "".col)"");
+    verifyTrimFunction(""trim( both 'b' from col )"", ""trim(both 'b' from "" + Template.TEMPLATE + "".col)"");
+}
+
+private void verifyTrimFunction(String fragment, String expected) {
+    String template = Template.renderWhereStringTemplate(fragment, Template.TEMPLATE, DIALECT, FUNCTION_REGISTRY);
+    assertEquals(expected, template);
+}
+```"
+sample_204,3.9421487603305785,3.0,4.0,0.15037593984962405,4.2481203007518795,3.7543609022556392,"{
+  ""layout_score"": 3,
+  ""notes"": [
+    ""Inconsistent indentation (spaces vs. tabs)"",
+    ""Line length is acceptable but could be improved for readability"",
+    ""Trailing spaces present in some lines"",
+    ""Lack of blank lines for separation between logical sections"",
+    ""Alignment of variable assignments is inconsistent""
+  ]
+}","{
+  ""semantic_score"": 4,
+  ""summary"": [
+    ""The code assigns the main column array to a core property."",
+    ""It calculates the length of the main column array and stores it in another core property."",
+    ""It assigns a reference column array to a core property.""
+  ],
+  ""uncertainty"": ""The purpose of the FK constraints and how they relate to the columns is not fully explained.""
+}","```javascript
+        /* 
+           fredt - In FK constraints, the column lists for iColMain and iColRef 
+           have identical sets to the visible columns of iMain and iRef respectively, 
+           but the order of columns can be different and must be preserved.
+         */
+        core.mainColumnArray = mainCols;
+        core.columnLength    = core.mainColumnArray.length;
+        core.refColumnArray  = refCols;
+```"
+sample_210,3.355371900826446,3.0,4.0,0.32504780114722753,3.3747609942638626,3.4574187380497134,"{
+    ""layout_score"": 3,
+    ""notes"": [
+        ""Inconsistent indentation (4 spaces vs 2 spaces)"",
+        ""Line length is acceptable but could be improved for readability"",
+        ""Missing blank lines to separate logical blocks of code"",
+        ""No trailing spaces detected""
+    ]
+}","{
+  ""semantic_score"": 4,
+  ""summary"": [
+    ""The method checks if the current mode is VIEW_TERRAIN_MODE before proceeding."",
+    ""It retrieves the currently selected tile position from the GUI."",
+    ""If no tile is selected, it returns false; otherwise, it compares the selected tile's position with the provided tile.""
+  ],
+  ""uncertainty"": ""The code snippet is incomplete, so the full behavior and return values are not fully clear.""
+}","```java
+public boolean displayTileCursor(Tile tile, int canvasX, int canvasY) {
+    if (currentMode != ViewMode.VIEW_TERRAIN_MODE) {
+        return false;
+    }
+
+    Position selectedTilePosition = gui.getSelectedTile();
+    if (selectedTilePosition == null) {
+        return false;
+    }
+
+    boolean isTileSelected = selectedTilePosition.getX() == tile.getX() 
+                             && selectedTilePosition.getY() == tile.getY();
+    if (isTileSelected) {
+        TerrainCursor cursor = gui.getCursor();
+        // Additional logic for displaying the cursor can be added here
+    }
+
+    return isTileSelected;
+}
+```"
+sample_5,2.936651583710407,3.0,4.0,0.4264134656883901,2.8679326715580493,3.2850971083297367,"{
+  ""layout_score"": 3,
+  ""notes"": [
+    ""Inconsistent indentation (tabs vs spaces)"",
+    ""Excessive blank lines between some code blocks"",
+    ""Long lines that exceed typical readability limits"",
+    ""Trailing spaces present in some lines"",
+    ""Lack of alignment in parameter lists and method calls""
+  ]
+}","{
+  ""semantic_score"": 4,
+  ""summary"": [
+    ""Creates a configuration model for a Jython plugin installation."",
+    ""Sets up parameters for auto-configuration, including action and directory parameters."",
+    ""Disables certain parameters upon successful installation of Jython.""
+  ],
+  ""uncertainty"": ""The purpose of some parameters and their specific roles in the installation process could be clearer.""
+}","```java
+createGroup(model, ""websites"", parameterGroup);
+return model;
+}
+
+private static BasicPluginConfigModel createInstallationConfigGroup(
+        final JythonPlugin plugin,
+        final JythonPluginCore core,
+        final JythonPluginInitialiser jpi,
+        final BasicPluginConfigModel parent,
+        final boolean isInitialized) {
+    
+    BasicPluginConfigModel configModel = core.plugin_interface.getUIManager()
+            .createBasicPluginConfigModel(parent.getSection(), ""azjython.install"");
+    
+    addJythonStatusParameter(isInitialized, core, configModel, false);
+    
+    // Parameters to disable upon installing Jython.
+    final List<Parameter> parametersToDisable = new ArrayList<>();
+    
+    // Group for parameters.
+    ArrayList<Parameter> parameterGroup = new ArrayList<>();
+    
+    LabelParameter labelParameter = configModel.addLabelParameter2(""azjython.config.auto_config.info"");
+    final ActionParameter startParameter = configModel.addActionParameter2(""azjython.blank"", ""azjython.config.auto_config.start"");
+    final ActionParameter stopParameter = configModel.addActionParameter2(""azjython.blank"", ""azjython.config.auto_config.stop"");
+    
+    startParameter.setEnabled(!isInitialized);
+    stopParameter.setEnabled(false);
+    
+    parameterGroup.add(labelParameter);
+    parameterGroup.add(startParameter);
+    parameterGroup.add(stopParameter);
+    
+    parametersToDisable.add(startParameter);
+    parametersToDisable.add(stopParameter);
+    
+    createGroup(configModel, ""auto_config"", parameterGroup);
+    
+    final DirectoryParameter jythonPathParameter = configModel.addDirectoryParameter2(""jython.path"", ""azjython.config.jythonpath"", """");
+    parametersToDisable.add(jythonPathParameter);
+    parameterGroup.add(jythonPathParameter);
+    
+    ActionParameter installActionParameter = configModel.addActionParameter2(""azjython.config.install"", ""azjython.config.install.action"");
+    parametersToDisable.add(installActionParameter);
+    parameterGroup.add(installActionParameter);
+    
+    final ParameterListener autoInstallListener = new ParameterListener() {
+        public void parameterChanged(Parameter parameter) {
+            boolean isInstalled = jpi.installJython(true);
+            if (isInstalled) {
+                for (Parameter param : parametersToDisable) {
+                    param.setEnabled(false);
+                }
+            }
+        }
+    };
+    
+    installActionParameter.addListener(autoInstallListener);
+    installActionParameter.setEnabled(!isInitialized);
+```"
+sample_45,3.439655172413793,2.0,3.0,0.38095238095238093,3.0952380952380953,2.7023809523809526,"{
+  ""layout_score"": 2,
+  ""notes"": [
+    ""Inconsistent indentation levels"",
+    ""Excessive line length in some lines"",
+    ""Lack of blank lines to separate logical blocks"",
+    ""Trailing spaces present"",
+    ""Misalignment of catch blocks""
+  ]
+}","{
+  ""semantic_score"": 3,
+  ""summary"": [
+    ""The code attempts to check for the visibility of a 'Sign Out' link and clicks it if visible."",
+    ""It waits for the page to load after clicking the 'Sign Out' link."",
+    ""It then enters a loop to check for the visibility of a 'Sign In' input, timing out after 90 seconds if not found.""
+  ],
+  ""uncertainty"": ""The purpose of the outer loop and the handling of exceptions could be clearer.""
+}","```java
+try {
+    while (!selenium.isVisible(""link=Sign Out"")) {
+        Thread.sleep(1000);
+    }
+} catch (Exception ignored) {
+}
+
+selenium.clickAt(""link=Sign Out"", RuntimeVariables.replace(""Sign Out""));
+selenium.waitForPageToLoad(""30000"");
+loadRequiredJavaScriptModules();
+
+for (int secondsElapsed = 0; secondsElapsed < 90; secondsElapsed++) {
+    try {
+        if (selenium.isVisible(""//input[@value='Sign In']"")) {
+            break;
+        }
+    } catch (Exception ignored) {
+    }
+    Thread.sleep(1000);
+}
+
+if (secondsElapsed >= 90) {
+    fail(""timeout"");
+}
+```"
+sample_281,3.888888888888889,3.0,3.0,0.5511384170581858,2.244307914709071,2.7430646910010843,"{
+  ""layout_score"": 3,
+  ""notes"": [
+    ""Inconsistent indentation (mix of spaces and tabs)"",
+    ""Long lines that could be broken up for better readability"",
+    ""Excessive nesting makes it harder to follow the logic"",
+    ""Lack of blank lines to separate logical sections of code"",
+    ""Trailing spaces present in some lines""
+  ]
+}","{
+  ""semantic_score"": 3,
+  ""summary"": [
+    ""The method reads input from a scanner to set an address for a person."",
+    ""If the input is 'NULL', it sets the person's address to null and removes the person from the old address's list."",
+    ""If the input is a valid integer, it attempts to find the corresponding address and updates the person's address accordingly."",
+    ""Handles invalid input by catching exceptions and setting the address to null.""
+  ],
+  ""uncertainty"": ""The purpose of the 'old' address and its management could be clearer, as well as the overall context of how addresses and persons are related.""
+}","```java
+private void readAndSetAddress(Scanner scanner, Person person) {
+    Address previousAddress = person.getAddress();
+    String input = scanner.nextLine();
+
+    if (""NULL"".equals(input)) {
+        setAddressToNull(person, previousAddress);
+    } else if (!input.isEmpty()) {
+        processAddressInput(input, person, previousAddress);
+    }
+}
+
+private void setAddressToNull(Person person, Address previousAddress) {
+    person.setAddress(null);
+    if (previousAddress != null) {
+        previousAddress.getPersons().remove(person);
+    }
+}
+
+private void processAddressInput(String input, Person person, Address previousAddress) {
+    try {
+        Integer addressId = Integer.valueOf(input);
+        Address newAddress = entityManager.find(Address.class, addressId);
+
+        if (newAddress == null) {
+            System.err.println(""Unknown address id, setting to NULL."");
+            setAddressToNull(person, previousAddress);
+        } else {
+            updatePersonAddress(person, newAddress, previousAddress);
+        }
+    } catch (NumberFormatException e) {
+        System.err.println(""Invalid address id, setting to NULL."");
+        setAddressToNull(person, previousAddress);
+    }
+}
+
+private void updatePersonAddress(Person person, Address newAddress, Address previousAddress) {
+    person.setAddress(newAddress);
+    newAddress.getPersons().add(person);
+    
+    if (previousAddress != null) {
+        previousAddress.getPersons().remove(person);
+    }
+}
+```"
+sample_403,3.555555555555556,4.0,4.0,0.37661431064572426,3.1169284467713787,3.699755671902269,"{
+  ""layout_score"": 4,
+  ""notes"": [
+    ""Consistent indentation throughout the code."",
+    ""Line lengths are mostly acceptable, but some lines could be shorter for better readability."",
+    ""No trailing spaces detected."",
+    ""Blank lines are used appropriately to separate logical sections."",
+    ""Alignment of parameters in method calls is consistent.""
+  ]
+}","{
+  ""semantic_score"": 4,
+  ""summary"": [
+    ""The method handles the starting of collection elements based on their type."",
+    ""It logs the initiation of the collection element graph with a trace message."",
+    ""It checks if the element type is an association or component type and validates the element graph accordingly."",
+    ""It pushes the element graph to a stack if the type is valid, otherwise throws an exception.""
+  ],
+  ""uncertainty"": ""The purpose of 'pushToStack' and the context of 'currentCollection' are not fully clear without additional context.""
+}","```java
+@Override
+public void startingCollectionElements(CollectionElementDefinition elementDefinition) {
+    final Type elementType = elementDefinition.getType();
+    log.tracef(
+        ""%s Starting collection element graph: %s"",
+        StringHelper.repeat("">>"", fetchSourceStack.size()),
+        elementDefinition.getCollectionDefinition().getCollectionPersister().getRole()
+    );
+
+    final CollectionReference collectionReference = currentCollection();
+    final CollectionFetchableElement elementGraph = collectionReference.getElementGraph();
+
+    if (elementType.isAssociationType() || elementType.isComponentType()) {
+        validateElementGraph(elementGraph, elementDefinition);
+        if (!elementType.isAnyType()) {
+            pushToStack((ExpandingFetchSource) elementGraph);
+        }
+    } else {
+        validateNoElementGraph(elementGraph, elementDefinition);
+    }
+}
+
+private void validateElementGraph(CollectionFetchableElement elementGraph, CollectionElementDefinition elementDefinition) {
+    if (elementGraph == null) {
+        throw new IllegalStateException(
+            ""CollectionReference did not return an expected element graph: "" +
+            elementDefinition.getCollectionDefinition().getCollectionPersister().getRole()
+        );
+    }
+}
+
+private void validateNoElementGraph(CollectionFetchableElement elementGraph, CollectionElementDefinition elementDefinition) {
+    if (elementGraph != null) {
+        throw new IllegalStateException(
+            ""CollectionReference returned an unexpected element graph: "" +
+            elementDefinition.getCollectionDefinition().getCollectionPersister().getRole()
+        );
+    }
+}
+```"
+sample_362,3.111111111111111,4.0,4.0,0.36446280991735536,3.177685950413223,3.720413223140496,"{
+  ""layout_score"": 4,
+  ""notes"": [
+    ""Consistent indentation throughout the code."",
+    ""Line lengths are mostly acceptable, but some lines could be shorter for better readability."",
+    ""No trailing spaces detected."",
+    ""Blank lines are absent, which could improve separation of logical sections."",
+    ""Alignment is consistent, but could benefit from additional whitespace for clarity.""
+  ]
+}","{
+  ""semantic_score"": 4,
+  ""summary"": [
+    ""The method tests the behavior of a load plan for a Message entity in a session factory context."",
+    ""It verifies that the load plan does not return scalar values and contains exactly one entity return."",
+    ""It checks that the entity return has one fetch and that this fetch does not have any further fetches.""
+  ],
+  ""uncertainty"": ""The specific purpose of the test and the implications of the assertions may not be clear without additional context on the overall application.""
+}","```java
+@Test
+public void testCascadeBasedBuild() {
+    EntityPersister entityPersister = (EntityPersister) sessionFactory().getClassMetadata(Message.class);
+    
+    CascadeStyleLoadPlanBuildingAssociationVisitationStrategy visitationStrategy = 
+        new CascadeStyleLoadPlanBuildingAssociationVisitationStrategy(
+            CascadingActions.MERGE,
+            sessionFactory(),
+            LoadQueryInfluencers.NONE,
+            LockMode.NONE
+        );
+    
+    LoadPlan loadPlan = MetamodelDrivenLoadPlanBuilder.buildRootEntityLoadPlan(visitationStrategy, entityPersister);
+    
+    assertFalse(loadPlan.hasAnyScalarReturns());
+    assertEquals(1, loadPlan.getReturns().size());
+    
+    Return returnValue = loadPlan.getReturns().get(0);
+    EntityReturn entityReturn = ExtraAssertions.assertTyping(EntityReturn.class, returnValue);
+    
+    assertNotNull(entityReturn.getFetches());
+    assertEquals(1, entityReturn.getFetches().length);
+    
+    Fetch fetch = entityReturn.getFetches()[0];
+    EntityFetch entityFetch = ExtraAssertions.assertTyping(EntityFetch.class, fetch);
+    
+    assertNotNull(entityFetch.getFetches());
+    assertEquals(0, entityFetch.getFetches().length);
+
+    LoadPlanTreePrinter.INSTANCE.logTree(loadPlan, new AliasResolutionContextImpl(sessionFactory()));
+}
+```"

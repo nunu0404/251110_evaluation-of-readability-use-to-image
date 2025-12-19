@@ -1,0 +1,10 @@
+/**
+ * Get the timeout from {@link URL the specified connection URL}
+ *
+ * @param url {@link URL the specified connection URL}
+ * @return non-null
+ * @since 2.7.8
+ */
+protected static long getTimeout(URL url) {
+    return getParameter(url, TIMEOUT_PARAM_NAME, -1L);
+}

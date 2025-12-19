@@ -1,0 +1,17 @@
+/**
+ * get local host.
+ *
+ * @return local host
+ */
+@Override
+public String getLocalHost() {
+    String host = localAddress == null
+            ? null
+            : localAddress.getAddress() == null
+                    ? localAddress.getHostName()
+                    : NetUtils.filterLocalHost(localAddress.getAddress().getHostAddress());
+    if (host == null || host.length() == 0) {
+        return NetUtils.getLocalHost();
+    }
+    return host;
+}

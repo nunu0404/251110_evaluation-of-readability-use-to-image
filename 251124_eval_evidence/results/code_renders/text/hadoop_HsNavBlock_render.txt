@@ -1,0 +1,37 @@
+/*
+ * (non-Javadoc)
+ * @see org.apache.hadoop.yarn.webapp.view.HtmlBlock#render(org.apache.hadoop.yarn.webapp.view.HtmlBlock.Block)
+ */
+@Override protected void render(Block html) {
+  DIV<Hamlet> nav = html.
+    div("#nav").
+    h3("Application").
+      ul().
+        li().a(url("about"), "About").__().
+        li().a(url("app"), "Jobs").__().__();
+  if (app.getJob() != null) {
+    String jobid = MRApps.toString(app.getJob().getID());
+    nav.
+      h3("Job").
+      ul().
+        li().a(url("job", jobid), "Overview").__().
+        li().a(url("jobcounters", jobid), "Counters").__().
+        li().a(url("conf", jobid), "Configuration").__().
+        li().a(url("tasks", jobid, "m"), "Map tasks").__().
+        li().a(url("tasks", jobid, "r"), "Reduce tasks").__().__();
+    if (app.getTask() != null) {
+      String taskid = MRApps.toString(app.getTask().getID());
+      nav.
+        h3("Task").
+        ul().
+          li().a(url("task", taskid), "Task Overview").__().
+          li().a(url("taskcounters", taskid), "Counters").__().__();
+    }
+  }
+
+  Hamlet.UL<DIV<Hamlet>> tools = WebPageUtils.appendToolSection(nav, conf);
+
+  if (tools != null) {
+    tools.__().__();
+  }
+}

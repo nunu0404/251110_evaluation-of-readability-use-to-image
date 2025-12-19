@@ -1,0 +1,18 @@
+    /**
+     * Remove specified entry from hash ring.
+     *
+     * @param location
+     * 		Node to remove from the ring.
+     */
+    public void removeLocation(String location) {
+        writeLock.lock();
+        try {
+            Integer numVirtualNodes = entryToVirtualNodes.remove(location);
+            for (int i = 0; i < numVirtualNodes; i++)  {String key = String.format(VIRTUAL_NODE_FORMAT,
+            location, i);
+            String hash = getHash(key);
+            ring.remove(hash);
+        }
+    } finally { writeLock.unlock();
+    }
+}

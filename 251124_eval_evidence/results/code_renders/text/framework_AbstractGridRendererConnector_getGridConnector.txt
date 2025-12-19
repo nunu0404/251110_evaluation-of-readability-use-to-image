@@ -1,0 +1,16 @@
+/**
+ * Gets the grid connector for this renderer connector.
+ *
+ * @return the parent grid connector.
+ */
+protected GridConnector getGridConnector() {
+    final ServerConnector parent = getParent();
+    if (parent instanceof ColumnConnector) {
+        final ServerConnector parentGrid = parent.getParent();
+        if (parentGrid instanceof GridConnector) {
+            return (GridConnector) parentGrid;
+        }
+    }
+    throw new IllegalStateException(
+            "Renderers can only be used with a Grid.");
+}

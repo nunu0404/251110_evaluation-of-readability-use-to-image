@@ -1,0 +1,6 @@
+/**
+ * support procedure
+ */
+default boolean m16(SQLWhileStatement x) {
+return true;
+}

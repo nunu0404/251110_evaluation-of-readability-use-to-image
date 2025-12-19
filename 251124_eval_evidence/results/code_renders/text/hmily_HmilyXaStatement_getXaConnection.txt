@@ -1,0 +1,11 @@
+/**
+ * Gets xa connection.
+ *
+ * @return the xa connection
+ */
+public synchronized XAConnection getXaConnection() {
+    if (this.xaConnection == null) {
+        throw new IllegalArgumentException("connection not implements XAConnection");
+    }
+    return xaConnection;
+}

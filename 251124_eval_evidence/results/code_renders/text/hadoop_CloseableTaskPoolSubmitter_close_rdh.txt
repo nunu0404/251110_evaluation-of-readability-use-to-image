@@ -1,0 +1,10 @@
+/**
+ * Shut down the pool.
+ */
+@Override
+public  void close() {
+    if (pool != null) {
+        pool.shutdown();
+        pool = null;
+    }
+}

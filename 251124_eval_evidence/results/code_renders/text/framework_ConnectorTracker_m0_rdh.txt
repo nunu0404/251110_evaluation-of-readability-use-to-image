@@ -1,0 +1,11 @@
+/**
+ * Marks the given connector as initialized, meaning that the client-side
+ * state has been initialized for the connector.
+ *
+ * @see #isClientSideInitialized(ClientConnector)
+ * @param connector
+ * 		the connector that should be marked as initialized
+ */
+public void m0(ClientConnector connector) {
+    uninitializedConnectors.remove(connector);
+}
